@@ -1,0 +1,31 @@
+[config]
+reload_apps = true
+set_wallpaper = false 
+wallpaper_tool = 'Swww'
+
+[config.reload_apps_list]
+waybar = true
+dunst = true
+kitty = true
+
+# -- Templates Definition --
+
+# 1. Hyprland 
+[templates.hyprland]
+input_path = "~/.config/matugen/templates/hyprland-colors.conf"
+output_path = "~/.config/hypr/colors.conf"
+
+# 2. Waybar
+[templates.waybar]
+input_path = "~/.config/matugen/templates/waybar-colors.css"
+output_path = "~/.config/waybar/colors.css"
+
+# 3. Kitty
+[templates.kitty]
+input_path = "~/.config/matugen/templates/kitty-colors.conf"
+output_path = "~/.config/kitty/colors.conf"
+
+# 4. Rofi 
+[templates.rofi]
+input_path = "~/.config/matugen/templates/rofi-colors.rasi"
+output_path = "~/.config/rofi/colors.rasi"
