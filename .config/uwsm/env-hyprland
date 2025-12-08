@@ -1,0 +1,25 @@
+# -----------------------------------------------------
+# UWSM: HYPRLAND SPECIFIC ENVIRONMENT
+# -----------------------------------------------------
+
+# -- Hyprland Internal --
+# export HYPRLAND_TRACE=1
+# export HYPRLAND_NO_RT=1
+# export HYPRLAND_NO_SD_NOTIFY=1
+
+# -- NVIDIA Configuration (Commented for compatibility) --
+# Hardware acceleration on NVIDIA GPUs
+# export LIBVA_DRIVER_NAME=nvidia
+# Essential for proprietary drivers
+# export __GLX_VENDOR_LIBRARY_NAME=nvidia
+# Force GBM backend
+# export GBM_BACKEND=nvidia-drm
+# Controls VRR (G-Sync)
+# export __GL_GSYNC_ALLOWED=1
+# Controls Adaptive Sync
+# export __GL_VRR_ALLOWED=1
+
+# -- Multi-GPU / Aquamarine --
+# Explicitly set the primary GPU (first) and secondary (second).
+# Use 'ls -l /dev/dri/by-path' to find stable paths if cardX changes.
+# export AQ_DRM_DEVICES=/dev/dri/card1:/dev/dri/card0
