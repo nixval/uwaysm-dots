@@ -1,0 +1,41 @@
+/* Import generated colors */
+@import "colors.rasi"
+
+configuration {
+    modi: "drun,run,filebrowser,window";
+    show-icons: true;
+    display-drun: "Apps";
+    font: "Sans 12";
+}
+
+window {
+    width: 600px;
+    background-color: @background;
+    border: 2px;
+    border-color: @primary;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+element {
+    padding: 8px;
+    text-color: @on-background;
+    border-radius: 8px;
+}
+
+element selected {
+    background-color: @primary;
+    text-color: @on-primary;
+}
+
+inputbar {
+    children: [prompt, entry];
+    background-color: @surface;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 0 0 10px 0;
+}
+
+entry {
+    text-color: @on-background;
+}

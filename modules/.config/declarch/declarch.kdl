@@ -1,0 +1,20 @@
+imports {
+    // "modules/common.kdl"
+    // "modules/base.kdl"
+    // "modules/system.kdl"
+    // "modules/nvidia.kdl"
+    "modules/compositor.kdl"
+    "modules/hyprland.kdl"
+    // "modules/vm"
+}
+
+packages {
+    // // you can add packages here as universal
+    // git
+    // vim
+    // flatpak:obsidian // make sure flatpak installed in your system
+}
+
+excludes {
+    // Add packages to exclude
+}

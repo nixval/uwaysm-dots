@@ -1,0 +1,12 @@
+packages {
+  hyprland xdg-desktop-portal-hyprland
+  hyprpolkitagent hypridle hyprlock
+
+  waybar swaync swww rofi
+
+  grim slurp swappy
+
+  qt5-wayland qt6-wayland
+  brightnessctl playerctl
+  wl-clipboard
+}
