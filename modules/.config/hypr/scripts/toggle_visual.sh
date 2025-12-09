@@ -1,17 +1,20 @@
 #!/bin/bash
 
 # ==============================================================================
-# HYPRLAND VISUAL TOGGLER (PERSISTENT)
+# HYPRLAND VISUAL TOGGLER (UWSM COMPATIBLE)
 # ==============================================================================
 # Usage: ./toggle_visual.sh {anim|blur|shadow|layout}
-# Context: Manages Hyprland visual settings with persistence via visuals.conf
+# Context: Toggles visual effects and persists them in generated configs.
 # ==============================================================================
 
 CONFIG_FILE="$HOME/.config/hypr/configs/generated/visuals.conf"
-DEFAULT_GAPS_IN=5
-DEFAULT_GAPS_OUT=10
 
-# 1. Determine which feature to toggle
+# Ensure config file exists
+if [ ! -f "$CONFIG_FILE" ]; then
+    touch "$CONFIG_FILE"
+fi
+
+# 1. Determine feature and variables
 case $1 in
     "anim")
         HYPR_OPT="animations:enabled"
@@ -24,8 +27,8 @@ case $1 in
         TYPE="bool"
         ;;
     "shadow")
-        # Fix for Hyprland v0.45+: decoration:drop_shadow is deprecated
-        HYPR_OPT="decoration:shadow:enabled" 
+        # Updated for Hyprland v0.45+ (Old: decoration:drop_shadow)
+        HYPR_OPT="decoration:shadow:enabled"
         NAME="Shadow"
         TYPE="bool"
         ;;
@@ -40,9 +43,9 @@ case $1 in
         ;;
 esac
 
-# 2. Execute Logic based on TYPE
+# 2. Execute Logic
 if [ "$TYPE" == "bool" ]; then
-    # -- Boolean Logic (On/Off) --
+    # Get current state (int 1 or 0)
     CURRENT=$(hyprctl getoption $HYPR_OPT -j | jq '.int')
 
     if [ "$CURRENT" -eq 1 ]; then
@@ -53,10 +56,10 @@ if [ "$TYPE" == "bool" ]; then
         STATE="ON"
     fi
 
-    # Apply runtime
+    # Apply Runtime
     hyprctl keyword $HYPR_OPT $NEW_VAL
     
-    # Save to file
+    # Save Persistence
     if grep -q "$HYPR_OPT" "$CONFIG_FILE"; then
         sed -i "s|^$HYPR_OPT.*|$HYPR_OPT = $NEW_VAL|g" "$CONFIG_FILE"
     else
@@ -64,9 +67,9 @@ if [ "$TYPE" == "bool" ]; then
     fi
 
 elif [ "$TYPE" == "layout" ]; then
-    # -- Layout Logic (Dwindle vs Master) --
     CURRENT_LAYOUT=$(hyprctl getoption general:layout -j | jq -r '.str')
 
+    # Toggle between Dwindle and Master (Standard Hyprland layouts)
     if [ "$CURRENT_LAYOUT" == "dwindle" ]; then
         NEW_VAL="scrolling"
     else
@@ -76,7 +79,7 @@ elif [ "$TYPE" == "layout" ]; then
     STATE="$NEW_VAL"
     hyprctl keyword general:layout $NEW_VAL
     
-    # Save logic
+    # Save Persistence
     if grep -q "general:layout" "$CONFIG_FILE"; then
         sed -i "s|^general:layout.*|general:layout = $NEW_VAL|g" "$CONFIG_FILE"
     else
@@ -84,5 +87,5 @@ elif [ "$TYPE" == "layout" ]; then
     fi
 fi
 
-# 3. Notification
-notify-send -u low -t 1000 "Hyprland Config" "$NAME set to: $STATE"
+# 3. Notification via SwayNC/Hyprctl
+hyprctl notify 1 2000 0 "Visual: $NAME set to $STATE"

@@ -1,0 +1,21 @@
+configuration {
+    /* Enable modes */
+    modi:                       "drun,run,filebrowser,window";
+    show-icons:                 true;
+    display-drun:               "  Apps";
+    display-run:                "  Run";
+    display-filebrowser:        "  Files";
+    display-window:             "  Window";
+    // display-calc:               "  Calc";
+    // display-emoji:              "  Emoji";
+    drun-display-format:        "{name}";
+    window-format:              "{w} · {c} · {t}";
+    
+    /* Global font settings */
+    font:                       "JetBrainsMono Nerd Font 10";
+    
+    /* Icons settings */
+    icon-theme:                 "Papirus"; 
+}
+
+@theme "theme.rasi"

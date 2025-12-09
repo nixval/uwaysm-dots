@@ -1,6 +1,7 @@
-/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
-
-// ### DEFAULT Laptop  - Top ### //
+/* ---- 
+Thanks to JaKooLit [https://github.com/JaKooLit] 
+I modified from one of his waybar
+---- */
 {
 "layer": "top",
 //"mode": "dock",
@@ -16,7 +17,7 @@
 "margin-right": 15,
 
 "modules-left": [
-	"custom/separator#blank",
+	"custom/separator#blank_2",
 	"custom/cava_mviz",
 	"custom/separator#blank",
 	"custom/playerctl",
@@ -25,17 +26,11 @@
 	],
 
 "modules-center": [
-	"group/app_drawer",
-	"custom/separator#blank",
+  "custom/separator#blank",
 	"group/notify",
 	"custom/separator#dot-line",
-	"hyprland/workspaces#rw",
-	"clock",
-	"custom/separator#dot-line",
-	"custom/weather",
-	"custom/separator#dot-line",
-	"idle_inhibitor",	
-	"custom/hint"
+	"hyprland/workspaces",
+	"clock"
 	],
 
 "modules-right": [
@@ -48,7 +43,7 @@
 	"custom/separator#line",  
 	"group/audio",
 	"custom/separator#dot-line", 
-	"custom/nightlight",
+	// "custom/nightlight",
 	"group/status"
 	],
 
@@ -215,17 +210,6 @@
 	}
 },
 
-"idle_inhibitor": {
-	"tooltip": true,
-	"tooltip-format-activated": "Idle_inhibitor active",
-	"tooltip-format-deactivated": "Idle_inhibitor not active",
-	"format": "{icon}",
-	"format-icons": {
-		"activated": " ",
-		"deactivated": " "
-	}
-},
-
 "keyboard-state": {
 	//"numlock": true,
 	"capslock": true,
@@ -386,12 +370,10 @@
 	"tooltip-format": "{source_desc} | {source_volume}%",
 	"scroll-step": 5
 },
-
 "tray": {
 	"icon-size": 20,
 	"spacing": 4
 },
-
 "wireplumber": {
 	"format": "{icon} {volume} %",
 	"format-muted": " Mute",
@@ -403,7 +385,6 @@
 		"", "", "󰕾", ""
 	]
 },
-
 "wlr/taskbar": {
 	"format": "{icon} {name}",
 	"icon-size": 16,
@@ -418,43 +399,36 @@
     "kitty-dropterm"
 		]
 },
-
-
 "custom/hyprpicker": {
 	"format": "",
 	"on-click": "hyprpicker | wl-copy",
 	"tooltip": true,
 	"tooltip-format": "Hyprpicker"
 },
-
 "custom/file_manager": {
 	"format": " ",
 	"on-click": "$HOME/.config/hypr/scripts/WaybarScripts.sh --files",
 	"tooltip": true,
 	"tooltip-format": "File Manager"
 },
-
 "custom/tty": {
 	"format": " ",
 	"on-click": "$HOME/.config/hypr/scripts/WaybarScripts.sh --term",
 	"tooltip": true,
 	"tooltip-format": "Launch Terminal"
 },
-
 "custom/browser": {
 	"format": " ",
 	"on-click": "xdg-open https://",
 	"tooltip": true,
 	"tooltip-format": "Launch Browser"
 },
-
 "custom/settings": {
 	"format": " ",
 	"on-click": "$HOME/.config/hypr/scripts/Kool_Quick_Settings.sh",
 	"tooltip": true,
 	"tooltip-format": "Launch KooL Hyprland Settings Menu"
 },
-
 "custom/cycle_wall": {
 	"format": " ",
 	"on-click": "$HOME/.config/hypr/UserScripts/WallpaperSelect.sh",
@@ -463,35 +437,12 @@
 	"tooltip": true,
 	"tooltip-format": "Left Click: Wallpaper Menu\nMiddle Click: Random wallpaper\nRight Click: Waybar Styles Menu"
 },
-
-"custom/hint": {
-	"format": "󰺁 HINT!",
-	"on-click": "$HOME/.config/hypr/scripts/KeyHints.sh",
-	"on-click-right": "$HOME/.config/hypr/scripts/KeyBinds.sh",
-	"tooltip": true,
-	"tooltip-format": "Left Click: Quick Tips\nRight Click: Keybinds"
-},
-
-
-// Hypridle inhibitor
-"custom/hypridle": {
-	"format": "󱫗 ",
-	"return-type": "json",
-	"escape": true,
-	"exec-on-event": true,
-	"interval": 60,
-	"exec": "$HOME/.config/hypr/scripts/Hypridle.sh status",
-	"on-click": "$HOME/.config/hypr/scripts/Hypridle.sh toggle",
-	"on-click-right": "hyprlock"
-},
-
 "custom/keyboard": {
 	"exec": "cat $HOME/.cache/kb_layout",
 	"interval": 1,
 	"format": " {}",
 	"on-click": "$HOME/.config/hypr/scripts/SwitchKeyboardLayout.sh"
 },
-
 "custom/light_dark": {
 	"format": "󰔎 ",
 	"on-click": "$HOME/.config/hypr/scripts/DarkLight.sh",
@@ -520,7 +471,6 @@
 	"tooltip": true,
 	"tooltip-format": "󰷛 Screen Lock"
 },
-
 "custom/menu": {
 	"format": "  ",
 	"on-click": "pkill rofi || rofi -show drun -modi run,drun,filebrowser,window",
@@ -534,7 +484,6 @@
 	"exec": "$HOME/.config/hypr/scripts/WaybarCava.sh",
 	"format": "{}"
 },
-
 "custom/playerctl": {
 	"format": "<span>{}</span>",
 	"return-type": "json",
@@ -547,8 +496,7 @@
 	"on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --inc",
 	"on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --dec",
 	"smooth-scrolling-threshold": 1
-},
-    
+},  
 "custom/power": {
 	"format": " ⏻ ",
 	"on-click": "$HOME/.config/hypr/scripts/Wlogout.sh",
@@ -556,21 +504,18 @@
 	"tooltip": true,
 	"tooltip-format": "Left Click: Logout Menu\nRight Click: Change Blur"
 },
-
 "custom/reboot": {
     "format": "󰜉",
     "on-click": "systemctl reboot",
     "tooltip": true,
 	"tooltip-format": "Left Click: Reboot"
-},
-    
+},  
 "custom/quit": {
     "format": "󰗼",
     "on-click": "hyprctl dispatch exit",
     "tooltip": true,
 	"tooltip-format": "Left Click: Exit Hyprland"
 },
-
 "custom/swaync": {
 	"tooltip": true,
 	"tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
@@ -592,13 +537,11 @@
 	"on-click-right": "swaync-client -d -sw",
 	"escape": true
 },
-
 "custom/separator#dot-line": {
 	"format": "",
 	"interval": "once",
 	"tooltip": false
 },
-
 "custom/separator#blank": {
 	"format": "",
 	"interval": "once",
@@ -614,22 +557,6 @@
 	"interval": "once",
 	"tooltip": false
 },
-"group/app_drawer": {
-	"orientation": "inherit",
-	"drawer": {
-		"transition-duration": 500,
-		"children-class": "custom/menu",
-		"transition-left-to-right": true
-        },
-	"modules": [
-		"custom/menu",
-		"custom/light_dark",
-		"custom/file_manager",
-		"custom/tty",
-		"custom/browser",
-		"custom/settings",
-	]
-},
 "group/motherboard": {
 	"orientation": "horizontal",
 	"modules": [
@@ -637,10 +564,9 @@
 		"power-profiles-daemon",
 		"memory",
 		"temperature",
-		"disk",
+		"disk"
 	]
 },
-
 "group/mobo_drawer": {
 	"orientation": "inherit",
 	"drawer": {
@@ -653,14 +579,14 @@
 		"cpu",
 		"power-profiles-daemon",	
 		"memory",
-		"disk",
+		"disk"
 	]
 },
 "group/laptop": {
 	"orientation": "inherit",
 	"modules": [
 		"backlight",
-		"battery",
+		"battery"
 	]
 },
 "group/audio": {
@@ -672,10 +598,9 @@
         },
 	"modules": [
 		"pulseaudio",
-		"pulseaudio#microphone",
+		"pulseaudio#microphone"
 	]
 },
-
 "group/connections": {
 	"orientation": "inherit",
 	"drawer": {
@@ -730,69 +655,7 @@
         "custom/reboot"
       ]
 },
-// CIRCLES Style
 "hyprland/workspaces": {
-	"active-only": false,
-	"all-outputs": true,
-	"format": "{icon}",
-	"show-special": false,
-	"on-click": "activate",
-	"on-scroll-up": "hyprctl dispatch workspace e+1",
-	"on-scroll-down": "hyprctl dispatch workspace e-1",
-    "persistent-workspaces": {
-      "*": 5
-	},
-	"format-icons": {
-		"active": "",
-		"default": ""
-	}
-},
-// PACMAN Style
-"hyprland/workspaces#pacman": {
-	"active-only": false,
-	"all-outputs": true,
-	"format": "{icon}",
-	"on-click": "activate",
-	"on-scroll-up": "hyprctl dispatch workspace e+1",
-	"on-scroll-down": "hyprctl dispatch workspace e-1",
-	"show-special": false,
-    "persistent-workspaces": {
-      "*": 5
-	},
-	"format": "{icon}",
-	"format-icons": {
-            "active": "<span font='12'>󰮯</span>",
-            "empty": "<span font='8'></span>",
-            "default": "󰊠"
-	}
-},
-// numbers styles
-"hyprland/workspaces#numbers": {
-	"active-only": false,
-	"all-outputs": true,
-	"format": "{icon}",
-	"show-special": false,
-	"on-click": "activate",
-	"on-scroll-up": "hyprctl dispatch workspace e+1",
-	"on-scroll-down": "hyprctl dispatch workspace e-1",
-    "persistent-workspaces": {
-      "*": 5
-	},
-	"format-icons": {
-		"1": "1",
-		"2": "2",
-		"3": "3",
-		"4": "4",
-		"5": "5",
-		"6": "6",
-		"7": "7",
-		"8": "8",
-		"9": "9",
-		"10": "10"
-	},
-},
-// NUMBERS and ICONS style with window rewrite 
-"hyprland/workspaces#rw": {
 	"disable-scroll": true,
 	"all-outputs": true,
 	"warp-on-scroll": false,
@@ -810,26 +673,21 @@
 	"window-rewrite": {		
 		"title<.*amazon.*>": " ",
 		"title<.*reddit.*>": " ",
-
 		"class<firefox|org.mozilla.firefox|librewolf|floorp|mercury-browser|[Cc]achy-browser>": " ",
 		"class<zen>": "󰰷 ",
 		"class<waterfox|waterfox-bin>": " ",
-		"class<microsoft-edge>": " ",
 		"class<Chromium|Thorium|[Cc]hrome>": " ",
 		"class<brave-browser>": "🦁 ",
 		"class<tor browser>": " ",
 		"class<firefox-developer-edition>": "🦊 ",
-
 		"class<kitty|konsole|[Aa]lacritty>": " ",
 		"class<kitty-dropterm>": " ",
 		"class<com.mitchellh.ghostty>": " ",
 		"class<org.wezfurlong.wezterm>": " ",
 		"class<Warp|warp|dev.warp.Warp|warp-terminal>": "󰰭 ",
-
 		"class<[Tt]hunderbird|[Tt]hunderbird-esr>": " ",
 		"class<eu.betterbird.Betterbird>": " ",
 		"title<.*gmail.*>": "󰊫 ",
-
 		"class<[Tt]elegram-desktop|org.telegram.desktop|io.github.tdesktop_x64.TDesktop>": " ",
 		"class<discord|discord-canary|[Ww]ebcord|[Vv]esktop|com.discordapp.Discord|dev.vencord.Vesktop>": " ",
 		"class<[Ss]ignal|signal-desktop|org.signal.Signal>": "󰍩 ",
@@ -839,13 +697,11 @@
 		"title<.*messenger.*>": " ",
 		"title<.*facebook.*>": " ",
 		"title<.*Discord.*>": " ",
-
 		"title<.*ChatGPT.*>": "󰚩 ",
 		"title<.*deepseek.*>": "󰚩 ",
 		"title<.*qwen.*>": "󰚩 ",
 		"class<subl>": "󰅳 ",
 		"class<slack>": " ",
-
 		"class<mpv>": " ",
 		"class<celluloid|Zoom>": " ",
 		"class<Cider>": "󰎆 ",
@@ -857,14 +713,12 @@
 		"title<.*cmus.*>": " ",
 		"class<[Ss]potify>": " ",
 		"class<Plex>": "󰚺 ",
-
 		"class<virt-manager>": " ",
 		"class<.virt-manager-wrapped>": " ",
 		"class<remote-viewer|virt-viewer>": " ",
 		"class<virtualbox manager>": "💽 ",
 		"title<virtualbox>": "💽 ",
 		"class<remmina|org.remmina.Remmina>": "🖥️ ",
-
 		"class<VSCode|code|code-url-handler|code-oss|codium|codium-url-handler|VSCodium>": "󰨞 ",
 		"class<dev.zed.Zed>": "󰵁",
 		"class<codeblocks>": "󰅩 ",
@@ -879,9 +733,7 @@
 		"title<.*figma.*>": " ",
 		"title<.*jira.*>": " ",
 		"class<jetbrains-idea>": " ",
-
 		"class<obs|com.obsproject.Studio>": " ",
-
 		"class<polkit-gnome-authentication-agent-1>": "󰒃 ",
 		"class<nwg-look>": " ",
 		"class<nwg-displays>": " ",
@@ -895,16 +747,12 @@
 		"class<org.pipewire.Helvum>": "󰓃",
 		"class<localsend>":"",
 		"class<PrusaSlicer|UltiMaker-Cura|OrcaSlicer>": "󰹛",
-
 		"class<io.github.kolunmi.Bazaar>": " ",
 		"title<^Bazaar$>": " ",
-
 		"class<com.gabm.satty>": " ",
 		"title<^satty$>": " ",
-
 		"class<[Bb]ox[Bb]uddy|io.github.dvlv.boxbuddy|io.github.dvlv.BoxBuddy>": " ",
 		"title<.*BoxBuddy.*>": " ",
-
 		"title<Hyprland Keybinds>": " ",
 		"title<Niri Keybinds>": " ",
 		"title<BSPWM Keybinds>": " ",
@@ -921,112 +769,3 @@
 		}
 	}
 }
-
-
-
-
-
-// {
-//     "layer": "top",
-//     "position": "top",
-//     "height": 36,
-//     "spacing": 4,
-//     "margin-top": 5,
-//     "margin-left": 10,
-//     "gtk-layer-shell": true,
-//     "margin-right": 10,
-//
-//     // load modules
-//     "modules-left": ["hyprland/workspaces", "hyprland/window", "sway/window", "sway/workspaces", "sway/scratchpad", "sway/mode"],
-//     "modules-center": ["clock", "mpd"],
-//     "modules-right": ["tray", "pulseaudio", "battery"],
-//
-//     // --- module config ---
-//
-//     "hyprland/workspaces": {
-//         "disable-scroll": true,
-//         "all-outputs": true,
-//         "format": "{name}"
-//     },
-//     "sway/window": {
-//         "format": "{}"
-//     },
-//     "sway/workspaces": {
-//         "disable-scroll": true,
-//         "all-outputs": true,
-//         "on-click": "activate",
-//         "format": "{icon}"
-//     },
-//         "sway/mode": {
-//         "format": "<span style=\"italic\">{}</span>"
-//     },
-//     "sway/scratchpad": {
-//         "format": "{icon} {count}",
-//         "show-empty": false,
-//         "format-icons": ["", ""],
-//         "tooltip": true,
-//         "tooltip-format": "{app}: {title}"
-//     },
-//     "mpd": {
-//         "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-//         "format-disconnected": "Disconnected ",
-//         "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-//         "unknown-tag": "N/A",
-//         "interval": 5,
-//         "consume-icons": {
-//             "on": " "
-//         },
-//         "random-icons": {
-//             "off": "<span color=\"#f53c3c\"></span> ",
-//             "on": " "
-//         },
-//         "repeat-icons": {
-//             "on": " "
-//         },
-//         "single-icons": {
-//             "on": "1 "
-//         },
-//         "state-icons": {
-//             "paused": "",
-//             "playing": ""
-//         },
-//         "tooltip-format": "MPD (connected)",
-//         "tooltip-format-disconnected": "MPD (disconnected)"
-//     },
-//     "tray": {
-//         "icon-size": 13,
-//         "spacing": 10
-//     },
-//     "clock": {
-//         "format": " {:%R   %d/%m}",
-//         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
-//     },
-//     "battery": {
-//         "states": {
-//             "good": 95,
-//             "warning": 30,
-//             "critical": 15
-//         },
-//         "format": "{icon} {capacity}%",
-//         "format-charging": " {capacity}%",
-//         "format-plugged": " {capacity}%",
-//         "format-icons": ["", "", "", "", ""]
-//     },
-//     "pulseaudio": {
-//         "format": "{icon} {volume}%",
-//         "format-muted": "",
-//         "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-//         "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +1%",
-//         "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -1%",
-//         "scroll-step": 1,
-//         "format-icons": {
-//             "headphone": "",
-//             "hands-free": "",
-//             "headset": "",
-//             "phone": "",
-//             "portable": "",
-//             "car": "",
-//             "default": ["", "", ""]
-//         }
-//     }
-// }

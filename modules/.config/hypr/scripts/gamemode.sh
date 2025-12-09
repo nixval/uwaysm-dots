@@ -1,44 +1,57 @@
 #!/bin/bash
 
-# Definition of state file
+# ==============================================================================
+# GAMEMODE TOGGLE (MAX PERFORMANCE)
+# ==============================================================================
+# Context: Disables all eye-candy and stops non-essential services via systemd.
+# ==============================================================================
+
 HYPRGAMEMODE="$HOME/.cache/gamemode.lock"
 WALLPAPER_CACHE="$HOME/.cache/current_wallpaper"
 
 if [ -f "$HYPRGAMEMODE" ]; then
     # -- DEACTIVATE GAMEMODE --
     
-    # 1. Restore Hyprland defaults (reloads config file, resetting animations/decorations)
+    # 1. Reload Hyprland (Restores config values)
     hyprctl reload
     
-    # 2. Restart Waybar
-    # Check if waybar is running, if not start it
-    if ! pgrep -x "waybar" > /dev/null; then
-        waybar &
+    # 2. Restart Services via Systemd (UWSM standard)
+    # Reloading/Restarting Waybar to restore bar
+    systemctl --user start waybar.service
+    
+    # 3. Restore Wallpaper (Swww)
+    # Ensure daemon is up before sending img command
+    if ! pgrep -x "swww-daemon" > /dev/null; then
+        uwsm app -- swww-daemon &
+        sleep 0.5
     fi
 
-    # 3. Restore Wallpaper
-    # Restarts swww-daemon and applies the last used wallpaper
-    swww-daemon &
-    sleep 0.5
     if [ -f "$WALLPAPER_CACHE" ]; then
         swww img "$(cat "$WALLPAPER_CACHE")" --transition-type none
     fi
     
-    # 4. Remove lock file & Notify
+    # 4. Cleanup
     rm "$HYPRGAMEMODE"
     hyprctl notify 1 3000 0 "Gamemode Deactivated"
     
 else
     # -- ACTIVATE GAMEMODE --
     
-    # 1. Create lock file
     touch "$HYPRGAMEMODE"
     
-    # 2. Optimize Hyprland (Batch execution for atomic update)
-    # Disabling animations, blur, shadows, and rounding for performance
+    # 1. Kill Resource Hogs
+    # Stop Waybar service to save RAM/CPU
+    systemctl --user stop waybar.service
+    
+    # Stop Wallpaper Daemon (Saves VRAM)
+    # We kill it manually as it might not be a service, or use pkill for safety
+    pkill swww-daemon
+    
+    # 2. Hyprland Optimization (Batch)
+    # Disable animations, blur, shadow (new syntax), rounding, gaps
     hyprctl --batch "\
         keyword animations:enabled 0;\
-        keyword decoration:drop_shadow 0;\
+        keyword decoration:shadow:enabled 0;\
         keyword decoration:blur:enabled 0;\
         keyword decoration:rounding 0;\
         keyword general:gaps_in 0;\
@@ -47,13 +60,6 @@ else
         keyword decoration:active_opacity 1.0;\
         keyword decoration:inactive_opacity 1.0"
     
-    # 3. Kill resource hogs
-    killall waybar
-    
-    # 4. Stop Wallpaper Daemon (Saves VRAM/RAM)
-    # We kill swww-daemon completely. The background might freeze or turn black.
-    swww kill
-    
-    # 5. Notify
+    # 3. Notify
     hyprctl notify 1 3000 0 "Gamemode Activated: Max Performance"
 fi

@@ -1,0 +1,155 @@
+/* Import colors from Matugen */
+@import "colors.rasi"
+
+* {
+    /* --- Geometry --- */
+    width: 700px; /* Wider for 2 columns */
+    border-radius: 12px;
+    
+    /* --- Image Path --- */
+    /* This points to the symlink created by theme_apply.sh */
+    img-background: url("~/.cache/current_rofi_bg.jpg", width);
+}
+
+window {
+    transparency: "real";
+    width: @width;
+    /* Use surface color but solid/opaque */
+    background-color: @background;
+    border: 2px;
+    border-color: @border-color;
+    border-radius: @border-radius;
+    padding: 0;
+    margin: 0;
+}
+
+mainbox {
+    background-color: transparent;
+    /* Order: Image Header -> List -> Buttons */
+    children: [inputbar, message, listview, mode-switcher];
+    spacing: 0px;
+    padding: 0px;
+}
+
+/* --- Header / Input Bar --- */
+inputbar {
+    /* The Wallpaper Header */
+    background-image: @img-background;
+    background-color: @background-alt;
+    text-color: @foreground;
+    
+    /* Size of the header image area */
+    padding: 120px 20px 20px 20px; 
+    
+    /* Align search box to bottom of image */
+    children: [prompt, entry];
+    orientation: horizontal;
+    spacing: 10px;
+}
+
+prompt {
+    enabled: true;
+    background-color: @selected;
+    text-color: @background;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font: "JetBrainsMono Nerd Font Bold 10";
+    vertical-align: 0.5;
+}
+
+entry {
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black for contrast */
+    text-color: #ffffff; /* Always white text on image for readability */
+    placeholder: "Search...";
+    placeholder-color: #aaaaaa;
+    padding: 10px 14px;
+    border-radius: 8px;
+    vertical-align: 0.5;
+}
+
+/* --- List View --- */
+listview {
+    background-color: transparent;
+    columns: 2; /* Two columns as requested */
+    lines: 6;   /* Adjust height */
+    spacing: 5px;
+    cycle: true;
+    dynamic: true;
+    scrollbar: false;
+    padding: 20px;
+    margin: 0;
+}
+
+element {
+    background-color: transparent;
+    text-color: @foreground;
+    orientation: horizontal;
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+element-icon {
+    background-color: transparent;
+    text-color: inherit;
+    size: 24px;
+    cursor: inherit;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    highlight: inherit;
+    cursor: inherit;
+    vertical-align: 0.5;
+    margin: 0 0 0 10px;
+}
+
+element selected {
+    background-color: @selected;
+    text-color: @background;
+}
+
+element urgent {
+    background-color: @urgent;
+    text-color: @background;
+}
+
+element active {
+    background-color: @active;
+    text-color: @background;
+}
+
+/* --- Mode Switcher (Bottom Tabs) --- */
+mode-switcher {
+    background-color: @background-alt;
+    spacing: 10px;
+    padding: 10px 20px;
+}
+
+button {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button selected {
+    background-color: @background; /* Slightly different shade */
+    text-color: @selected;      /* Highlight text color */
+    border: 0px 0px 2px 0px;    /* Underline effect */
+    border-color: @selected;
+}
+
+/* --- Message (Error/Info) --- */
+message {
+    background-color: transparent;
+    padding: 10px 20px;
+}
+
+textbox {
+    padding: 10px;
+    border-radius: 6px;
+    background-color: @background-alt;
+    text-color: @foreground;
+}

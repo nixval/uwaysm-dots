@@ -1,11 +1,11 @@
 imports {
-    // "modules/common.kdl"
-    // "modules/base.kdl"
-    // "modules/system.kdl"
+    "modules/common.kdl"
+    "modules/base.kdl"
+    "modules/system.kdl"
     // "modules/nvidia.kdl"
     "modules/compositor.kdl"
     "modules/hyprland.kdl"
-    // "modules/vm"
+    "modules/vm"
 }
 
 packages {
@@ -16,5 +16,6 @@ packages {
 }
 
 excludes {
+    pkg-config
     // Add packages to exclude
 }

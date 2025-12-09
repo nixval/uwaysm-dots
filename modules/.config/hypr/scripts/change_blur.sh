@@ -1,69 +1,84 @@
 #!/bin/bash
 
 # ==============================================================================
-# HYPRLAND BLUR ADJUSTER (PERSISTENT)
+# HYPRLAND BLUR ADJUSTER (SIZE & PASSES)
 # ==============================================================================
-# Usage: ./change_blur.sh {up|down}
-# Context: Increases or decreases blur size and saves state.
+# Usage: ./change_blur.sh {size|passes} {up|down}
 # ==============================================================================
 
-# File to store persistent blur configuration
 CONFIG_FILE="$HOME/.config/hypr/configs/generated/blur.conf"
 
-# Step size (how much to change blur per press)
-STEP=2
-# Maximum reasonable blur size (going too high kills GPU)
-MAX_BLUR=20
-# Minimum blur size
-MIN_BLUR=0
+# 1. Validate Arguments & Set Constants
+MODE=$1
+ACTION=$2
 
-# Ensure the config file exists
-if [ ! -f "$CONFIG_FILE" ]; then
-    touch "$CONFIG_FILE"
-    echo "decoration:blur:size = 8" >> "$CONFIG_FILE"
-fi
-
-# 1. Get current blur size
-# We use 'grep' first to safeguard against empty returns, defaulting to 8 if not found
-CURRENT_SIZE=$(hyprctl getoption decoration:blur:size -j | jq '.int')
-
-if [ -z "$CURRENT_SIZE" ]; then
-    CURRENT_SIZE=8
-fi
-
-# 2. Calculate new size
-if [ "$1" == "up" ]; then
-    NEW_SIZE=$((CURRENT_SIZE + STEP))
-    if [ "$NEW_SIZE" -gt "$MAX_BLUR" ]; then
-        NEW_SIZE=$MAX_BLUR
-    fi
-elif [ "$1" == "down" ]; then
-    NEW_SIZE=$((CURRENT_SIZE - STEP))
-    if [ "$NEW_SIZE" -lt "$MIN_BLUR" ]; then
-        NEW_SIZE=$MIN_BLUR
-    fi
-else
-    echo "Usage: $0 {up|down}"
+if [[ -z "$MODE" || -z "$ACTION" ]]; then
+    echo "Usage: $0 {size|passes} {up|down}"
     exit 1
 fi
 
-# 3. Apply changes (Runtime)
-hyprctl keyword decoration:blur:size $NEW_SIZE
+# Define specific constraints based on mode
+case $MODE in
+    size)
+        HYPR_VAR="decoration:blur:size"
+        STEP=2
+        MAX_VAL=20
+        MIN_VAL=0
+        ;;
+    passes)
+        HYPR_VAR="decoration:blur:passes"
+        STEP=1
+        MAX_VAL=10  # High passes are very expensive on GPU
+        MIN_VAL=0
+        ;;
+    *)
+        echo "Invalid mode. Use 'size' or 'passes'."
+        exit 1
+        ;;
+esac
 
-# 4. Save changes (Persistence)
-# We ensure 'enabled' is true if size > 0, just in case
-if [ "$NEW_SIZE" -gt 0 ]; then
-     # Update or append size
-    if grep -q "decoration:blur:size" "$CONFIG_FILE"; then
-        sed -i "s|^decoration:blur:size.*|decoration:blur:size = $NEW_SIZE|g" "$CONFIG_FILE"
-    else
-        echo "decoration:blur:size = $NEW_SIZE" >> "$CONFIG_FILE"
-    fi
-    # Ensure blur is enabled logic could be handled here or globally
-else
-    # If size is 0, save it as 0
-    sed -i "s|^decoration:blur:size.*|decoration:blur:size = 0|g" "$CONFIG_FILE"
+# Ensure config file exists
+if [ ! -f "$CONFIG_FILE" ]; then
+    touch "$CONFIG_FILE"
 fi
 
-# 5. Notification
-notify-send -u low -t 1000 -h string:x-canonical-private-synchronous:blur_notify "Blur Amount" "Size: $NEW_SIZE"
+# 2. Get Current Value (Runtime)
+# Use jq to extract the integer value safely
+CURRENT_VAL=$(hyprctl getoption "$HYPR_VAR" -j | jq '.int')
+
+# Default fallback if 0 or empty (safety net)
+if [[ -z "$CURRENT_VAL" ]]; then
+    CURRENT_VAL=0
+fi
+
+# 3. Calculate New Value
+if [ "$ACTION" == "up" ]; then
+    NEW_VAL=$((CURRENT_VAL + STEP))
+    if [ "$NEW_VAL" -gt "$MAX_VAL" ]; then
+        NEW_VAL=$MAX_VAL
+    fi
+elif [ "$ACTION" == "down" ]; then
+    NEW_VAL=$((CURRENT_VAL - STEP))
+    if [ "$NEW_VAL" -lt "$MIN_VAL" ]; then
+        NEW_VAL=$MIN_VAL
+    fi
+else
+    echo "Usage: $0 {size|passes} {up|down}"
+    exit 1
+fi
+
+# 4. Apply Changes (Runtime)
+hyprctl keyword "$HYPR_VAR" "$NEW_VAL"
+
+# 5. Persist Changes (File)
+# Check if the specific property exists in the file
+if grep -q "$HYPR_VAR" "$CONFIG_FILE"; then
+    # Update existing line using a separator that won't conflict with key names
+    sed -i "s|^$HYPR_VAR.*|$HYPR_VAR = $NEW_VAL|g" "$CONFIG_FILE"
+else
+    # Append if not found
+    echo "$HYPR_VAR = $NEW_VAL" >> "$CONFIG_FILE"
+fi
+
+# 6. Notification
+notify-send -u low -t 1000 -h string:x-canonical-private-synchronous:blur_notify "Blur Update" "$MODE set to: $NEW_VAL"

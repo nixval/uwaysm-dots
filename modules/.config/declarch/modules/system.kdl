@@ -5,7 +5,8 @@ packages {
   meson cpio cmake pkgconf gcc
 
   grub-btrfs snapper snap-pac inotify-tools
-
+  intel-media-driver libva-intel-driver libva-utils
+  envycontrol auto-cpufreq thermald
   networkmanager network-manager-applet
 
   bluez bluez-utils 

@@ -1,5 +1,2 @@
 packages {
-  uwsm waybar swaync swww matugen
-  dunst mako swaync swaybg
-  hyprlock hypridle
 }

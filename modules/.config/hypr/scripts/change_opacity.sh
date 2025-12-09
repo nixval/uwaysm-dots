@@ -33,4 +33,4 @@ echo "decoration:active_opacity=$NEW" > "$CONFIG_FILE"
 echo "decoration:inactive_opacity=$NEW" >> "$CONFIG_FILE"
 
 # Optional: Notify user
-# notify-send -h string:x-canonical-private-synchronous:sys-notify -u low "Opacity: $NEW"
+notify-send -h string:x-canonical-private-synchronous:sys-notify -u low "Opacity: $NEW"
