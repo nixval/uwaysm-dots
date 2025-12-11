@@ -1,104 +1,85 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# WALLPAPER SELECTOR (ROFI + THUMBNAIL CACHING)
+# WALLPAPER SELECTOR (ROFI + ARRAY MAPPING)
+# ==============================================================================
+# This script lists wallpapers using Rofi and applies the selection using UWSM.
+# It uses an index-based approach (mapfile) to handle duplicate filenames safely.
 # ==============================================================================
 
 # 1. Configuration
 WALLPAPER_DIR="$HOME/Pictures/wallpapers"
 CACHE_DIR="$HOME/.cache/rofi-wallpaper-thumbs"
-SCRIPT_APPLY="$HOME/.config/hypr/scripts/theme_apply.sh"
+# Best Practice: Use 'uwsm app' to execute the apply script.
+# This ensures the script runs within the managed session scope.
+SCRIPT_APPLY="uwsm app -- $HOME/.config/hypr/scripts/theme_apply.sh"
 
-# 2. Setup Cache Directory
-# Create the cache directory if it doesn't exist
-if [ ! -d "$CACHE_DIR" ]; then
-    mkdir -p "$CACHE_DIR"
-fi
+# 2. Setup Cache
+mkdir -p "$CACHE_DIR"
 
-# 3. Function: Generate List & Manage Cache
-# This logic checks if a thumbnail exists.
-# If YES: Use the thumbnail for Rofi icon (Fast).
-# If NO: Use the original image (Slow) but generate a thumbnail in background for next time.
-generate_list() {
-    find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | sort | while read -r file; do
-        filename=$(basename "$file")
-        
-        # Create a unique hash for the thumbnail based on the full path
-        # This prevents conflict if two folders have "wallpaper.jpg"
-        hash=$(echo -n "$file" | md5sum | awk '{print $1}')
-        thumb="$CACHE_DIR/$hash.jpg"
-        
-        # Check if thumbnail exists
-        if [ -f "$thumb" ]; then
-            icon_path="$thumb"
-        else
-            # If no thumb, use original temporarily
-            icon_path="$file"
-            # Generate thumb in background (silently) for next run
-            # Resize to 300px width, strip metadata for speed
-            convert "$file" -resize 300x -strip -quality 80 "$thumb" &
-        fi
+# 3. Generate File List (Safety & Performance)
+# We load all file paths into a Bash Array (FILES).
+# This allows us to retrieve the exact path using the index returned by Rofi,
+# preventing issues with duplicate filenames.
+shopt -s nullglob
+mapfile -t FILES < <(find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | sort)
 
-        # Output to Rofi: Display Name \0 icon \x1f Icon Path
-        echo -en "${filename}\0icon\x1f${icon_path}\n"
-    done
-}
+# 4. Build Rofi Input
+# Iterate through the array to build the display string with icons.
+ROFI_INPUT=""
+for file in "${FILES[@]}"; do
+    filename=$(basename "$file")
+    
+    # Generate a unique hash for the thumbnail based on the full path
+    hash=$(echo -n "$file" | md5sum | awk '{print $1}')
+    thumb="$CACHE_DIR/$hash.jpg"
+    
+    # Performance: Check if a thumbnail exists.
+    # If YES: Use it.
+    # If NO: Use the original file as the icon (Do not generate here to avoid lag).
+    if [ -f "$thumb" ]; then
+        icon="$thumb"
+    else
+        icon="$file"
+    fi
 
-# 4. Launch Rofi
-# - columns: 4 (Grid)
-# - lines: 4 (Limits height, forces scrolling for more items)
-# - fixed-height: false (Allows window to shrink if few items)
-# - scrollbar: true (Visual cue)
-SELECTED=$(generate_list | rofi -dmenu \
+    # Rofi Format: Display Name \0 icon \x1f Icon Path
+    ROFI_INPUT+="${filename}\0icon\x1f${icon}\n"
+done
+
+# 5. Launch Rofi
+# We use '-format i' to return the INDEX (0, 1, 2...) of the selection.
+SELECTED_INDEX=$(echo -e "$ROFI_INPUT" | rofi -dmenu \
     -p "Wallpaper" \
     -i \
     -show-icons \
     -theme-str '
-        window { 
-            width: 1200px;
-            /* Dynamic height or fixed max height */
-            height: 800px; 
-            border-radius: 10px;
-        }
-        listview { 
-            columns: 4; 
-            lines: 4; 
-            spacing: 20px; 
-            padding: 20px;
-            /* This ensures left-to-right fill, then down */
-            flow: horizontal;
-            fixed-height: false;
-            scrollbar: true; 
-        }
-        scrollbar {
-            handle-width: 5px;
-        }
-        element { 
-            orientation: vertical; 
-            padding: 10px; 
-            border-radius: 8px;
-        }
-        element-icon { 
-            size: 200px; 
-            horizontal-align: 0.5;
-            vertical-align: 0.5;
-        }
-        element-text { 
-            horizontal-align: 0.5; 
-            vertical-align: 0.5;
-            padding: 10px 0 0 0;
-        }
-    ')
+        window { width: 1200px; height: 800px; border-radius: 10px; }
+        listview { columns: 4; lines: 4; spacing: 20px; padding: 20px; flow: horizontal; fixed-height: false; }
+        element { orientation: vertical; padding: 10px; border-radius: 8px; }
+        element-icon { size: 200px; }
+        element-text { horizontal-align: 0.5; padding: 10px 0 0 0; }
+    ' \
+    -format 'i')
 
-# 5. Handle Selection
-if [ -n "$SELECTED" ]; then
-    # Find original file again based on name
-    FULL_PATH=$(find "$WALLPAPER_DIR" -type f -name "$SELECTED" | head -n 1)
+# 6. Process Selection
+# Validate that the output is an integer (an index).
+if [[ "$SELECTED_INDEX" =~ ^[0-9]+$ ]]; then
+    # Retrieve the full path from the array using the index
+    FULL_PATH="${FILES[$SELECTED_INDEX]}"
     
     if [ -f "$FULL_PATH" ]; then
-        "$SCRIPT_APPLY" "$FULL_PATH"
-        notify-send -i "$HOME/.cache/current_wallpaper.png" "Wallpaper Updated" "Applied successfully via Matugen"
+        # Execute the apply script via UWSM
+        $SCRIPT_APPLY "$FULL_PATH"
+        
+        # Smart Caching:
+        # Generate a thumbnail ONLY for the selected wallpaper if it doesn't exist.
+        # This builds the cache organically without freezing the system.
+        hash=$(echo -n "$FULL_PATH" | md5sum | awk '{print $1}')
+        if [ ! -f "$CACHE_DIR/$hash.jpg" ]; then
+             convert "$FULL_PATH" -resize 300x -strip -quality 80 "$CACHE_DIR/$hash.jpg" &
+        fi
     else
-        notify-send -u critical "Error" "Could not find path for: $SELECTED"
+        notify-send -u critical "Error" "Selected file not found on disk."
     fi
 fi

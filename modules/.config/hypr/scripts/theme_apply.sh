@@ -1,74 +1,114 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-# ==============================================================================
-# THEME APPLIER (MATUGEN + SWWW)
-# ==============================================================================
-# Usage: ./theme_apply.sh /path/to/wallpaper.jpg
-# Context: Updates wallpaper, generates colors, and reloads system components.
-# ==============================================================================
+# -----------------------------------------------------------------------------
+# Theme Applicator (Ultra-Fast Parallel Version)
+# -----------------------------------------------------------------------------
+# Optimization Strategy: "Visuals First"
+# 1. Trigger swww immediately in the background (Instant feedback).
+# 2. Run heavy image conversions (Magick) in the background.
+# 3. Run Matugen (Colors) in the foreground.
+# -----------------------------------------------------------------------------
 
+# Variables
 WALLPAPER_PATH="$1"
-CACHE_FILE="$HOME/.cache/current_wallpaper"
-CACHE_IMG="$HOME/.cache/current_wallpaper.png"
-NEW_WALL="$1"
-CACHE_ROFI="$HOME/.cache/current_rofi_bg.jpg"
-# Validation
+WB_DIR="$HOME/.config/waybar"
+CACHE_DIR="$HOME/.cache"
+CACHE_IMG="$CACHE_DIR/current_wallpaper.png"
+ROFI_BG="$CACHE_DIR/current_rofi_bg.jpg"
+
+# 1. Input Validation
 if [ -z "$WALLPAPER_PATH" ] || [ ! -f "$WALLPAPER_PATH" ]; then
-    notify-send -u critical "System Error" "Error: Invalid wallpaper path. \n Please refer to this path: \n ~/Pictures/wallpapers/"
+    notify-send -u critical "Theme Error" "Invalid wallpaper path."
     exit 1
 fi
 
-# 1. Update Cache
-# Store path as text for scripts to read
-echo "$WALLPAPER_PATH" > "$CACHE_FILE"
-# Store symlink for apps that need a static path (like hyprlock)
-ln -sf "$WALLPAPER_PATH" "$CACHE_IMG"
+# -----------------------------------------------------------------------------
+# PARALLEL EXECUTION START
+# We launch independent tasks simultaneously to maximize CPU usage and 
+# minimize perceived latency.
+# -----------------------------------------------------------------------------
 
-# 2. Apply Wallpaper (Swww)
-# Ensure daemon is running
-if ! pgrep -x "swww-daemon" > /dev/null; then
-    uwsm app -- swww-daemon &
-    sleep 0.5
-fi
-swww img "$WALLPAPER_PATH" --transition-type grow --transition-pos 0.854,0.977 --transition-step 90
+# TASK A: Apply Wallpaper (Visuals - Highest Priority for UX)
+# Triggers instantly so the user sees the change while other tasks compute.
+(
+    swww img "$WALLPAPER_PATH" \
+        --transition-type grow \
+        --transition-pos 0.854,0.977 \
+        --transition-step 90
+) &
+PID_SWWW=$!
 
-# 3. Generate Colors (Matugen)
-# Assumes matugen config is set to output to ~/.config/hypr/configs/colors.conf
-# and ~/.config/waybridge/waybar/colors.css, etc.
-if command -v matugen &> /dev/null; then
-    matugen image "$WALLPAPER_PATH"
-else
-    notify-send -u critical "System Error" "Error: Matugen not found! Please install matugen first"
+# TASK B: Update Cache File (Critical for Lockscreen)
+# Convert format (JPG/GIF -> PNG) safely in the background.
+(
+    # Force remove old symlink/file to prevent format mismatch errors
+    rm -f "$CACHE_IMG"
+    
+    if command -v magick &>/dev/null; then
+        # Convert to PNG (safe for Hyprlock)
+        # [0] grabs the first frame if input is GIF
+        magick "$WALLPAPER_PATH[0]" "$CACHE_IMG"
+    else
+        # Fallback (Risky but better than nothing)
+        cp -f "$WALLPAPER_PATH" "$CACHE_IMG"
+    fi
+) &
+PID_CACHE=$!
+
+# TASK C: Generate Rofi Background (Low Priority)
+(
+    if command -v magick &>/dev/null; then
+        magick "$WALLPAPER_PATH[0]" \
+            -thumbnail 1920x1080^ \
+            -gravity center -extent 1920x1080 \
+            -strip \
+            -quality 90 \
+            "$ROFI_BG"
+    fi
+) &
+
+# TASK D: Generate Colors (Blocking)
+# We run this in foreground because we MUST wait for colors 
+# before reloading Waybar.
+matugen image "$WALLPAPER_PATH" || {
+    notify-send -u critical "Matugen Error" "Failed to generate colors."
     exit 1
+}
+
+# -----------------------------------------------------------------------------
+# SYNCHRONIZATION & RELOAD
+# -----------------------------------------------------------------------------
+
+# 1. Update Config Files
+if [ -f "$WB_DIR/colors.css.tmp" ]; then
+    cp -a "$WB_DIR/colors.css" "$WB_DIR/colors.css.bak" 2>/dev/null || true
+    mv -f "$WB_DIR/colors.css.tmp" "$WB_DIR/colors.css"
 fi
 
-if command -v magick &> /dev/null; then
-    magick "$NEW_WALL" \
-        -resize 1920x1080^ \
-        -gravity center \
-        -extent 1920x1080 \
-        -blur 0x10 \
-        -strip \
-        -quality 90 \
-        "$CACHE_ROFI"
-fi
+# 2. Reload Services (Systemd/UWSM)
+# Reload UI components now that colors are ready.
+pkill -SIGUSR1 kitty
+systemctl --user reload waybar.service
+systemctl --user reload swaync.service || swaync-client --reload-css
 
-sleep 0.5
-# 4. Reload Services (Systemd/UWSM)
-
-# Waybar: Reload CSS and Config
-if systemctl --user is-active --quiet waybar.service; then
-    systemctl --user reload-or-restart waybar.service
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+current_theme=$(gsettings get org.gnome.desktop.interface gtk-theme)
+current_theme=$(gsettings get org.gnome.desktop.interface gtk-theme)
+if [[ "$current_theme" == *'adw-gtk3'* ]]; then
+    # Switch to something else briefly
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+    # Switch back
+    gsettings set org.gnome.desktop.interface gtk-theme "$current_theme"
 else
-    systemctl --user start waybar.service
+    # Force set to adw-gtk3-dark if not set
+    gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 fi
 
-# SwayNC: Reload CSS
-swaync-client --reload-css
+uwsm app -- hyprctl reload
 
-# 5. Reload Hyprland
-# To apply new variables from colors.conf
-hyprctl reload
+# 3. Final Wait
+# We wait for the cache generation to finish purely so the notification 
+# below shows the correct icon. SWWW and Waybar are already updated by now.
+wait $PID_CACHE
 
-# # 6. Notification
-# notify-send 1 2000 0 "Wallpaper Updated!"
+notify-send -u low -i "$CACHE_IMG" "Theme Applied" "Wallpaper updated."

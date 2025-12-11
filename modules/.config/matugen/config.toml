@@ -1,10 +1,9 @@
 [config]
-reload_apps = true
+reload_apps = false
 set_wallpaper = false 
 wallpaper_tool = 'Swww'
 
 [config.reload_apps_list]
-waybar = true
 dunst = true
 kitty = true
 
@@ -18,7 +17,7 @@ output_path = "~/.config/hypr/colors.conf"
 # 2. Waybar
 [templates.waybar]
 input_path = "~/.config/matugen/templates/waybar-colors.css"
-output_path = "~/.config/waybar/colors.css"
+output_path = "~/.config/waybar/colors.css.tmp"
 
 # 3. Kitty
 [templates.kitty]
@@ -33,3 +32,11 @@ output_path = "~/.config/rofi/colors.rasi"
 [templates.swaync]
 input_path = "~/.config/matugen/templates/swaync-colors.css"
 output_path = "~/.config/swaync/colors.css"
+
+[templates.gtk3]
+input_path = "~/.config/matugen/templates/gtk-colors.css"
+output_path = "~/.config/gtk-3.0/matugen.css"
+
+[templates.gtk4]
+input_path = "~/.config/matugen/templates/gtk-colors.css"
+output_path = "~/.config/gtk-4.0/matugen.css"

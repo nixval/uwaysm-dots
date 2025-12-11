@@ -1,13 +1,19 @@
 /* Import colors from Matugen */
 @import "colors.rasi"
+/*
+    # Colors Variables from Matugen
+    @background @background-alt @foreground @selected
+    @active @urgent @text-color @border-color
+*/
 
 * {
     /* --- Geometry --- */
-    width: 700px; /* Wider for 2 columns */
+    width: 700px; 
     border-radius: 12px;
     
     /* --- Image Path --- */
     /* This points to the symlink created by theme_apply.sh */
+    // img-background: url("~/.cache/current_wallpaper.png", width);
     img-background: url("~/.cache/current_rofi_bg.jpg", width);
 }
 
@@ -15,10 +21,11 @@ window {
     transparency: "real";
     width: @width;
     /* Use surface color but solid/opaque */
+    // background-color: #15121880;   
     background-color: @background;
     border: 2px;
     border-color: @border-color;
-    border-radius: @border-radius;
+    border-radius: 20px;
     padding: 0;
     margin: 0;
 }
@@ -58,8 +65,8 @@ prompt {
 }
 
 entry {
-    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black for contrast */
-    text-color: #ffffff; /* Always white text on image for readability */
+    background-color: rgba(0, 0, 0, 0.5); 
+    text-color: #ffffff; 
     placeholder: "Search...";
     placeholder-color: #aaaaaa;
     padding: 10px 14px;
@@ -70,8 +77,8 @@ entry {
 /* --- List View --- */
 listview {
     background-color: transparent;
-    columns: 2; /* Two columns as requested */
-    lines: 6;   /* Adjust height */
+    columns: 2; 
+    lines: 6;  
     spacing: 5px;
     cycle: true;
     dynamic: true;

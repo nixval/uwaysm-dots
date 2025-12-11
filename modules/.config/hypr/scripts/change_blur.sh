@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ==============================================================================
-# HYPRLAND BLUR ADJUSTER (SIZE & PASSES)
+# HYPRLAND BLUR ADJUSTER (WITH SLIDER NOTIFICATION)
 # ==============================================================================
 # Usage: ./change_blur.sh {size|passes} {up|down}
 # ==============================================================================
@@ -21,15 +21,17 @@ fi
 case $MODE in
     size)
         HYPR_VAR="decoration:blur:size"
-        STEP=2
-        MAX_VAL=20
+        STEP=1
+        MAX_VAL=20  # Arbitrary max for slider calculation
         MIN_VAL=0
+        NAME="Blur Size"
         ;;
     passes)
         HYPR_VAR="decoration:blur:passes"
         STEP=1
-        MAX_VAL=10  # High passes are very expensive on GPU
+        MAX_VAL=10  # High passes are expensive, capping at 10 for slider
         MIN_VAL=0
+        NAME="Blur Passes"
         ;;
     *)
         echo "Invalid mode. Use 'size' or 'passes'."
@@ -80,5 +82,12 @@ else
     echo "$HYPR_VAR = $NEW_VAL" >> "$CONFIG_FILE"
 fi
 
-# 6. Notification
-notify-send -u low -t 1000 -h string:x-canonical-private-synchronous:blur_notify "Blur Update" "$MODE set to: $NEW_VAL"
+# 6. Notification with Slider
+# Logic: Calculate percentage for the progress bar (Value / Max * 100)
+# Use integer arithmetic
+PERCENTAGE=$(( (NEW_VAL * 100) / MAX_VAL ))
+
+notify-send -u low -t 1000 \
+    -h string:x-canonical-private-synchronous:blur_notify \
+    -h int:value:"$PERCENTAGE" \
+    "$NAME" "Value: $NEW_VAL / $MAX_VAL"

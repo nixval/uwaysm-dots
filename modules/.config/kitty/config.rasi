@@ -5,7 +5,7 @@ configuration {
     modi: "drun,run,filebrowser,window";
     show-icons: true;
     display-drun: "Apps";
-    font: "Sans 12";
+    font: "JetBrainsMono Nerd Font 12";
 }
 
 window {

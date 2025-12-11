@@ -4,6 +4,7 @@ packages {
   xdg-desktop-portal-hyprland // Bridge for Window management
   xdg-desktop-portal-gtk // Bridge for GTK dialog
   qt5-wayland qt6-wayland // QT apps to show natively
+  qt5ct qt6ct
 
   // Session & Security (Mandatory)
   hyprpolkitagent // Auth Agen if apps need passwd
@@ -25,5 +26,12 @@ packages {
   playerctl // media control via keyboard
   pamixer // volume control
   wl-clipboard // for copy-paste
+  adw-gtk-theme
+  libadwaita nwg-look 
   network-manager-applet // wifi tray on waybar
+  ttf-jetbrains-mono-nerd
+
+  flatpak:org.gtk.Gtk3theme.adw-gtk3 
+  flatpak:org.gtk.Gtk3theme.adw-gtk3-dark
+
 }

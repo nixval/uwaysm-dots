@@ -1,165 +1,200 @@
 @import "colors.css";
-/* Matugen Variable
- * @define-color shadow {{colors.shadow.default.hex}};
-@define-color text {{colors.on_surface.default.hex}};
-@define-color text-alt {{colors.on_surface_variant.default.hex}};
-@define-color base {{colors.surface.default.hex}};
-@define-color base-alt {{colors.surface_container.default.hex}};
-@define-color surface {{colors.surface_container_high.default.hex}};
-@define-color overlay {{colors.surface_container_highest.default.hex}};
-@define-color selected {{colors.primary.default.hex}};
-@define-color selected-text {{colors.on_primary.default.hex}};
-@define-color hover {{colors.secondary.default.hex}};
-@define-color hover-text {{colors.on_secondary.default.hex}};
-@define-color urgent {{colors.error.default.hex}};
-@define-color urgent-text {{colors.on_error.default.hex}};
-*/
 
 /* --- Global Setting --- */
 * {
     font-family: "JetBrainsMono Nerd Font";
     font-weight: bold;
+    transition: 0.2s; 
 }
 
-/* --- Control Center  --- */
+/* --- Control Center Main Window --- */
 .control-center {
-    background: @base;
-    border-radius: 20px;
-    border: 2px solid @surface;
-    box-shadow: 0 0 10px @shadow;
-    padding: 10px;
+    /* Glassmorphism Effect */
+    background: alpha(@base, 0.75); 
+    
+    border-radius: 24px;
+    border: 1px solid alpha(@surface, 0.5);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    padding: 14px;
 }
 
-/* Widget Container */
+/* --- Widget Containers (Cards) --- */
 .widget-title,
 .widget-dnd,
-.widget-mpris {
-    background: @base-alt;
-    border-radius: 15px;
-    margin: 5px;
+.widget-mpris,
+.widget-volume,
+.widget-backlight,
+.widget-buttons-grid {
+    background: alpha(@surface, 0.5); 
+    border-radius: 16px;
+    margin: 6px 0;
     padding: 10px;
-    border: 1px solid @surface;
+    border: 1px solid alpha(@overlay, 0.2);
 }
 
-/* --- Notification Popups --- */
+/* --- Title Widget --- */
+.widget-title {
+    margin-bottom: 10px;
+}
+
+.widget-title > label {
+    font-size: 18px;
+    color: @text;
+    margin-left: 10px;
+}
+
+.widget-title > button {
+    background: @surface;
+    color: @text;
+    border-radius: 12px;
+    padding: 8px 12px;
+    border: none;
+    font-weight: 600;
+}
+
+.widget-title > button:hover {
+    background: @urgent;
+    color: @base;
+}
+
+/* --- Buttons Grid (Quick Toggles) --- */
+.widget-buttons-grid {
+    background: transparent;
+    padding: 0;
+    margin: 5px 0;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: alpha(@surface, 0.6);
+    color: @text;
+    border-radius: 14px;
+    padding: 12px;
+    margin: 4px;
+    border: none;
+    font-size: 20px;
+    min-width: 60px;
+    min-height: 50px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background: @hover;
+    color: @base;
+}
+
+/* --- Sliders (Volume & Brightness) --- */
+.widget-volume,
+.widget-backlight {
+    background: alpha(@surface, 0.5);
+    border-radius: 16px;
+}
+
+/* CSS GTK Slider Styling */
+scale trough {
+    background: alpha(@overlay, 0.4);
+    border-radius: 12px;
+    min-height: 8px;
+}
+
+scale highlight {
+    background: linear-gradient(to right, @selected, @hover);
+    border-radius: 12px;
+}
+
+/* --- MPRIS (Music Player) --- */
+.widget-mpris {
+    background: alpha(@base, 0.4); 
+    color: @text;
+}
+
+.widget-mpris-title {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.widget-mpris-subtitle {
+    font-size: 12px;
+    color: @text-alt;
+}
+
+/* Play/Pause/Next */
+.widget-mpris button {
+    border-radius: 50%;
+    padding: 6px;
+}
+.widget-mpris button:hover {
+    background: @surface;
+}
+
+/* --- DND Switch --- */
+.widget-dnd {
+    background: alpha(@surface, 0.5);
+}
+
+.widget-dnd > switch {
+    background: @overlay;
+    border-radius: 14px;
+}
+
+.widget-dnd > switch:checked {
+    background: @urgent;
+    border: 1px solid @urgent;
+}
+
+/* --- Notifications --- */
 .notification-row {
     outline: none;
-    margin: 5px; 
+    margin: 10px 0;
 }
 
 .notification {
-    background: @base;
-    border-radius: 15px;
-    border: 2px solid @selected; 
-    box-shadow: 0 0 8px @shadow;
-    padding: 0;
-    margin: 0;
+    background: alpha(@base, 0.5); 
+    border-radius: 18px;
+    border: 1px solid @selected;
+    padding: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
-/* Header Notification */
+/* Header Notifikasi */
 .notification-default {
     background: transparent;
     color: @text;
 }
 
+/* Body Notifikasi */
 .notification-content {
     background: transparent;
-    padding: 10px;
+    padding: 5px;
 }
 
 .summary {
-    color: @text;
-    font-size: 14px;
+    color: @selected; 
+    font-size: 15px;
     font-weight: 800;
+}
+
+.body {
+    color: @text;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .time {
     color: @text-alt;
     font-size: 11px;
-    margin-right: 10px;
+    margin-right: 5px;
 }
 
-.body {
-    color: @text-alt;
-    font-size: 13px;
-    font-weight: 500;
-}
-
-/* --- Buttons & Actions --- */
+/* Actions (Reply, etc) */
 .notification-action {
     color: @base;
     background: @selected;
     border-radius: 10px;
-    padding: 6px;
+    padding: 8px;
     margin: 5px;
     border: none;
 }
 
 .notification-action:hover {
     background: @hover;
-    color: @base;
-}
-
-/* --- Widgets Specifics --- */
-
-/* Mpris (Music Player) */
-.widget-mpris {
-    background: @base-alt;
-}
-.widget-mpris-title {
-    font-size: 14px;
-    color: @text;
-}
-.widget-mpris-subtitle {
-    font-size: 12px;
-    color: @text-alt;
-}
-
-/* Volume & Brightness Sliders */
-.widget-volume,
-.widget-backlight {
-    background: @base-alt;
-    border-radius: 15px;
-    margin: 5px;
-    padding: 5px;
-}
-
-trough {
-    background: @surface;
-    border-radius: 15px;
-    min-height: 8px;
-}
-
-highlight {
-    background: @selected;
-    border-radius: 15px;
-}
-
-/* DND Switch */
-.widget-dnd {
-    color: @text;
-    margin: 10px 5px;
-}
-
-.widget-dnd > switch {
-    background: @surface;
-    border-radius: 15px;
-}
-
-.widget-dnd > switch:checked {
-    background: @urgent; 
-}
-
-/* Clear All Button */
-.widget-title > button {
-    background: @surface;
-    color: @text;
-    border-radius: 10px;
-    padding: 5px 10px;
-    border: none;
-}
-
-.widget-title > button:hover {
-    background: @urgent;
     color: @base;
 }

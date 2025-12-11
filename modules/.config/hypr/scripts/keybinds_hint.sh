@@ -1,17 +1,43 @@
 #!/usr/bin/env bash
 
 # 1. Check for running instances
-# Stops the script if it's already running to prevent overlap
 if pgrep -x "rofi" > /dev/null; then
     pkill rofi
     exit 0
 fi
 
-# 2. Configuration Variables
-KEYBINDS_FILE="$HOME/.config/hypr/configs/keybinds.conf"
+CONFIG_DIR="$HOME/.config/hypr/configs"
 
-# 3. Parse Logic
-# We filter strictly for 'bind =' and 'bindd =' to ignore 'bindel', 'bindl', etc.
+SEARCH_FILES=(
+    # Feel free to rid off something you didn't use
+    "$CONFIG_DIR/keybinds.conf"
+    "$CONFIG_DIR/extra/plugins.conf"
+    "$CONFIG_DIR/extra/keybinds.conf"
+    "$CONFIG_DIR/extra/dms.conf"
+    "$CONFIG_DIR/extra/noctalia.conf" 
+    # "$CONFIG_DIR/quickshell.conf" 
+)
+
+# ==============================================================================
+# FILE VALIDATION
+# ==============================================================================
+VALID_FILES=()
+for file in "${SEARCH_FILES[@]}"; do
+    if [ -f "$file" ]; then
+        VALID_FILES+=("$file")
+    fi
+done
+
+if [ ${#VALID_FILES[@]} -eq 0 ]; then
+    notify-send -u critical "Keybinds Error" "No config files found!"
+    exit 1
+fi
+
+# ==============================================================================
+# PARSE LOGIC (AWK)
+# ==============================================================================
+# We pass "${VALID_FILES[@]}" to awk, which natively handles multiple files sequentially.
+
 awk '
     BEGIN {
         FS = ","
@@ -25,23 +51,23 @@ awk '
         desc = ""
         is_bindd = 0
 
-        # Check if it is "bindd" (which has description inside the config syntax)
+        # Check if it is "bindd"
         if (line ~ /^[[:space:]]*bindd/) {
             is_bindd = 1
         }
 
-        # 2. Extract Description from Comment (#) if present (Priority for normal bind)
+        # 2. Extract Description from Comment (#)
         if (match(line, /#/)) {
             comment_desc = substr(line, RSTART+1)
             gsub(/^[ \t]+|[ \t]+$/, "", comment_desc)
-            line = substr(line, 1, RSTART-1) # Remove comment from parsing line
+            line = substr(line, 1, RSTART-1) 
         }
 
         # 3. Clean and Split fields
         gsub(/^[ \t]+|[ \t]+$/, "", line)
         n = split(line, fields, ",")
 
-        # Field 1 cleanup: "bind = SUPER" -> "SUPER"
+        # Field 1 cleanup
         gsub(/^bindd?[[:space:]]*=[[:space:]]*/, "", fields[1])
         
         mods = fields[1]
@@ -49,23 +75,16 @@ awk '
         
         # 4. Handle "bind" vs "bindd" structure
         if (is_bindd == 1) {
-            # bindd = MOD, KEY, DESC, DISPATCHER, ARG
             raw_desc = fields[3]
             dispatcher = fields[4]
-            # Reconstruct ARG (fields 5 onwards)
             arg = ""
             for (i = 5; i <= n; i++) arg = (arg ? arg "," : "") fields[i]
-            
-            # Use the internal description
             desc = raw_desc
         } else {
-            # bind = MOD, KEY, DISPATCHER, ARG
             dispatcher = fields[3]
-            # Reconstruct ARG (fields 4 onwards)
             arg = ""
             for (i = 4; i <= n; i++) arg = (arg ? arg "," : "") fields[i]
             
-            # Use comment description if available
             if (comment_desc != "") {
                 desc = comment_desc
             }
@@ -78,18 +97,17 @@ awk '
         gsub(/^[ \t]+|[ \t]+$/, "", dispatcher)
         gsub(/^[ \t]+|[ \t]+$/, "", arg)
 
-        # 6. Fallback Description (if empty)
+        # 6. Fallback Description
         if (desc == "") {
             if (arg != "") desc = arg
             else desc = dispatcher
             
-            # Aesthetic cleanups for fallback text
             gsub(/exec/, "", desc)
             gsub(/^\$scripts\//, "", desc)
             gsub(/uwsm app -- /, "", desc) 
         }
 
-        # 7. Format Modifiers (Beautify)
+        # 7. Format Modifiers
         gsub(/\$mainMod/, "SUPER", mods)
         gsub(/SUPER/, "SUPER +", mods)
         gsub(/SHIFT/, "SHIFT +", mods)
@@ -97,13 +115,11 @@ awk '
         gsub(/ALT/, "ALT +", mods)
 
         # 8. Print Formatted String
-        # Using HTML tags for Rofi markup
-        # Format: Bold Keybinds | Grey Description
         if (mods != "" && key != "") {
             printf "<b>%-15s %-10s</b> %s\n", mods, key, desc
         }
     }
-' "$KEYBINDS_FILE" | \
+' "${VALID_FILES[@]}" | \
 rofi -dmenu \
     -p "Keybinds" \
     -markup-rows \

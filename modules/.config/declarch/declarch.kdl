@@ -17,5 +17,6 @@ packages {
 
 excludes {
     pkg-config
+    rofi-wayland
     // Add packages to exclude
 }

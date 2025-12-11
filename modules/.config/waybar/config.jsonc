@@ -63,7 +63,7 @@ I modified from one of his waybar
 	"format-icons": [
 		"󰈸"
 	],
-	"on-click-right": "$HOME/.config/hypr/scripts/WaybarScripts.sh --nvtop"
+	"on-click-right": "$HOME/.config/hypr/scripts/sys_monitors.sh --nvtop"
 },
 
 "backlight": {
@@ -87,8 +87,8 @@ I modified from one of his waybar
 	"on-click-middle": "",
 	"on-click-right": "",
 	"on-update": "",
-	"on-scroll-up": "$HOME/.config/hypr/scripts/Brightness.sh --inc",
-	"on-scroll-down": "$HOME/.config/hypr/scripts/Brightness.sh --dec",
+	"on-scroll-up": "$HOME/.config/hypr/scripts/brightness.sh --inc",
+	"on-scroll-down": "$HOME/.config/hypr/scripts/brightness.sh --dec",
 	"smooth-scrolling-threshold": 1
 },
 
@@ -117,8 +117,7 @@ I modified from one of his waybar
 	"format-time": "{H}h {M}min",
 	"tooltip": true,
 	"tooltip-format": "{timeTo} {power}w",
-	"on-click-middle": "$HOME/.config/hypr/scripts/ChangeBlur.sh",
-	"on-click-right": "$HOME/.config/hypr/scripts/Wlogout.sh"
+	"on-click-right": "$HOME/.config/hypr/scripts/wlogout_launch.sh"
 },
 
 "bluetooth": {
@@ -230,7 +229,7 @@ I modified from one of his waybar
 	"format-alt-click": "click",
 	"tooltip": true,
 	"tooltip-format": "{used:0.1f}GB/{total:0.1f}G",
-	"on-click-right": "$HOME/.config/hypr/scripts/WaybarScripts.sh --btop"
+	"on-click-right": "$HOME/.config/hypr/scripts/sys_monitors.sh --btop"
 },
 
 "mpris": {
@@ -241,8 +240,8 @@ I modified from one of his waybar
 	"on-click": "playerctl previous",
 	"on-click-right": "playerctl next",
 	"scroll-step": 5.0,
-	"on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --inc",
-	"on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --dec",
+	"on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --inc",
+	"on-scroll-down": "$HOME/.config/hypr/scripts/volume.sh --dec",
 	"smooth-scrolling-threshold": 1,
 	"tooltip": true,
 	"tooltip-format": "{status_icon} {dynamic}\nLeft Click: previous\nMid Click: Pause\nRight Click: Next",
@@ -279,7 +278,7 @@ I modified from one of his waybar
 	"format-icons": [
 		"󰤯", "󰤟", "󰤢", "󰤥", "󰤨"
 	],
-	"on-click-right": "$HOME/.config/hypr/scripts/WaybarScripts.sh --nmtui"
+	"on-click-right": "$HOME/.config/hypr/scripts/sys_monitors.sh --nmtui"
 },
 
 "network#speed": {
@@ -331,10 +330,10 @@ I modified from one of his waybar
 		]
 	},
 	"scroll-step": 5.0,
-	"on-click": "$HOME/.config/hypr/scripts/Volume.sh --toggle",
+	"on-click": "$HOME/.config/hypr/scripts/volume.sh --toggle",
 	"on-click-right": "pavucontrol -t 3",
-	"on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --inc",
-	"on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --dec",
+	"on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --inc",
+	"on-scroll-down": "$HOME/.config/hypr/scripts/volume.sh --dec",
 	"tooltip-format": "{icon} {desc} | {volume}%",
 	"smooth-scrolling-threshold": 1
 },
@@ -363,10 +362,10 @@ I modified from one of his waybar
 	"format": "{format_source}",
 	"format-source": " {volume}%",
 	"format-source-muted": "",
-	"on-click": "$HOME/.config/hypr/scripts/Volume.sh --toggle-mic",
+	"on-click": "$HOME/.config/hypr/scripts/volume.sh --toggle-mic",
 	"on-click-right": "pavucontrol -t 4",
-	"on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --mic-inc",
-	"on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --mic-dec",
+	"on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --mic-inc",
+	"on-scroll-down": "$HOME/.config/hypr/scripts/volume.sh --mic-dec",
 	"tooltip-format": "{source_desc} | {source_volume}%",
 	"scroll-step": 5
 },
@@ -377,10 +376,10 @@ I modified from one of his waybar
 "wireplumber": {
 	"format": "{icon} {volume} %",
 	"format-muted": " Mute",
-	"on-click": "$HOME/.config/hypr/scripts/Volume.sh --toggle",
+	"on-click": "$HOME/.config/hypr/scripts/volume.sh --toggle",
 	"on-click-right": "pavucontrol -t 3",
-	"on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --inc",
-	"on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --dec",
+	"on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --inc",
+	"on-scroll-down": "$HOME/.config/hypr/scripts/volume.sh --dec",
 	"format-icons": [
 		"", "", "󰕾", ""
 	]
@@ -407,13 +406,13 @@ I modified from one of his waybar
 },
 "custom/file_manager": {
 	"format": " ",
-	"on-click": "$HOME/.config/hypr/scripts/WaybarScripts.sh --files",
+	"on-click": "$HOME/.config/hypr/scripts/sys_monitors.sh --files",
 	"tooltip": true,
 	"tooltip-format": "File Manager"
 },
 "custom/tty": {
 	"format": " ",
-	"on-click": "$HOME/.config/hypr/scripts/WaybarScripts.sh --term",
+	"on-click": "$HOME/.config/hypr/scripts/sys_monitors.sh --term",
 	"tooltip": true,
 	"tooltip-format": "Launch Terminal"
 },
@@ -423,65 +422,53 @@ I modified from one of his waybar
 	"tooltip": true,
 	"tooltip-format": "Launch Browser"
 },
-"custom/settings": {
-	"format": " ",
-	"on-click": "$HOME/.config/hypr/scripts/Kool_Quick_Settings.sh",
-	"tooltip": true,
-	"tooltip-format": "Launch KooL Hyprland Settings Menu"
-},
 "custom/cycle_wall": {
 	"format": " ",
-	"on-click": "$HOME/.config/hypr/UserScripts/WallpaperSelect.sh",
-	"on-click-right": "$HOME/.config/hypr/UserScripts/WallpaperRandom.sh",
-	"on-click-middle": "$HOME/.config/hypr/scripts/WaybarStyles.sh",
+	"on-click": "$HOME/.config/hypr/UserScripts/wallpaper_select.sh",
+	"on-click-right": "$HOME/.config/hypr/UserScripts/random_wallpaper.sh",
 	"tooltip": true,
 	"tooltip-format": "Left Click: Wallpaper Menu\nMiddle Click: Random wallpaper\nRight Click: Waybar Styles Menu"
 },
 "custom/keyboard": {
 	"exec": "cat $HOME/.cache/kb_layout",
 	"interval": 1,
-	"format": " {}",
-	"on-click": "$HOME/.config/hypr/scripts/SwitchKeyboardLayout.sh"
+	"format": " {}"
 },
-"custom/light_dark": {
-	"format": "󰔎 ",
-	"on-click": "$HOME/.config/hypr/scripts/DarkLight.sh",
-	"on-click-right": "$HOME/.config/hypr/scripts/WaybarStyles.sh",
-	"on-click-middle": "$HOME/.config/hypr/UserScripts/WallpaperSelect.sh",
-	"tooltip": true,
-	"tooltip-format": "Left Click: Switch Dark-Light Themes\nMiddle Click: Wallpaper Menu\nRight Click: Waybar Styles Menu"
-},
+// "custom/light_dark": {
+// 	"format": "󰔎 ",
+// 	"on-click": "$HOME/.config/hypr/scripts/DarkLight.sh",
+// 	"tooltip": true,
+// 	"tooltip-format": "Left Click: Switch Dark-Light Themes\nMiddle Click: Wallpaper Menu\nRight Click: Waybar Styles Menu"
+// },
 
 // Night light (Hyprsunset)
-"custom/nightlight": {
-	"return-type": "json",
-	"exec": "$HOME/.config/hypr/scripts/Hyprsunset.sh status",
-	"interval": 3,
-	"format": "{text}",
-	"min-length": 2,
-	"on-click": "$HOME/.config/hypr/scripts/Hyprsunset.sh toggle",
-	"tooltip": true,
-	"tooltip-format": "Night light toggle",
-	"escape": false
-},
+// "custom/nightlight": {
+// 	"return-type": "json",
+// 	"exec": "$HOME/.config/hypr/scripts/Hyprsunset.sh status",
+// 	"interval": 3,
+// 	"format": "{text}",
+// 	"min-length": 2,
+// 	"on-click": "$HOME/.config/hypr/scripts/Hyprsunset.sh toggle",
+// 	"tooltip": true,
+// 	"tooltip-format": "Night light toggle",
+// 	"escape": false
+// },
 
 "custom/lock": {
 	"format": "󰌾",
-	"on-click": "$HOME/.config/hypr/scripts/LockScreen.sh",
+	"on-click": "$HOME/.config/hypr/scripts/lock_sreen.sh",
 	"tooltip": true,
 	"tooltip-format": "󰷛 Screen Lock"
 },
 "custom/menu": {
 	"format": "  ",
 	"on-click": "pkill rofi || rofi -show drun -modi run,drun,filebrowser,window",
-	"on-click-middle": "$HOME/.config/hypr/UserScripts/WallpaperSelect.sh",
-	"on-click-right": "$HOME/.config/hypr/scripts/WaybarLayout.sh",
+	"on-click-middle": "$HOME/.config/hypr/UserScripts/wallpaper_select.sh",
 	"tooltip": true,
-	"tooltip-format": "Left Click: Rofi Menu\nMiddle Click: Wallpaper Menu\nRight Click: Waybar Layout Menu"
 },
 // This is a custom cava visualizer
 "custom/cava_mviz": {
-	"exec": "$HOME/.config/hypr/scripts/WaybarCava.sh",
+	"exec": "$HOME/.config/hypr/scripts/waybar_cava.sh",
 	"format": "{}"
 },
 "custom/playerctl": {
@@ -493,26 +480,24 @@ I modified from one of his waybar
 	"on-click": "playerctl previous",
 	"on-click-right": "playerctl next",
 	"scroll-step": 5.0,
-	"on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --inc",
-	"on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --dec",
+	"on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --inc",
+	"on-scroll-down": "$HOME/.config/hypr/scripts/volume.sh --dec",
 	"smooth-scrolling-threshold": 1
 },  
 "custom/power": {
 	"format": " ⏻ ",
-	"on-click": "$HOME/.config/hypr/scripts/Wlogout.sh",
-	"on-click-right": "$HOME/.config/hypr/scripts/ChangeBlur.sh",
+	"on-click": "$HOME/.config/hypr/scripts/wlogout_launch.sh",
 	"tooltip": true,
-	"tooltip-format": "Left Click: Logout Menu\nRight Click: Change Blur"
 },
 "custom/reboot": {
     "format": "󰜉",
-    "on-click": "systemctl reboot",
+    "on-click": "uwsm stop && sleep 3 && systemctl reboot",
     "tooltip": true,
 	"tooltip-format": "Left Click: Reboot"
 },  
 "custom/quit": {
     "format": "󰗼",
-    "on-click": "hyprctl dispatch exit",
+    "on-click": "uwsm stop",
     "tooltip": true,
 	"tooltip-format": "Left Click: Exit Hyprland"
 },
