@@ -1,11 +1,12 @@
 [config]
-reload_apps = false
+reload_apps = true
 set_wallpaper = false 
 wallpaper_tool = 'Swww'
 
 [config.reload_apps_list]
 dunst = true
 kitty = true
+spicetify = true
 
 # -- Templates Definition --
 
@@ -40,3 +41,15 @@ output_path = "~/.config/gtk-3.0/matugen.css"
 [templates.gtk4]
 input_path = "~/.config/matugen/templates/gtk-colors.css"
 output_path = "~/.config/gtk-4.0/matugen.css"
+
+[templates.pywal]
+input_path = "~/.config/matugen/templates/pywal-colors.json"
+output_path = "~/.cache/wal/colors.json"
+
+[templates.spicetify]
+input_path = "~/.config/matugen/templates/spicetify-colors.ini"
+output_path = "~/.config/spicetify/Themes/Text/color.ini"
+
+# [config.commands]
+# spicetify_apply = "spicetify apply -n"
+# pywalfox = "sh -c 'PATH=$HOME/.local/share/mise/shims:$PATH pywalfox update'"

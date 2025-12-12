@@ -1,32 +1,30 @@
-/* Matugen Colors for GTK3 & GTK4 (LibAdwaita Overrides) */
 
-@define-color accent_color #d6bbfb;
-@define-color accent_bg_color #d6bbfb;
-@define-color accent_fg_color #3b255b;
+@define-color accent_color #ffb1c7;
+@define-color accent_bg_color #ffb1c7;
+@define-color accent_fg_color #551d31;
 
-@define-color destructive_color #ffb4ab;
-@define-color destructive_bg_color #ffb4ab;
-@define-color destructive_fg_color #690005;
+@define-color window_bg_color #191113;
+@define-color window_fg_color #efdfe1;
+@define-color view_bg_color #191113;
+@define-color view_fg_color #efdfe1;
 
-@define-color success_color #26a269;
-@define-color warning_color #cd9309;
-@define-color error_color #ffb4ab;
-
-@define-color window_bg_color #151218;
-@define-color window_fg_color #e7e0e8;
-
-@define-color view_bg_color #151218;
-@define-color view_fg_color #e7e0e8;
-
-@define-color headerbar_bg_color #151218;
-@define-color headerbar_fg_color #e7e0e8;
-@define-color headerbar_border_color #958e99;
+@define-color headerbar_bg_color #191113;
+@define-color headerbar_fg_color #efdfe1;
+@define-color headerbar_border_color #9e8c90;
 @define-color headerbar_backdrop_color @window_bg_color;
 @define-color headerbar_shade_color rgba(0, 0, 0, 0.07);
 
-@define-color card_bg_color #1d1a20;
-@define-color card_fg_color #e7e0e8;
+@define-color sidebar_bg_color #261d1f;
+@define-color sidebar_fg_color #efdfe1;
+@define-color sidebar_backdrop_color @window_bg_color;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.07);
+
+@define-color card_bg_color #22191b;
+@define-color card_fg_color #efdfe1;
 @define-color card_shade_color rgba(0, 0, 0, 0.07);
 
-@define-color popover_bg_color #2c292f;
-@define-color popover_fg_color #e7e0e8;
+@define-color popover_bg_color #31282a;
+@define-color popover_fg_color #efdfe1;
+
+@define-color selection_mode_bg_color #eebd93;
+@define-color selection_mode_fg_color #47290b;

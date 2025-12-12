@@ -1,20 +1,10 @@
-/* Matugen Colors for GTK3 & GTK4 (LibAdwaita Overrides) */
 
 @define-color accent_color {{colors.primary.default.hex}};
 @define-color accent_bg_color {{colors.primary.default.hex}};
 @define-color accent_fg_color {{colors.on_primary.default.hex}};
 
-@define-color destructive_color {{colors.error.default.hex}};
-@define-color destructive_bg_color {{colors.error.default.hex}};
-@define-color destructive_fg_color {{colors.on_error.default.hex}};
-
-@define-color success_color #26a269;
-@define-color warning_color #cd9309;
-@define-color error_color {{colors.error.default.hex}};
-
 @define-color window_bg_color {{colors.surface.default.hex}};
 @define-color window_fg_color {{colors.on_surface.default.hex}};
-
 @define-color view_bg_color {{colors.surface.default.hex}};
 @define-color view_fg_color {{colors.on_surface.default.hex}};
 
@@ -24,9 +14,17 @@
 @define-color headerbar_backdrop_color @window_bg_color;
 @define-color headerbar_shade_color rgba(0, 0, 0, 0.07);
 
+@define-color sidebar_bg_color {{colors.surface_container.default.hex}};
+@define-color sidebar_fg_color {{colors.on_surface.default.hex}};
+@define-color sidebar_backdrop_color @window_bg_color;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.07);
+
 @define-color card_bg_color {{colors.surface_container_low.default.hex}};
 @define-color card_fg_color {{colors.on_surface.default.hex}};
 @define-color card_shade_color rgba(0, 0, 0, 0.07);
 
 @define-color popover_bg_color {{colors.surface_container_high.default.hex}};
 @define-color popover_fg_color {{colors.on_surface.default.hex}};
+
+@define-color selection_mode_bg_color {{colors.tertiary.default.hex}};
+@define-color selection_mode_fg_color {{colors.on_tertiary.default.hex}};

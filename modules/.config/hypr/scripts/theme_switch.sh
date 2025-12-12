@@ -1,44 +1,51 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-# ==============================================================================
-# KONFIGURASI
-# ==============================================================================
+# -----------------------------------------------------------------------------
+# Matugen Scheme Selector (Reloads Current Theme)
+# -----------------------------------------------------------------------------
 
-WALLPAPER="$HOME/.local/current_wallpaper.png"
+CACHE_TYPE="$HOME/.cache/matugen_type"
+CACHE_WALLPAPER="$HOME/.cache/current_wallpaper.png"
+SCRIPT_APPLY="$HOME/.config/hypr/scripts/theme_apply.sh"
 
-# WALLPAPER=$(swww query | grep -oP 'image: \K.*' | head -n1)
+# 1. Define Types
+declare -A TYPES
+TYPES=(
+    ["1. Tonal Spot (Default)"]="scheme-tonal-spot"
+    ["2. Fruit Salad (Vibrant)"]="scheme-fruit-salad"
+    ["3. Expressive (Contrast)"]="scheme-expressive"
+    ["4. Fidelity (Accurate)"]="scheme-fidelity"
+    ["5. Rainbow"]="scheme-rainbow"
+    ["6. Neutral"]="scheme-neutral"
+    ["7. Monochrome"]="scheme-monochrome"
+    ["8. Content"]="scheme-content"
+)
 
-MODE="dark"
+# 2. Rofi Selection
+ROFI_LIST=$(printf "%s\n" "${!TYPES[@]}" | sort)
 
-# ==============================================================================
-# LOGIC SCRIPT
-# ==============================================================================
+SELECTED_KEY=$(echo "$ROFI_LIST" | rofi -dmenu \
+    -p "Color Scheme" \
+    -i \
+    -theme-str 'window {width: 400px;} listview {lines: 8;}' \
+)
 
-TYPES="scheme-content
-scheme-expressive
-scheme-fidelity
-scheme-fruit-salad
-scheme-monochrome
-scheme-neutral
-scheme-rainbow
-scheme-tonal-spot"
-
-SELECTED_TYPE=$(echo -e "$TYPES" | rofi -dmenu -i -p "Matugen Type" -theme-str 'window {width: 400px;}')
-
-if [ -z "$SELECTED_TYPE" ]; then
-    exit 0
-fi
-
-if [ ! -f "$WALLPAPER" ]; then
-    notify-send "Matugen Error" "Current Wallpaper not Detected" -u critical
-    exit 1
-fi
-
-notify-send "Matugen" "Generating colors for $SELECTED_TYPE..."
-matugen image "$WALLPAPER" --type "$SELECTED_TYPE" --mode "$MODE"
-
-if [ $? -eq 0 ]; then
-    notify-send "Matugen" "Theme changed to $SELECTED_TYPE ($MODE)"
-else
-    notify-send "Matugen Error" "Failed to Change a theme" -u critical
+# 3. Apply Selection
+if [ -n "$SELECTED_KEY" ]; then
+    SELECTED_TYPE="${TYPES[$SELECTED_KEY]}"
+    
+    # Save selection
+    echo "$SELECTED_TYPE" > "$CACHE_TYPE"
+    
+    notify-send -u low "Matugen" "Applying $SELECTED_KEY..."
+    
+    # RELOAD CURRENT THEME
+    # Check if cache exists, otherwise try to find original from swww query (fallback)
+    if [ -f "$CACHE_WALLPAPER" ]; then
+        # This calls theme_apply.sh with the cache file.
+        # The new theme_apply.sh logic handles this safely without deleting it.
+        uwsm app -- "$SCRIPT_APPLY" "$CACHE_WALLPAPER"
+    else
+        notify-send -u critical "Error" "No active wallpaper found. Please set a wallpaper first."
+    fi
 fi

@@ -5,9 +5,9 @@
 @define-color on_background #e7e0e8;
 @define-color surface #151218;
 @define-color on_surface #e7e0e8;
-@define-color primary #d6bbfc;
+@define-color primary #d6bbfb;
 @define-color on_primary #3b255b;
-@define-color secondary #cec2db;
+@define-color secondary #cec2da;
 @define-color on_secondary #352d40;
-@define-color tertiary #f1b7c2;
+@define-color tertiary #f2b7c2;
 @define-color error #ffb4ab;
