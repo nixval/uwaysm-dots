@@ -14,74 +14,167 @@
 @import '../../.config/waybar/wallust/colors-waybar.css'; */
 @import './colors.css';
 * {
-font-family: "JetBrainsMono Nerd Font";
+/* font-family: "JetBrainsMono Nerd Font"; */
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "Font Awesome 6 Free", sans-serif;
 font-weight: bold;
 min-height: 0;
-/* set font-size to 100% if font scaling is set to 1.00 using nwg-look */
 font-size: 97%;
 font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
 }
 
+@keyframes slow-chromatic-shift {
+    0%    { border-color: @primary; }
+    12.5% { border-color: @on_surface; }
+    25%   { border-color: @surface; }
+    37.5% { border-color: @tertiary; }
+    50%   { border-color: @on_secondary; }
+    62.5% { border-color: @tertiary; }
+    75%   { border-color: @surface; }
+    87.5% { border-color: @on_primary; }
+    100%  { border-color: @primary; }
+}
+
 window#waybar {
-  background: rgba (0, 0, 0, 0.5);
-  border-radius: 12px;
-	border-bottom: 2px;
-  border-style: solid;
-	border-color: @primary; 
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    border-bottom-width: 2px;
+    border-bottom-style: solid;
+    animation: slow-chromatic-shift 18s linear infinite;
+}
+@keyframes gradient-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 #workspaces {
-	background: transparent;
-	padding: 2px;
-	border-radius: 15px;
-	border: 0px;
-	font-style: normal;
-	color: @primary;
+    background: transparent;
+    padding: 2px;
+    border-radius: 15px;
+    border: 0px;
+    font-style: normal;
+    color: @primary;
 }
 
 #taskbar button,
 #workspaces button {
-	padding: 0px 5px;
-	border-radius: 15px;
-	border: 0px;
-	color: @surface;
-	background: linear-gradient(45deg, @surface, @secondary, @tertiary);
-	opacity: 0.5;
-	transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+    padding: 0px 5px;
+    border-radius: 15px;
+    border: 0px;
+    color: @surface;
+    /* Using a wider gradient spread and larger size for potential hover effects */
+    background: linear-gradient(45deg, @surface, @secondary, @tertiary);
+    background-size: 300% 300%;
+    opacity: 0.5;
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
 }
 
 #taskbar button.active,
 #workspaces button.active {
-	padding: 0px 5px;
-	border-radius: 15px;
-	border: 0px;
-	color: @background;
-	background: linear-gradient(45deg, @tertiary, @primary);
-	opacity: 1.0;
-	min-width: 40px;
-	transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+    padding: 0px 12px; /* Increased padding slightly for emphasis */
+    border-radius: 15px;
+    border: 0px;
+    color: @background;
+    /* Complex gradient created to loop smoothly.
+       Order: Tertiary -> Primary -> Secondary -> Tertiary
+    */
+    background: linear-gradient(45deg, @tertiary, @primary, @secondary, @tertiary);
+    background-size: 400% 400%;
+    opacity: 1.0;
+    min-width: 40px;
+    /* Applying the flow animation defined above */
+    animation: gradient-flow 6s ease infinite;
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
 }
 
 #workspaces button:hover {
-	border-radius: 15px;
-	color: @background;
-	background: linear-gradient(45deg, #59C2FF, #D2A6FF);
-	opacity: 0.8;
-	transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
-
+    border-radius: 15px;
+    color: @background;
+    background: linear-gradient(45deg, @primary, #ffffff, @tertiary);
+    background-size: 300% 300%;
+    
+    opacity: 1.0;
+    min-width: 15px; 
+    
+    animation: gradient-flow 2s ease infinite;
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
 }
+/* no animation */
+/* window#waybar { */
+/*   background: rgba (0, 0, 0, 0.5); */
+/*   border-radius: 12px; */
+/* 	border-bottom: 2px; */
+/*   border-style: solid; */
+/* 	border-color: @primary;  */
+/* } */
+/**/
+/* #workspaces { */
+/* 	background: transparent; */
+/* 	padding: 2px; */
+/* 	border-radius: 15px; */
+/* 	border: 0px; */
+/* 	font-style: normal; */
+/* 	color: @primary; */
+/* } */
+/**/
+/* #taskbar button, */
+/* #workspaces button { */
+/* 	padding: 0px 5px; */
+/* 	border-radius: 15px; */
+/* 	border: 0px; */
+/* 	color: @surface; */
+/* 	background: linear-gradient(45deg, @surface, @secondary, @tertiary); */
+/* 	opacity: 0.5; */
+/* 	transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682); */
+/* } */
+/* @keyframes active-gradient-flow { */
+/*     0% { background-position: 0% 50%; } */
+/*     50% { background-position: 100% 50%; } */
+/*     100% { background-position: 0% 50%; } */
+/* } */
+/* #taskbar button.active, */
+/* #workspaces button.active { */
+/* 	padding: 0px 5px; */
+/* 	border-radius: 15px; */
+/* 	border: 0px; */
+/* 	color: @background; */
+/* 	background: linear-gradient(45deg, @tertiary, @primary); */
+/* 	opacity: 1.0; */
+/* 	min-width: 40px; */
+/*   animation: active-gradient-flow 12s ease infinite; */
+/* 	transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682); */
+/* } */
+/**/
+/* #workspaces button:hover { */
+/* 	border-radius: 15px; */
+/* 	color: @background; */
+/* 	background: linear-gradient(45deg, @primary, @tertiary); */
+/* 	opacity: 0.8; */
+/* 	transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682); */
+/**/
+/* } */
+/* Animation definition for the flowing gradient effect */
 
 tooltip {
-    background: rgba(20, 20, 20, 0.8); 
-    border: 1px solid rgba(255, 255, 255, 0.2); 
+    background: @surface;
+    opacity: 0.95;
+    border: 2px solid @primary;
     border-radius: 12px;
-    box-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
 }
+
 tooltip label {
-    color: #e7e0e8; 
+    color: @on_surface;
+    
     font-family: "JetBrainsMono Nerd Font";
     font-size: 14px;
-    padding: 10px;
+    padding: 8px 12px; 
 }
 #backlight,
 #backlight-slider,
@@ -129,24 +222,16 @@ tooltip label {
 #custom-tty,
 #custom-updater,
 #custom-hyprpicker,
-#custom-weather,
-#custom-weather.clearNight,
-#custom-weather.cloudyFoggyDay,
-#custom-weather.cloudyFoggyNight,
-#custom-weather.default, 
-#custom-weather.rainyDay,
-#custom-weather.rainyNight,
-#custom-weather.severe,
-#custom-weather.showyIcyDay,
-#custom-weather.snowyIcyNight,
-#custom-weather.sunnyDay
-
+#custom-gaps,
+#custom-blur,
+#custom-blur-pass,
+#custom-opacity
 {
 	padding-top: 5px;
 	padding-bottom: 5px;
 	padding-right: 6px;
 	padding-left: 6px;
-  color: @tertiary;
+  color: @on_tertiary;
 }
  
 /* -----------------------------------------------------------------------------
@@ -177,15 +262,15 @@ tooltip label {
 /*     } */
 /* } */
 /**/
-/* #battery.critical:not(.charging) { */
-/*     background: @background; */
-/*     color: @on_background; */
-/* 	animation-name: blink; */
-/* 	animation-duration: 3.0s; */
-/* 	animation-timing-function: steps(12); */
-/* 	animation-iteration-count: infinite; */
-/* 	animation-direction: alternate; */
-/* } */
+#battery.critical:not(.charging) {
+    background: @background;
+    color: @on_background;
+	animation-name: blink;
+	animation-duration: 3.0s;
+	animation-timing-function: steps(12);
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
 /**/
 /* #cpu { */
 /*     color: #a3be8c; */
@@ -204,9 +289,9 @@ tooltip label {
 /*     color:#bf616a; */
 /* } */
 /**/
-/* #network{ */
-/*     color:#a3be8c; */
-/* } */
+#network{
+    color: @primary;
+}
 /**/
 /* #network.disconnected { */
 /*     color: #bf616a; */
@@ -244,32 +329,58 @@ tooltip label {
 /* #tray { */
 /* } */
 /**/
-/* #custom-swaync, */
-/* #custom-menu { */
-/* 	color: yellow; */
-/* 	padding-left: 8px; */
-/* } */
+#custom-swaync,
+#custom-menu {
+	color: @tertiary;
+	padding-left: 8px;
+}
 /* #custom-power{ */
 /*     color: #eba0ac;  */
 /* } */
 /**/
-/* #window{ */
-/*     border-style: hidden;  */
-/* } */
+#window{
+    border-style: hidden; 
+    color: @primary;
+}
 /**/
 /* #custom-lock,     */
 /* #bluetooth{ */
 /* 	color:#d08770; */
 /* } */
 /**/
-/* #custom-cava_mviz{ */
-/* 	color: @on_primary; */
-/* }  */
-/**/
-/* #custom-weather{ */
-/* 	color:#d08770; */
+#custom-cava_mviz {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans Symbols 2";
+    padding: 0px 15px;
+    border-radius: 15px;
+    color: @background; 
+    background: linear-gradient(45deg, @primary, @secondary, @tertiary);
+    background-size: 300% 300%;
+    animation: gradient-flow 2s ease infinite;
+
+    opacity: 1.0;
+    transition: all 0.3s ease;
+}
+#custom-lyrics {
+    padding: 0px 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-family: "JetBrainsMono Nerd Font";
+    color: @primary;
+}
+
+#custom-lyrics.paused {
+    color: @secondary;
+}
+
+/* #custom-opacity, #custom-blur, #custom-gaps { */
+/*     padding: 0 8px; */
+/*     background-color: transparent; */
+/*     color: @on_surface; */
+/*     font-weight: bold; */
+    /* Enforce specific font family priority for icons */
+/*     font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Symbols Nerd Font"; */
+/*     font-size: 15px */
 /* } */
-/**/
 /* #backlight-slider slider, */
 /* #pulseaudio-slider slider { */
 /* 	min-width: 0px; */
