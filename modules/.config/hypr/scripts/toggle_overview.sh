@@ -11,3 +11,10 @@ else
     # Optional: Try to load it automatically
     hyprpm reload -n
 fi
+
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

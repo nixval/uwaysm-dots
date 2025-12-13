@@ -49,3 +49,10 @@ if [ -n "$SELECTED_KEY" ]; then
         notify-send -u critical "Error" "No active wallpaper found. Please set a wallpaper first."
     fi
 fi
+
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

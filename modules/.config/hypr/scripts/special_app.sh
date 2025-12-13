@@ -16,3 +16,9 @@ else
         hyprctl dispatch movetoworkspacesilent "special:$SPECIAL_WS", "address:$WINDOW_ID"
     fi
 fi
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

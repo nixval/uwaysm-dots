@@ -6,11 +6,11 @@ if pgrep -x "rofi" > /dev/null; then
     exit 0
 fi
 
-CONFIG_DIR="$HOME/.config/hypr/configs"
+CONFIG_DIR="$HOME/.config/hypr/"
 
 SEARCH_FILES=(
     # Feel free to rid off something you didn't use
-    "$CONFIG_DIR/keybinds.conf"
+    "$CONFIG_DIR/configs/keybinds.conf"
     "$CONFIG_DIR/extra/plugins.conf"
     "$CONFIG_DIR/extra/keybinds.conf"
     "$CONFIG_DIR/extra/dms.conf"
@@ -141,3 +141,10 @@ rofi -dmenu \
         }
     ' \
     -i
+
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

@@ -130,3 +130,10 @@ wait $PID_CACHE
 wait $PID_SWWW
 
 notify-send -u low -i "$CACHE_IMG" "Theme Applied" "Scheme: $CURRENT_TYPE"
+
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

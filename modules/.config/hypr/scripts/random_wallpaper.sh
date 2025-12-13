@@ -24,3 +24,9 @@ if [ -n "$RANDOM_FILE" ]; then
 else
     notify-send -u critical "Error" "No wallpapers found in $WALLPAPER_DIR"
 fi
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

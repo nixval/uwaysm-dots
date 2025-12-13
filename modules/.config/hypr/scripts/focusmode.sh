@@ -1,16 +1,16 @@
 #!/bin/bash
 
 # ==============================================================================
-# WORKMODE TOGGLE (DEEP FOCUS)
+# FOCUSMODE TOGGLE (DEEP FOCUS)
 # ==============================================================================
 # Context: Minimalist interface, no distractions (DND), no gaps.
 # ==============================================================================
 
-HYPRWORKMODE="$HOME/.cache/workmode.lock"
+HYPRFOCUSMODE="$HOME/.cache/focusmode.lock"
 WALLPAPER_CACHE="$HOME/.cache/current_wallpaper"
 
-if [ -f "$HYPRWORKMODE" ]; then
-    # -- DEACTIVATE WORKMODE --
+if [ -f "$HYPRFOCUSMODE" ]; then
+    # -- DEACTIVATE FOCUSMODE --
     
     # 1. Restore Config
     hyprctl reload
@@ -18,7 +18,6 @@ if [ -f "$HYPRWORKMODE" ]; then
     # 2. Restore Services
     systemctl --user start waybar.service
     
-    # 3. Disable DND (SwayNC)
     swaync-client --dnd-off
 
     # 4. Restore Wallpaper
@@ -31,13 +30,13 @@ if [ -f "$HYPRWORKMODE" ]; then
         swww img "$(cat "$WALLPAPER_CACHE")" --transition-type grow --transition-step 90
     fi
 
-    rm "$HYPRWORKMODE"
-    hyprctl notify 1 3000 0 "Workmode Deactivated"
+    rm "$HYPRFOCUSMODE"
+    notify-send -u low "Normal Mode" "Focusmode Deactivated"
 
 else
-    # -- ACTIVATE WORKMODE --
+    # -- ACTIVATE FOCUSMODE --
     
-    touch "$HYPRWORKMODE"
+    touch "$HYPRFOCUSMODE"
     
     # 1. Enable DND (SwayNC)
     swaync-client --dnd-on
@@ -67,5 +66,12 @@ else
         keyword general:col.active_border rgba(333333ff);\
         keyword general:col.inactive_border rgba(000000ff)"
 
-    hyprctl notify 1 3000 0 "Workmode: Focus."
+    notify-send -u low "Focus Mode" "Focusmode Activated"
 fi
+
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

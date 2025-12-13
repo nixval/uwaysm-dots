@@ -45,3 +45,10 @@ if [ -n "$CHOICE" ]; then
         notify-send -u critical "Error" "Config file not found: $TARGET_FILE"
     fi
 fi
+
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

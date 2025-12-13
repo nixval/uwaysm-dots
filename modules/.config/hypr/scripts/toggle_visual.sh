@@ -7,7 +7,7 @@
 # Context: Toggles visual effects and specific layout pairs.
 # ==============================================================================
 
-CONFIG_FILE="$HOME/.config/hypr/configs/generated/visuals.conf"
+CONFIG_FILE="$HOME/.config/hypr/generated/visuals.conf"
 
 # Ensure config file exists
 if [ ! -f "$CONFIG_FILE" ]; then
@@ -113,3 +113,10 @@ fi
 
 # 3. Notification
 notify-send -u low -t 2000 -h string:x-canonical-private-synchronous:visual_notify "Visual Settings" "$NAME set to: $STATE"
+
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

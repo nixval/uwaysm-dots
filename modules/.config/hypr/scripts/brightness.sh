@@ -20,3 +20,10 @@ case "$arg" in
     --inc) brightnessctl set 5%+; notify_user ;;
     --dec) brightnessctl set 5%-; notify_user ;;
 esac
+
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

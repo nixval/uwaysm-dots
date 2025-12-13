@@ -83,3 +83,10 @@ if [[ "$SELECTED_INDEX" =~ ^[0-9]+$ ]]; then
         notify-send -u critical "Error" "Selected file not found on disk."
     fi
 fi
+
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

@@ -44,11 +44,9 @@ else
     systemctl --user stop waybar.service
     
     # Stop Wallpaper Daemon (Saves VRAM)
-    # We kill it manually as it might not be a service, or use pkill for safety
     pkill swww-daemon
     
     # 2. Hyprland Optimization (Batch)
-    # Disable animations, blur, shadow (new syntax), rounding, gaps
     hyprctl --batch "\
         keyword animations:enabled 0;\
         keyword decoration:shadow:enabled 0;\
@@ -63,3 +61,9 @@ else
     # 3. Notify
     hyprctl notify 1 3000 0 "Gamemode Activated: Max Performance"
 fi
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

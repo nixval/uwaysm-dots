@@ -43,3 +43,10 @@ case "$arg" in
     --mic-inc) pamixer --default-source -i 5; notify_mic ;;
     --mic-dec) pamixer --default-source -d 5; notify_mic ;;
 esac
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================
+
