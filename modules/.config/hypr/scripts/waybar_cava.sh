@@ -1,30 +1,21 @@
 #!/bin/bash
 
-# Define the visual characters for the bars (levels 0 to 7)
-# Ensure your font supports these Unicode block characters
 bar=" ▂▃▄▅▆▇█"
 dict="s/;//g;"
-
-# Calculate the length of the bar string
 bar_length=${#bar}
 
-# Create a sed dictionary to replace numbers with visual bars
 for ((i = 0; i < bar_length; i++)); do
     dict+="s/$i/${bar:$i:1}/g;"
 done
 
-# Create a temporary cava config specifically for Waybar
 config_file="/tmp/waybar_cava_config"
 cat >"$config_file" <<EOF
 [general]
 framerate = 60
 bars = 12
-
 [input]
-# Using pipewire is recommended for Hyprland/Arch
 method = pipewire
 source = auto
-
 [output]
 method = raw
 raw_target = /dev/stdout
@@ -32,9 +23,37 @@ data_format = ascii
 ascii_max_range = 7
 EOF
 
-# Kill any existing cava instance using this specific config to prevent duplicates
-pkill -f "cava -p $config_file"
+cleanup() {
+    pkill -f "cava -p $config_file"
+    exit 0
+}
+trap cleanup SIGINT SIGTERM EXIT
 
-# Run cava with the temp config and pipe output through sed to translate numbers to bars
-# -u is crucial for unbuffered output (real-time updates)
-cava -p "$config_file" | sed -u "$dict"
+# --- SERVICE LOOP 
+while true; do
+    
+    if playerctl status --player=spotify,%any 2>/dev/null | grep -q "Playing"; then
+        cooldown=0
+        pkill -f "cava -p $config_file"
+        cava -p "$config_file" | sed -u "$dict" | while IFS= read -r line; do
+            echo "$line"
+            ((tick++))
+            if ((tick > 60)); then
+                if ! playerctl status --player=spotify,%any 2>/dev/null | grep -q "Playing"; then
+                    ((cooldown++))
+                    if ((cooldown >= 5)); then
+                        pkill -f "cava -p $config_file"
+                        break
+                    fi
+                else
+                    cooldown=0
+                fi
+                tick=0
+            fi
+        done
+    
+    else
+        echo ""
+        sleep 1
+    fi
+done

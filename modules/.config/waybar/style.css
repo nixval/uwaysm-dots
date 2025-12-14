@@ -2,108 +2,108 @@
 /* Wallust - Chroma Tally */
 /*
  * @define-color background #191114;
-@define-color on_background #efdfe2;
-@define-color surface #191114;
-@define-color on_surface #efdfe2;
-@define-color primary #ffb0cc;
-@define-color on_primary #541d35;
-@define-color secondary #e2bdc8;
-@define-color on_secondary #422932;
-@define-color tertiary #f0bc95;
-@define-color error #ffb4ab;
-@import '../../.config/waybar/wallust/colors-waybar.css'; */
+ @define-color on_background #efdfe2;
+ @define-color surface #191114;
+ @define-color on_surface #efdfe2;
+ @define-color primary #ffb0cc;
+ @define-color on_primary #541d35;
+ @define-color secondary #e2bdc8;
+ @define-color on_secondary #422932;
+ @define-color tertiary #f0bc95;
+ @define-color error #ffb4ab;
+ @import '../../.config/waybar/wallust/colors-waybar.css'; */
 @import './colors.css';
 * {
-/* font-family: "JetBrainsMono Nerd Font"; */
+  /* font-family: "JetBrainsMono Nerd Font"; */
   font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", "Font Awesome 6 Free", sans-serif;
-font-weight: bold;
-min-height: 0;
-font-size: 97%;
-font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
+  font-weight: bold;
+  min-height: 0;
+  font-size: 97%;
+  font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
 }
 
 @keyframes slow-chromatic-shift {
-    0%    { border-color: @primary; }
-    12.5% { border-color: @on_surface; }
-    25%   { border-color: @surface; }
-    37.5% { border-color: @tertiary; }
-    50%   { border-color: @on_secondary; }
-    62.5% { border-color: @tertiary; }
-    75%   { border-color: @surface; }
-    87.5% { border-color: @on_primary; }
-    100%  { border-color: @primary; }
+  0%    { border-color: @primary; }
+  12.5% { border-color: @on_surface; }
+  25%   { border-color: @surface; }
+  37.5% { border-color: @tertiary; }
+  50%   { border-color: @on_secondary; }
+  62.5% { border-color: @tertiary; }
+  75%   { border-color: @surface; }
+  87.5% { border-color: @on_primary; }
+  100%  { border-color: @primary; }
 }
 
 window#waybar {
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 12px;
-    border-bottom-width: 2px;
-    border-bottom-style: solid;
-    animation: slow-chromatic-shift 18s linear infinite;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  border-bottom-width: 2px;
+  border-bottom-style: solid;
+  animation: slow-chromatic-shift 18s linear infinite;
 }
 @keyframes gradient-flow {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 #workspaces {
-    background: transparent;
-    padding: 2px;
-    border-radius: 15px;
-    border: 0px;
-    font-style: normal;
-    color: @primary;
+  background: transparent;
+  padding: 2px;
+  border-radius: 15px;
+  border: 0px;
+  font-style: normal;
+  color: @primary;
 }
 
 #taskbar button,
 #workspaces button {
-    padding: 0px 5px;
-    border-radius: 15px;
-    border: 0px;
-    color: @surface;
-    /* Using a wider gradient spread and larger size for potential hover effects */
-    background: linear-gradient(45deg, @surface, @secondary, @tertiary);
-    background-size: 300% 300%;
-    opacity: 0.5;
-    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+  padding: 0px 5px;
+  border-radius: 15px;
+  border: 0px;
+  color: @surface;
+  /* Using a wider gradient spread and larger size for potential hover effects */
+  background: linear-gradient(45deg, @surface, @secondary, @tertiary);
+  background-size: 300% 300%;
+  opacity: 0.5;
+  transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
 }
 
 #taskbar button.active,
 #workspaces button.active {
-    padding: 0px 12px; /* Increased padding slightly for emphasis */
-    border-radius: 15px;
-    border: 0px;
-    color: @background;
-    /* Complex gradient created to loop smoothly.
-       Order: Tertiary -> Primary -> Secondary -> Tertiary
-    */
-    background: linear-gradient(45deg, @tertiary, @primary, @secondary, @tertiary);
-    background-size: 400% 400%;
-    opacity: 1.0;
-    min-width: 40px;
-    /* Applying the flow animation defined above */
-    animation: gradient-flow 6s ease infinite;
-    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+  padding: 0px 12px; /* Increased padding slightly for emphasis */
+  border-radius: 15px;
+  border: 0px;
+  color: @background;
+  /* Complex gradient created to loop smoothly.
+  Order: Tertiary -> Primary -> Secondary -> Tertiary
+   */
+background: linear-gradient(45deg, @tertiary, @primary, @secondary, @tertiary);
+background-size: 400% 400%;
+opacity: 1.0;
+min-width: 40px;
+/* Applying the flow animation defined above */
+animation: gradient-flow 6s ease infinite;
+transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
 }
 
 #workspaces button:hover {
-    border-radius: 15px;
-    color: @background;
-    background: linear-gradient(45deg, @primary, #ffffff, @tertiary);
-    background-size: 300% 300%;
-    
-    opacity: 1.0;
-    min-width: 15px; 
-    
-    animation: gradient-flow 2s ease infinite;
-    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+  border-radius: 15px;
+  color: @background;
+  background: linear-gradient(45deg, @primary, #ffffff, @tertiary);
+  background-size: 300% 300%;
+
+  opacity: 1.0;
+  min-width: 15px; 
+
+  animation: gradient-flow 2s ease infinite;
+  transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
 }
 /* no animation */
 /* window#waybar { */
@@ -162,19 +162,19 @@ window#waybar {
 /* Animation definition for the flowing gradient effect */
 
 tooltip {
-    background: @surface;
-    opacity: 0.95;
-    border: 2px solid @primary;
-    border-radius: 12px;
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+  background: @surface;
+  opacity: 0.95;
+  border: 2px solid @primary;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
 }
 
 tooltip label {
-    color: @on_surface;
-    
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 14px;
-    padding: 8px 12px; 
+  color: @on_surface;
+
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
+  padding: 8px 12px; 
 }
 #backlight,
 #backlight-slider,
@@ -200,7 +200,6 @@ tooltip label {
 #workspaces,
 #custom-backlight,
 #custom-browser,
-#custom-cava_mviz,
 #custom-cycle_wall,
 #custom-dot_update,
 #custom-file_manager,
@@ -227,18 +226,18 @@ tooltip label {
 #custom-blur-pass,
 #custom-opacity
 {
-	padding-top: 5px;
-	padding-bottom: 5px;
-	padding-right: 6px;
-	padding-left: 6px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-right: 6px;
+  padding-left: 6px;
   color: @on_tertiary;
 }
- 
+
 /* -----------------------------------------------------------------------------
  * Module styles
  * -------------------------------------------------------------------------- */
 
- 
+
 /* #clock { */
 /*  color:#a3be8c; */
 /* } */
@@ -262,14 +261,39 @@ tooltip label {
 /*     } */
 /* } */
 /**/
+
+#custom-spotify-idle {
+    font-size: 20px;
+    color: #1DB954; 
+    padding: 0 10px;
+    margin: 0 5px;
+}
+
+#custom-media-prev, #custom-media-toggle, #custom-media-next {
+    font-size: 16px;
+    color: @text;
+    padding: 0 8px;
+    background-color: transparent;
+}
+
+#custom-media-toggle.playing {
+    color: @peach;
+}
+#custom-media-toggle.paused {
+    color: @green; 
+}
+
+#group-media-hub {
+    padding: 0 5px;
+}
 #battery.critical:not(.charging) {
-    background: @background;
-    color: @on_background;
-	animation-name: blink;
-	animation-duration: 3.0s;
-	animation-timing-function: steps(12);
-	animation-iteration-count: infinite;
-	animation-direction: alternate;
+  background: @background;
+  color: @on_background;
+  animation-name: blink;
+  animation-duration: 3.0s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
 }
 /**/
 /* #cpu { */
@@ -290,7 +314,7 @@ tooltip label {
 /* } */
 /**/
 #network{
-    color: @primary;
+  color: @primary;
 }
 /**/
 /* #network.disconnected { */
@@ -331,16 +355,16 @@ tooltip label {
 /**/
 #custom-swaync,
 #custom-menu {
-	color: @tertiary;
-	padding-left: 8px;
+  color: @tertiary;
+  padding-left: 8px;
 }
 /* #custom-power{ */
 /*     color: #eba0ac;  */
 /* } */
 /**/
 #window{
-    border-style: hidden; 
-    color: @primary;
+  border-style: hidden; 
+  color: @primary;
 }
 /**/
 /* #custom-lock,     */
@@ -349,27 +373,27 @@ tooltip label {
 /* } */
 /**/
 #custom-cava_mviz {
-    font-family: "JetBrainsMono Nerd Font", "Noto Sans Symbols 2";
-    padding: 0px 15px;
-    border-radius: 15px;
-    color: @background; 
-    background: linear-gradient(45deg, @primary, @secondary, @tertiary);
-    background-size: 300% 300%;
-    animation: gradient-flow 2s ease infinite;
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans Symbols 2";
+  padding: 0px 15px;
+  border-radius: 15px;
+  color: @background; 
+  background: linear-gradient(45deg, @primary, @secondary, @tertiary);
+  background-size: 300% 300%;
+  animation: gradient-flow 2s ease infinite;
 
-    opacity: 1.0;
-    transition: all 0.3s ease;
+  opacity: 1.0;
+  transition: all 0.3s linear;
 }
 #custom-lyrics {
-    padding: 0px 15px;
-    border-radius: 15px;
-    font-weight: bold;
-    font-family: "JetBrainsMono Nerd Font";
-    color: @primary;
+  padding: 0px 15px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-family: "JetBrainsMono Nerd Font";
+  color: @primary;
 }
 
 #custom-lyrics.paused {
-    color: @secondary;
+  color: @secondary;
 }
 
 /* #custom-opacity, #custom-blur, #custom-gaps { */
@@ -377,7 +401,7 @@ tooltip label {
 /*     background-color: transparent; */
 /*     color: @on_surface; */
 /*     font-weight: bold; */
-    /* Enforce specific font family priority for icons */
+/* Enforce specific font family priority for icons */
 /*     font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Symbols Nerd Font"; */
 /*     font-size: 15px */
 /* } */

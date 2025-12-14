@@ -1,0 +1,102 @@
+{
+  "group/media-hub": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/media-idle", 
+      "custom/media-prev", 
+      "custom/media-toggle",
+      "custom/media-next"
+    ]
+  },
+  "group/tray-drawer": {
+    "orientation": "horizontal",
+    "modules": [
+      "custom/tray-icon", 
+      "tray"             
+    ],
+    "drawer": {
+      "transition-duration": 500,
+      "children-class": "tray-content",
+      "transition-left-to-right": false 
+    }
+  },
+  "group/notify": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 500,
+      "children-class": "custom/swaync",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/swaync",
+      "custom/updates",
+      "gamemode",
+      "custom/clipboard",
+      "custom/weather"
+    ]
+  },
+
+  "group/laptop": {
+    "orientation": "horizontal",
+    "modules": [
+      "battery", 
+      "custom/separator#dot-line",
+      "backlight", 
+      "custom/separator#dot-line",
+      "custom/opacity",
+      "custom/separator#dot-line",
+      "custom/blur",
+      "custom/separator#dot-line",
+      "custom/blur-pass",
+      "custom/separator#dot-line",
+      "custom/gaps",
+      "custom/separator#blank"
+    ],
+    "drawer": {
+      "transition-duration": 500,
+      "children-class": "laptop-drawer",
+      "transition-left-to-right": false
+    }
+  },
+
+  "group/mobo_drawer": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 500,
+      "children-class": "temperature",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "temperature",
+      "cpu",
+      "power-profiles-daemon",
+      "memory",
+      "disk"
+    ]
+  },
+
+  "group/audio": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 500,
+      "children-class": "pulseaudio",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "pulseaudio",
+      "pulseaudio#microphone"
+    ]
+  },
+
+  "group/status": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 500,
+      "children-class": "custom/power",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/power"
+    ]
+  }
+}

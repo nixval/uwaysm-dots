@@ -1,7 +1,8 @@
 /* ---- 
 Thanks to JaKooLit [https://github.com/JaKooLit] 
-I modified from one of his waybar
+This waybar modified from one of his waybar
 ---- */
+
 {
   "layer": "top",
   "exclusive": true,
@@ -15,9 +16,17 @@ I modified from one of his waybar
   "margin-left": 15,
   "margin-right": 15,
 
+  "include": [
+    "./modules/standard.jsonc",
+    "./modules/group.jsonc",
+    "./modules/custom.jsonc"
+  ],
+
   "modules-left": [
     // "custom/separator#blank_2",
     "custom/cava_mviz",
+    "custom/separator#blank",
+    "custom/media-hub",
     "custom/separator#blank",
     "custom/lyrics"
     // "custom/playerctl",
@@ -44,202 +53,9 @@ I modified from one of his waybar
     "group/status"
   ],
 
-  "clock": {
-    "interval": 1,
-    "format": " {:%H:%M:%S}",
-    "format-alt": " {:%H:%M  %Y, %d %B, %A}",
-    "tooltip-format": "<tt><small>{calendar}</small></tt>",
-    "calendar": {
-      "mode": "year",
-      "mode-mon-col": 3,
-      "weeks-pos": "right",
-      "on-scroll": 1,
-      "format": {
-        "months": "<span color='#ffead3'><b>{}</b></span>",
-        "days": "<span color='#ecc6d9'><b>{}</b></span>",
-        "weeks": "<span color='#99ffdd'><b>W{:%V}</b></span>",
-        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-        "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
-      }
-    },
-    "actions": {
-      "on-click-right": "mode",
-      "on-click-forward": "tz_up",
-      "on-click-backward": "tz_down",
-      "on-scroll-up": "shift_up",
-      "on-scroll-down": "shift_down"
-    }
-  },
 
-  "backlight": {
-    "interval": 2,
-    "format": "{icon}",
-    "format-icons": [" ", " ", " ", "󰃝 ", "󰃞 ", "󰃟 ", "󰃠 "],
-    "tooltip-format": "backlight {percent}%",
-    "on-scroll-up": "$HOME/.config/hypr/scripts/brightness.sh --inc",
-    "on-scroll-down": "$HOME/.config/hypr/scripts/brightness.sh --dec",
-    "smooth-scrolling-threshold": 1
-  },
 
-  "battery": {
-    "full-at": 100,
-    "design-capacity": false,
-    "states": {
-      "good": 95,
-      "warning": 30,
-      "critical": 15
-    },
-    "format": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "format-plugged": "󱘖 {capacity}%",
-    "format-full": "{icon} Full",
-    "format-alt": "{icon} {time}",
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-    "format-time": "{H}h {M}min",
-    "tooltip": true,
-    "tooltip-format": "{timeTo} {power}w",
-    "on-click-right": "$HOME/.config/hypr/scripts/wlogout_launch.sh"
-  },
 
-  "cpu": {
-    "format": "{usage}% 󰍛",
-    "interval": 1,
-    "min-length": 5,
-    "format-alt": "{icon0}{icon1}{icon2}{icon3} {usage:>2}% 󰍛",
-    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
-    "on-click-right": "gnome-system-monitor"
-  },
-
-  "disk": {
-    "interval": 30,
-    "path": "/",
-    "format": "{percentage_used}% 󰋊",
-    "tooltip-format": "{used} used out of {total} on {path} ({percentage_used}%)"
-  },
-
-  "memory": {
-    "interval": 10,
-    "format": "{used:0.1f}G 󰾆",
-    "format-alt": "{percentage}% 󰾆",
-    "tooltip": true,
-    "tooltip-format": "{used:0.1f}GB/{total:0.1f}G",
-    "on-click-right": "$HOME/.config/hypr/scripts/sys_monitors.sh --btop"
-  },
-
-  "temperature": {
-    "interval": 10,
-    "tooltip": true,
-    "hwmon-path": [
-      "/sys/class/hwmon/hwmon1/temp1_input",
-      "/sys/class/thermal/thermal_zone0/temp"
-    ],
-    "critical-threshold": 82,
-    "format-critical": "{temperatureC}°C {icon}",
-    "format": "{temperatureC}°C {icon}",
-    "format-icons": ["󰈸"],
-    "on-click-right": "$HOME/.config/hypr/scripts/sys_monitors.sh --nvtop"
-  },
-
-  "network#speed": {
-    "interval": 1,
-    "format-wifi": "{icon}  {bandwidthUpBytes}  {bandwidthDownBytes}",
-    "format-ethernet": "󰌘  {bandwidthUpBytes}  {bandwidthDownBytes}",
-    "format-disconnected": "󰌙",
-    "tooltip-format": "{ipaddr}",
-    "tooltip-format-wifi": "{essid} {icon} {signalStrength}%",
-    "tooltip-format-ethernet": "{ifname} 󰌘",
-    "tooltip-format-disconnected": "󰌙 Disconnected",
-    "min-length": 24,
-    "max-length": 24,
-    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"]
-  },
-
-  "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-bluetooth": "{icon} 󰂰 {volume}%",
-    "format-muted": "󰖁",
-    "format-icons": {
-      "headphone": "",
-      "hands-free": "",
-      "headset": "",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": ["", "", "󰕾", ""]
-    },
-    "ignored-sinks": ["Easy Effects Sink"],
-    "scroll-step": 5.0,
-    "on-click": "$HOME/.config/hypr/scripts/volume.sh --toggle",
-    "on-click-right": "pavucontrol -t 3",
-    "on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --inc",
-    "on-scroll-down": "$HOME/.config/hypr/scripts/volume.sh --dec",
-    "tooltip-format": "{icon} {desc} | {volume}%",
-    "smooth-scrolling-threshold": 1
-  },
-
-  "pulseaudio#microphone": {
-    "format": "{format_source}",
-    "format-source": " {volume}%",
-    "format-source-muted": "",
-    "on-click": "$HOME/.config/hypr/scripts/volume.sh --toggle-mic",
-    "on-click-right": "pavucontrol -t 4",
-    "on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --mic-inc",
-    "on-scroll-down": "$HOME/.config/hypr/scripts/volume.sh --mic-dec",
-    "tooltip-format": "{source_desc} | {source_volume}%",
-    "scroll-step": 5
-  },
-    "custom/tray-icon": {
-        "format": " ", 
-        "tooltip": false
-    },
-    "tray": {
-        "icon-size": 18,
-        "spacing": 10,
-        "show-passive-items": true,
-        "icons": {
-            "nm-applet": "network-wireless",
-            "blueman-applet": "bluetooth",
-            "pasystray": "audio-volume-high",
-            "mictray": "audio-input-microphone",
-            "cbatticon": "battery",
-            "TelegramDesktop": "telegram",
-            "discord": "discord",
-            "whatsapp-for-linux": "whatsapp",
-            "slack": "slack",
-            "obs": "obs",
-            "steam": "steam",
-            "spotify": "spotify",
-            "code": "visual-studio-code",
-            "flameshot": "flameshot-tray",
-            "fcitx": "input-keyboard",
-            "kdeconnect": "kdeconnect"
-        }
-    },
-    "group/tray-drawer": {
-        "orientation": "horizontal",
-        "modules": [
-            "custom/tray-icon", 
-            "tray"             
-        ],
-        "drawer": {
-            "transition-duration": 500,
-            "children-class": "tray-content",
-      "transition-left-to-right": false 
-    }
-  },
-  "hyprland/window": {
-    "format": "{}",
-    "max-length": 25,
-    "separate-outputs": true,
-    "offscreen-css": true,
-    "offscreen-css-text": "(inactive)",
-    "rewrite": {
-      "(.*) — Mozilla Firefox": " $1",
-      "(.*) - fish": "> [$1]",
-      "(.*) - zsh": "> [$1]",
-      "(.*) - $term": "> [$1]"
-    }
-  },
 
   "hyprland/workspaces": {
     "disable-scroll": true,
@@ -354,234 +170,17 @@ I modified from one of his waybar
       "title<^qs-wlogout$>": " "
     }
   },
-
-  "keyboard-state": {
-    "capslock": true,
-    "format": {
-      "capslock": "󰪛 {icon}"
-    },
-    "format-icons": {
-      "locked": "",
-      "unlocked": ""
-    }
-  },
-
-  "custom/cava_mviz": {
-    "exec": "$HOME/.config/hypr/scripts/waybar_cava.sh",
+  "hyprland/window": {
     "format": "{}",
-    "return-type": "text",
-    "on-click": "pavucontrol"
-  },
-  "custom/lyrics": {
-    "return-type": "json",
-    "format": "{icon} {0}", 
-    "hide-empty-text": true,
-    "format-icons": {
-      "playing": "",
-      "paused": "",
-      "lyric": "",
-      "music": "󰝚",
-      "no_lyric": "",
-      "getting": ""
-    },
-    "exec-if": "which waybar-lyric", 
-    "exec": "waybar-lyric --quiet", 
-    "on-click": "waybar-lyric play-pause",
-    "on-scroll-up": "waybar-lyric step +1",
-    "on-scroll-down": "waybar-lyric step -1"
-  },
-  "custom/playerctl": {
-    "format": "<span>{}</span>",
-    "return-type": "json",
     "max-length": 25,
-    "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}} {{markup_escape(title)}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
-    "on-click-middle": "playerctl play-pause",
-    "on-click": "playerctl previous",
-    "on-click-right": "playerctl next",
-    "on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --inc",
-    "on-scroll-down": "$HOME/.config/hypr/scripts/volume.sz --dec",
-    "smooth-scrolling-threshold": 1
-  },
-
-  "custom/swaync": {
-    "tooltip": true,
-    "tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
-    "format": "{} {icon} ",
-    "format-icons": {
-      "notification": "<span foreground='red'><sup></sup></span>",
-      "none": "",
-      "dnd-notification": "<span foreground='red'><sup></sup></span>",
-      "dnd-none": "",
-      "inhibited-notification": "<span foreground='red'><sup></sup></span>",
-      "inhibited-none": "",
-      "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
-      "dnd-inhibited-none": ""
-    },
-    "return-type": "json",
-    "exec-if": "which swaync-client",
-    "exec": "swaync-client -swb",
-    "on-click": "sleep 0.1 && swaync-client -t -sw",
-    "on-click-right": "swaync-client -d -sw",
-    "escape": true
-  },
-
-  "custom/lock": {
-    "format": "󰌾",
-    "on-click": "$HOME/.config/hypr/scripts/lock_sreen.sh",
-    "tooltip": true,
-    "tooltip-format": "󰷛 Screen Lock"
-  },
-
-  "custom/power": {
-    "format": " ⏻ ",
-    "on-click": "$HOME/.config/hypr/scripts/wlogout_launch.sh",
-    "tooltip": true
-  },
-
-  "custom/keyboard": {
-    "exec": "cat $HOME/.cache/kb_layout",
-    "interval": 1,
-    "format": " {}"
-  },
-
-  "custom/separator#dot-line": {
-    "format": "",
-    "interval": "once",
-    "tooltip": false
-  },
-
-  "custom/separator#blank": {
-    "format": "",
-    "interval": "once",
-    "tooltip": false
-  },
-
-  "custom/separator#blank_2": {
-    "format": " ",
-    "interval": "once",
-    "tooltip": false
-  },
-
-  "custom/separator#line": {
-    "format": "│",
-    "interval": "once",
-    "tooltip": false
-  },
-// --- Existing Modules ---
-    "custom/opacity": {
-        "format": "  {}", 
-        "exec": "hyprctl getoption decoration:active_opacity -j | jq '.float'",
-        "interval": 1,
-        "tooltip": true,
-        "tooltip-format": "Opacity: {}",
-        "on-scroll-up": "~/.config/hypr/scripts/change_opacity.sh --inc --fast",
-        "on-scroll-down": "~/.config/hypr/scripts/change_opacity.sh --dec --fast"
-    },
-
-    "custom/blur": {
-        "format": "  {}",
-        "exec": "hyprctl getoption decoration:blur:size -j | jq '.int'",
-        "interval": 1,
-        "tooltip": true,
-        "tooltip-format": "Blur Size: {}",
-        "on-scroll-up": "~/.config/hypr/scripts/change_blur.sh --size --inc --fast",
-        "on-scroll-down": "~/.config/hypr/scripts/change_blur.sh --size --dec --fast"
-    },
-
-    "custom/blur-pass": {
-        "format": "  {}", 
-        "exec": "hyprctl getoption decoration:blur:passes -j | jq '.int'",
-        "interval": 1,
-        "tooltip": true,
-        "tooltip-format": "Blur Passes: {}",
-        "on-scroll-up": "~/.config/hypr/scripts/change_blur.sh --passes --inc --fast",
-        "on-scroll-down": "~/.config/hypr/scripts/change_blur.sh --passes --dec --fast"
-    },
-
-    "custom/gaps": {
-        "format": "  {}",
-        "exec": "hyprctl getoption general:gaps_in -j | jq -r '.custom' | awk '{print $1}'",
-        "interval": 1,
-        "tooltip": true,
-        "tooltip-format": "Gaps In: {}",
-        "on-scroll-up": "~/.config/hypr/scripts/change_gaps.sh --in --inc --fast",
-        "on-scroll-down": "~/.config/hypr/scripts/change_gaps.sh --out --dec --fast"
-    },
-  "group/notify": {
-    "orientation": "inherit",
-    "drawer": {
-      "transition-duration": 500,
-      "children-class": "custom/swaync",
-      "transition-left-to-right": false
-    },
-    "modules": [
-      "custom/swaync"
-    ]
-  },
-
-  "group/laptop": {
-    "orientation": "horizontal",
-    "modules": [
-      "battery", 
-      "custom/separator#blank",
-      "backlight", 
-      "custom/separator#blank",
-      "custom/opacity",
-      "custom/separator#blank",
-      "custom/blur",
-      "custom/blur-pass",
-      "custom/separator#blank",
-      "custom/gaps",
-      "custom/separator#blank"
-    ],
-    "drawer": {
-      "transition-duration": 500,
-      "children-class": "laptop-drawer",
-      "transition-left-to-right": false
+    "separate-outputs": true,
+    "offscreen-css": true,
+    "offscreen-css-text": "(inactive)",
+    "rewrite": {
+      "(.*) — Mozilla Firefox": " $1",
+      "(.*) - fish": "> [$1]",
+      "(.*) - zsh": "> [$1]",
+      "(.*) - $term": "> [$1]"
     }
-  },
-
-  "group/mobo_drawer": {
-    "orientation": "inherit",
-    "drawer": {
-      "transition-duration": 500,
-      "children-class": "temperature",
-      "transition-left-to-right": true
-    },
-    "modules": [
-      "temperature",
-      "cpu",
-      "power-profiles-daemon",
-      "memory",
-      "disk"
-    ]
-  },
-
-  "group/audio": {
-    "orientation": "inherit",
-    "drawer": {
-      "transition-duration": 500,
-      "children-class": "pulseaudio",
-      "transition-left-to-right": true
-    },
-    "modules": [
-      "pulseaudio",
-      "pulseaudio#microphone"
-    ]
-  },
-
-  "group/status": {
-    "orientation": "inherit",
-    "drawer": {
-      "transition-duration": 500,
-      "children-class": "custom/power",
-      "transition-left-to-right": false
-    },
-    "modules": [
-      "custom/power",
-      "custom/lock",
-      "keyboard-state",
-      "custom/keyboard"
-    ]
   }
 }

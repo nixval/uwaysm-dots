@@ -1,0 +1,212 @@
+{
+  "custom/cava_mviz": {
+    "exec": "$HOME/.config/hypr/scripts/waybar_cava.sh",
+    "format": "{}",
+    "return-type": "text",
+    "min-length": 2,
+    "max-length": 12,
+    "hide-empty-text": false,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl previous",
+    "on-scroll-down": "playerctl next",
+    "on-click-right": "uwsm app -- spicetify watch -s",
+    "tooltip-format": "Controls:\n🖱️ Left Click: Play/Pause\n🖱️ Right Click: Audio Mixer\n Scroll Up: Previous Song\n Scroll Down: Next Song"
+  },
+  "custom/lyrics": {
+    "return-type": "json",
+    "format": "{icon} {0}", 
+    "hide-empty-text": true,
+    "format-icons": {
+      "playing": "",
+      "paused": "",
+      "lyric": "",
+      "music": "󰝚",
+      "no_lyric": "",
+      "getting": ""
+    },
+    "exec-if": "which waybar-lyric", 
+    "exec": "waybar-lyric --quiet", 
+    "on-click": "waybar-lyric play-pause",
+    "on-scroll-up": "waybar-lyric step +1",
+    "on-scroll-down": "waybar-lyric step -1"
+  },
+  "custom/media-idle": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/waybar_media.sh --idle",
+    "interval": 2,
+    "on-click": "spotify",
+    "on-click-right": "spicetify watch -s"
+  },
+  "custom/media-prev": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/waybar_media.sh --prev",
+    "interval": 2,
+    "on-click": "playerctl previous"
+  },
+  "custom/media-toggle": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/waybar_media.sh --toggle",
+    "interval": 2,
+    "on-click": "playerctl play-pause"
+  },
+  "custom/media-next": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/hypr/scripts/waybar_media.sh --next",
+    "interval": 2,
+    "on-click": "playerctl next"
+  },
+  "custom/playerctl": {
+    "format": "<span>{}</span>",
+    "return-type": "json",
+    "max-length": 25,
+    "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}} {{markup_escape(title)}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
+    "on-click-middle": "playerctl play-pause",
+    "on-click": "playerctl previous",
+    "on-click-right": "playerctl next",
+    "on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --inc",
+    "on-scroll-down": "$HOME/.config/hypr/scripts/volume.sh --dec",
+    "smooth-scrolling-threshold": 1
+  },
+  "custom/swaync": {
+    "tooltip": true,
+    "tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
+    "format": "{} {icon} ",
+    "format-icons": {
+      "notification": "<span foreground='red'><sup></sup></span>",
+      "none": "",
+      "dnd-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-none": "",
+      "inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "sleep 0.1 && swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+  "custom/updates": {
+    "format": "  {}",
+    "return-type": "json",
+    "exec": "~/.config/waybar/scripts/check_updates.sh",
+    "interval": 3600,
+    "on-click": "kitty --class float_term -e paru",
+    "tooltip": true
+  },
+  "gamemode": {
+    "format": " ",
+    "hide-not-running": true,
+    "icon-name": "input-gaming",
+    "tooltip": true,
+    "tooltip-format": "Game Mode: Running"
+  },
+  "custom/clipboard": {
+    "format": " ",
+    "tooltip": true,
+    "tooltip-format": "Clipboard: {output} items",
+    "exec": "echo $(cliphist list | wc -l)",
+    "interval": 5,
+    "on-click": "cliphist list | wofi --dmenu | cliphist decode | wl-copy",
+    "on-click-right": "cliphist wipe"
+  },
+  "custom/weather": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/waybar/scripts/weather.sh",
+    "interval": 3600,
+    "on-click": "xdg-open https://wttr.in"
+  },
+  "custom/tray-icon": {
+    "format": " ", 
+    "tooltip": false
+  },
+
+  "custom/opacity": {
+    "format": "  {}", 
+    "exec": "hyprctl getoption decoration:active_opacity -j | jq '.float'",
+    "interval": 1,
+    "tooltip": true,
+    "tooltip-format": "Opacity: {}",
+    "on-scroll-up": "~/.config/hypr/scripts/change_opacity.sh --inc --fast",
+    "on-scroll-down": "~/.config/hypr/scripts/change_opacity.sh --dec --fast"
+  },
+
+  "custom/blur": {
+    "format": "  {}",
+    "exec": "hyprctl getoption decoration:blur:size -j | jq '.int'",
+    "interval": 1,
+    "tooltip": true,
+    "tooltip-format": "Blur Size: {}",
+    "on-scroll-up": "~/.config/hypr/scripts/change_blur.sh --size --inc --fast",
+    "on-scroll-down": "~/.config/hypr/scripts/change_blur.sh --size --dec --fast"
+  },
+
+  "custom/blur-pass": {
+    "format": "  {}", 
+    "exec": "hyprctl getoption decoration:blur:passes -j | jq '.int'",
+    "interval": 1,
+    "tooltip": true,
+    "tooltip-format": "Blur Passes: {}",
+    "on-scroll-up": "~/.config/hypr/scripts/change_blur.sh --passes --inc --fast",
+    "on-scroll-down": "~/.config/hypr/scripts/change_blur.sh --passes --dec --fast"
+  },
+
+  "custom/gaps": {
+    "format": "  {}",
+    "exec": "hyprctl getoption general:gaps_in -j | jq -r '.custom' | awk '{print $1}'",
+    "interval": 1,
+    "tooltip": true,
+    "tooltip-format": "Gaps In: {}",
+    "on-scroll-up": "~/.config/hypr/scripts/change_gaps.sh --in --inc --fast",
+    "on-scroll-down": "~/.config/hypr/scripts/change_gaps.sh --in --dec --fast"
+  },
+  "custom/lock": {
+    "format": "󰌾",
+    "on-click": "$HOME/.config/hypr/scripts/lock_sreen.sh",
+    "tooltip": true,
+    "tooltip-format": "󰷛 Screen Lock"
+  },
+
+  "custom/power": {
+    "format": " ⏻ ",
+    "on-click": "$HOME/.config/hypr/scripts/wlogout_launch.sh",
+    "tooltip": true
+  },
+
+  "custom/keyboard": {
+    "exec": "cat $HOME/.cache/kb_layout",
+    "interval": 1,
+    "format": " {}"
+  },
+
+  "custom/separator#dot-line": {
+    "format": "",
+    "interval": "once",
+    "tooltip": false
+  },
+
+  "custom/separator#blank": {
+    "format": "",
+    "interval": "once",
+    "tooltip": false
+  },
+
+  "custom/separator#blank_2": {
+    "format": " ",
+    "interval": "once",
+    "tooltip": false
+  },
+
+  "custom/separator#line": {
+    "format": "│",
+    "interval": "once",
+    "tooltip": false
+  }
+}
