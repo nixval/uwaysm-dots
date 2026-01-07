@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Path: scripts/ui/rounding.sh
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(dirname "$(dirname "$SCRIPT_DIR")")"
+CONFIG_FILE="$REPO_ROOT/generated/rounding.conf"
+SELF_PATH="$SCRIPT_DIR/rounding.sh"
+# --- BACKGROUND WORKER ---
+if [ "$1" == "--save-worker" ]; then
+    NEW_VAL=$2
+    sleep 1.5
+    if [ ! -f "$CONFIG_FILE" ]; then touch "$CONFIG_FILE"; fi
+    echo "decoration:rounding = $NEW_VAL" > "$CONFIG_FILE"
+    exit 0
+fi
+
+# --- PARSING ---
+ACTION=""
+FAST_MODE="false"
+SET_VAL=""
+
+while [[ "$#" -gt 0 ]]; do
+    case $1 in
+        --inc)  ACTION="up" ;;
+        --dec)  ACTION="down" ;;
+        --set)  ACTION="set"; SET_VAL="$2"; shift ;;
+        --fast) FAST_MODE="true" ;;
+    esac
+    shift
+done
+
+# --- LOGIC ---
+STEP=1
+MAX=30
+MIN=0
+HYPR_VAR="decoration:rounding"
+
+# Robust Retrieval
+CURRENT=$(hyprctl getoption "$HYPR_VAR" -j | jq '.int')
+if [[ -z "$CURRENT" || ! "$CURRENT" =~ ^[0-9]+$ ]]; then CURRENT=10; fi
+
+if [ "$ACTION" == "set" ]; then NEW_VAL=$SET_VAL
+elif [ "$ACTION" == "up" ]; then NEW_VAL=$((CURRENT + STEP))
+elif [ "$ACTION" == "down" ]; then NEW_VAL=$((CURRENT - STEP))
+fi
+
+if [ "$NEW_VAL" -gt "$MAX" ]; then NEW_VAL=$MAX; fi
+if [ "$NEW_VAL" -lt "$MIN" ]; then NEW_VAL=$MIN; fi
+
+# --- APPLY ---
+hyprctl keyword "$HYPR_VAR" "$NEW_VAL"
+
+if [ "$FAST_MODE" == "true" ]; then
+    pkill -f "rounding.sh --save-worker"
+    nohup "$SELF_PATH" --save-worker "$NEW_VAL" >/dev/null 2>&1 &
+else
+    echo "decoration:rounding = $NEW_VAL" > "$CONFIG_FILE"
+fi
+

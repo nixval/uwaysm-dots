@@ -41,7 +41,7 @@ while true; do
             if ((tick > 60)); then
                 if ! playerctl status --player=spotify,%any 2>/dev/null | grep -q "Playing"; then
                     ((cooldown++))
-                    if ((cooldown >= 5)); then
+                    if ((cooldown >= 3)); then
                         pkill -f "cava -p $config_file"
                         break
                     fi

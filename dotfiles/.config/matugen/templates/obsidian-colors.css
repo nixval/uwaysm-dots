@@ -1,0 +1,145 @@
+/* * Modified Matugen Template for Obsidian
+ * Changes:
+ * - Dividers use color-mix for subtle blend with background.
+ * - Sidebar, Header, and Main have distinct surface levels.
+ */
+
+.theme-dark {
+  /* --- HSL Accents --- */
+  --accent-h: calc({{colors.primary.dark.hue}}/255*360);
+  --accent-s: calc({{colors.primary.dark.saturation}}/255*100%);
+  --accent-l: calc({{colors.primary.dark.lightness}}/255*100%);
+
+  /* --- Text --- */
+  --text-normal: {{colors.on_surface.dark.hex}};
+  --text-muted: {{colors.on_surface_variant.dark.hex}};
+  --text-faint: {{colors.outline.dark.hex}};
+
+  /* --- Backgrounds (Tiered for separation) --- */
+  /* 1. Main Editor (Lowest level) - standard surface */
+  --background-primary: {{colors.surface.dark.hex}}; 
+  
+  /* 2. Sidebar (Low container) - slightly distinct from editor */
+  --background-secondary: {{colors.surface_container_low.dark.hex}};
+  --ribbon-background: {{colors.surface_container_low.dark.hex}};
+
+  /* 3. Modifiers */
+  --background-modifier-hover: {{colors.secondary_container.dark.hex}};
+  --background-modifier-active-hover: {{colors.secondary.dark.hex}};
+  --background-modifier-message: {{colors.surface_dim.dark.hex}};
+  --background-modifier-form-field: {{colors.primary_container.dark.hex}};
+
+  /* --- UI Elements --- */
+  /* Divider: Mix surface with 8% of text color for a very subtle line */
+  --divider-color: color-mix(in srgb, {{colors.surface.dark.hex}}, {{colors.on_surface.dark.hex}} 8%);
+  
+  --scrollbar-thumb-bg: {{colors.on_secondary_container.dark.hex}};
+  
+  /* Status Bar & Titlebar - Use 'surface_container' for distinct header look */
+  --status-bar-border-color: {{colors.outline_variant.dark.hex}};
+  --status-bar-background: {{colors.surface_container.dark.hex}};
+  --titlebar-background: {{colors.surface_container.dark.hex}};
+  --titlebar-text-color: {{colors.on_surface.dark.hex}};
+
+  /* --- Navigation & Tabs --- */
+  --nav-item-color: {{colors.on_surface_variant.dark.hex}};
+  --nav-item-color-active: {{colors.on_primary_container.dark.hex}};
+  --nav-item-background-active: {{colors.primary_container.dark.hex}};
+  --nav-item-color-hover: {{colors.on_secondary_container.dark.hex}};
+  --nav-item-background-hover: {{colors.secondary_container.dark.hex}};
+
+  --tab-background-active: {{colors.surface.dark.hex}}; /* Active tab blends with editor */
+  --tab-text-color-active: {{colors.primary.dark.hex}};
+  --tab-text-color: {{colors.on_surface_variant.dark.hex}};
+
+  --icon-color: {{colors.on_surface.dark.hex}};
+
+  /* --- Headings --- */
+  --h1-color: {{colors.primary.dark.hex}};
+  --h2-color: color-mix(in srgb, {{colors.primary.dark.hex}}, {{colors.tertiary.dark.hex}});
+  --h3-color: {{colors.tertiary.dark.hex}};
+  --h4-color: color-mix(in srgb, {{colors.primary.dark.hex}}, {{colors.secondary.dark.hex}});
+  --h5-color: {{colors.secondary.dark.hex}};
+  --h6-color: color-mix(in srgb, {{colors.tertiary.dark.hex}}, {{colors.secondary.dark.hex}});
+}
+
+/* Specific overrides for Header Container to match titlebar */
+.theme-dark .workspace-tab-header-container {
+  background: {{colors.surface_container.dark.hex}};
+}
+
+/* Toggle buttons blending with their respective backgrounds */
+.theme-dark .sidebar-toggle-button.mod-left {
+  color: {{colors.on_surface.dark.hex}};
+  background: {{colors.surface_container_low.dark.hex}}; /* Match sidebar */
+}
+.theme-dark .sidebar-toggle-button.mod-right {
+  color: {{colors.on_surface.dark.hex}};
+  background: {{colors.surface.dark.hex}}; /* Match editor/right ribbon */
+}
+
+/* ================================================================= */
+/* LIGHT THEME (Mirrored Logic) */
+/* ================================================================= */
+
+.theme-light {
+  --accent-h: calc({{colors.primary.light.hue}}/255*360);
+  --accent-s: calc({{colors.primary.light.saturation}}/255*100%);
+  --accent-l: calc({{colors.primary.light.lightness}}/255*100%);
+
+  --text-normal: {{colors.on_surface.light.hex}};
+  --text-muted: {{colors.on_surface_variant.light.hex}};
+  --text-faint: {{colors.outline.light.hex}};
+
+  /* Backgrounds */
+  --background-primary: {{colors.surface.light.hex}}; 
+  --background-secondary: {{colors.surface_container_low.light.hex}};
+  --ribbon-background: {{colors.surface_container_low.light.hex}};
+
+  --background-modifier-hover: {{colors.secondary_container.light.hex}};
+  --background-modifier-active-hover: {{colors.secondary.light.hex}};
+  --background-modifier-message: {{colors.surface_dim.light.hex}};
+  --background-modifier-form-field: {{colors.primary_container.light.hex}};
+
+  /* Divider - same 8% mix logic */
+  --divider-color: color-mix(in srgb, {{colors.surface.light.hex}}, {{colors.on_surface.light.hex}} 8%);
+  
+  --scrollbar-thumb-bg: {{colors.on_secondary_container.light.hex}};
+  
+  --status-bar-border-color: {{colors.outline_variant.light.hex}};
+  --status-bar-background: {{colors.surface_container.light.hex}};
+  --titlebar-background: {{colors.surface_container.light.hex}};
+  --titlebar-text-color: {{colors.on_surface.light.hex}};
+
+  --nav-item-color: {{colors.on_surface_variant.light.hex}};
+  --nav-item-color-active: {{colors.on_primary_container.light.hex}};
+  --nav-item-background-active: {{colors.primary_container.light.hex}};
+  --nav-item-color-hover: {{colors.on_secondary_container.light.hex}};
+  --nav-item-background-hover: {{colors.secondary_container.light.hex}};
+
+  --tab-background-active: {{colors.surface.light.hex}};
+  --tab-text-color-active: {{colors.primary.light.hex}};
+  --tab-text-color: {{colors.on_surface_variant.light.hex}};
+
+  --icon-color: {{colors.on_surface.light.hex}};
+
+  --h1-color: {{colors.primary.light.hex}};
+  --h2-color: color-mix(in srgb, {{colors.primary.light.hex}}, {{colors.tertiary.light.hex}});
+  --h3-color: {{colors.tertiary.light.hex}};
+  --h4-color: color-mix(in srgb, {{colors.primary.light.hex}}, {{colors.secondary.light.hex}});
+  --h5-color: {{colors.secondary.light.hex}};
+  --h6-color: color-mix(in srgb, {{colors.tertiary.light.hex}}, {{colors.secondary.light.hex}});
+}
+
+.theme-light .workspace-tab-header-container {
+  background: {{colors.surface_container.light.hex}};
+}
+
+.theme-light .sidebar-toggle-button.mod-left {
+  color: {{colors.on_surface.light.hex}};
+  background: {{colors.surface_container_low.light.hex}};
+}
+.theme-light .sidebar-toggle-button.mod-right {
+  color: {{colors.on_surface.light.hex}};
+  background: {{colors.surface.light.hex}};
+}

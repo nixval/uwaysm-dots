@@ -6,7 +6,7 @@
 
 CACHE_TYPE="$HOME/.cache/matugen_type"
 CACHE_WALLPAPER="$HOME/.cache/current_wallpaper.png"
-SCRIPT_APPLY="$HOME/.config/hypr/scripts/theme_apply.sh"
+SCRIPT_APPLY="$HOME/.config/hypr/scripts/wallpaper/theme_apply.sh"
 
 # 1. Define Types
 declare -A TYPES
@@ -42,8 +42,8 @@ if [ -n "$SELECTED_KEY" ]; then
     # RELOAD CURRENT THEME
     # Check if cache exists, otherwise try to find original from swww query (fallback)
     if [ -f "$CACHE_WALLPAPER" ]; then
-        # This calls theme_apply.sh with the cache file.
-        # The new theme_apply.sh logic handles this safely without deleting it.
+        # This calls wallpaper/theme_apply.sh with the cache file.
+        # The new wallpaper/theme_apply.sh logic handles this safely without deleting it.
         uwsm app -- "$SCRIPT_APPLY" "$CACHE_WALLPAPER"
     else
         notify-send -u critical "Error" "No active wallpaper found. Please set a wallpaper first."

@@ -1,12 +1,7 @@
 [config]
-reload_apps = true
-set_wallpaper = false 
+reload_apps = false  # Disabled for performance - handled manually in theme_apply_v2.sh
+set_wallpaper = false
 wallpaper_tool = 'Swww'
-
-[config.reload_apps_list]
-dunst = true
-kitty = true
-spicetify = true
 
 # -- Templates Definition --
 
@@ -49,6 +44,10 @@ output_path = "~/.cache/wal/colors.json"
 [templates.spicetify]
 input_path = "~/.config/matugen/templates/spicetify-colors.ini"
 output_path = "~/.config/spicetify/Themes/Text/color.ini"
+
+[templates.obsidian]
+input_path = "~/.config/matugen/templates/obsidian-colors.css"
+output_path = "~/Documents/obsidian/nixval-project/.obsidian/snippets/matugen.css"
 
 # [config.commands]
 # spicetify_apply = "spicetify apply -n"
