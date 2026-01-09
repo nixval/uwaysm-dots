@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # -----------------------------------------------------------------------------
-# ANIMATION PRESET SWITCHER
+# ANIMATION PRESET SWITCHER V2.0 (UNIFIED GUI + CLI)
 # -----------------------------------------------------------------------------
 # Switch between animation presets
-# Usage: ./animation_switcher.sh [preset_name]
+# Usage: ./animation_switcher.sh [preset_name|gui|list]
+#        ./animation_switcher.sh --gui          # Launch GUI mode
 # -----------------------------------------------------------------------------
 
 PRESETS_DIR="$HOME/.config/hypr/scripts/ui/animation_presets"
@@ -54,18 +55,77 @@ apply_preset() {
     notify-send -u low "Animation Preset" "Applied: $preset_name"
 }
 
+# =============================================================================
+# GUI FUNCTIONS (Rofi-based)
+# =============================================================================
+
+# Get all available presets
+get_presets() {
+    find "$PRESETS_DIR" -name "*.conf" -exec basename {} .conf \; 2>/dev/null | sort
+}
+
+# Get preset description
+get_preset_desc() {
+    local preset="$1"
+    local preset_file="$PRESETS_DIR/${preset}.conf"
+
+    if [ -f "$preset_file" ]; then
+        grep "# --- Preset" "$preset_file" 2>/dev/null | sed 's/# --- Preset [0-9]*: //' | sed 's/ ---.*//' | head -1 | xargs || echo "$preset"
+    else
+        echo "Custom preset"
+    fi
+}
+
+# Show preset selector in Rofi
+show_preset_selector() {
+    local presets=($(get_presets))
+
+    if [ ${#presets[@]} -eq 0 ]; then
+        notify-send -u critical "Animation Presets" "No presets found!"
+        exit 1
+    fi
+
+    local rofi_input=""
+    for preset in "${presets[@]}"; do
+        rofi_input+="$preset\n"
+    done
+
+    local selected=$(echo -e "$rofi_input" | rofi -dmenu \
+        -p "Select Animation Preset" \
+        -theme-str 'window { width: 350px; }' \
+        -theme-str 'listview { lines: 5; }' \
+        -theme-str 'element { padding: 12px; }' \
+        -theme-str 'element-text { font: "JetBrainsMono Nerd Font 12"; }' \
+        -i)
+
+    if [ -n "$selected" ]; then
+        apply_preset "$selected"
+    fi
+}
+
+# Launch GUI mode
+launch_gui() {
+    show_preset_selector
+}
+
 # Main logic
 case "$1" in
     list|--list|-l)
         list_presets
         ;;
+    gui|--gui)
+        launch_gui
+        ;;
     "")
         echo -e "${BLUE}ANIMATION PRESET SWITCHER${NC}"
         echo
         list_presets
-        echo -e "${YELLOW}Usage:${NC} $0 [preset_name]"
+        echo -e "${YELLOW}Usage:${NC} $0 [preset_name|gui|list]"
         echo
-        echo -e "${YELLOW}Example:${NC} $0 default"
+        echo -e "${YELLOW}Examples:${NC}"
+        echo "  $0 default          # Apply 'default' preset"
+        echo "  $0 gui             # Launch GUI selector"
+        echo "  $0 list            # List all presets"
         ;;
     *)
         apply_preset "$1"

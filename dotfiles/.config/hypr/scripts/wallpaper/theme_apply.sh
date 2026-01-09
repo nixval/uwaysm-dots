@@ -1,25 +1,83 @@
 #!/usr/bin/env bash
 
 # -----------------------------------------------------------------------------
-# Theme Applicator (Optimistic & Re-Entrant Safe)
+# Theme Applicator V2.3 (OPTIMIZED + CONFIGURABLE)
 # -----------------------------------------------------------------------------
-# 1. Visuals first (swww).
-# 2. Smart Cache: Don't delete cache if input IS the cache (fixes reload loop).
-# 3. Optimistic Matugen: Try source first, fallback to cache fix.
+# 1. Visuals apply via wallpaper_backend.sh
+# 2. Matugen caching (skip if same wallpaper)
+# 3. Parallelized operations
+# 4. Spicetify in background (non-blocking)
+# 5. Centralized configuration file
 # -----------------------------------------------------------------------------
+
+# Script Directory
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_FILE="$SCRIPT_DIR/theme_config.conf"
+
+# Load Configuration
+if [ -f "$CONFIG_FILE" ]; then
+    source "$CONFIG_FILE"
+else
+    echo "ERROR: Config file not found: $CONFIG_FILE"
+    notify-send -u critical "Theme Error" "Config file missing!"
+    exit 1
+fi
 
 # Variables
 WALLPAPER_PATH="$1"
 WB_DIR="$HOME/.config/waybar"
-CACHE_DIR="$HOME/.cache"
-CACHE_IMG="$CACHE_DIR/current_wallpaper.png"
-ROFI_BG="$CACHE_DIR/current_rofi_bg.jpg"
-TYPE_FILE="$CACHE_DIR/matugen_type"
+TYPE_FILE="$MATUGEN_TYPE_FILE"
+SCRIPT_BACKEND="$HOME/.config/hypr/scripts/wallpaper/wallpaper_backend.sh"
 
-# 1. Input Validation
+# Smart Notification Function
+smart_notify() {
+    [ "$SMART_NOTIFY" != "true" ] && return 0
+    local urgency="$1"
+    local title="$2"
+    local msg="$3"
+    if pgrep -x swaync >/dev/null || pgrep -x mako >/dev/null || pgrep -x dunst >/dev/null; then
+        notify-send -u "$urgency" "$title" "$msg"
+    fi
+}
+
+# 1. Validation
 if [ -z "$WALLPAPER_PATH" ] || [ ! -f "$WALLPAPER_PATH" ]; then
-    notify-send -u critical "Theme Error" "Invalid wallpaper path."
+    smart_notify "critical" "Theme Error" "Invalid wallpaper path."
     exit 1
+fi
+
+# 2. Source Backend Library
+if [ -f "$SCRIPT_BACKEND" ]; then
+    source "$SCRIPT_BACKEND"
+else
+    smart_notify "critical" "Error" "Backend script not found!"
+    exit 1
+fi
+
+# Check if video
+IS_VIDEO=false
+MIME=$(file -b --mime-type "$WALLPAPER_PATH")
+if [[ "$MIME" == video/* ]]; then IS_VIDEO=true; fi
+
+# 3. Detect Monitor
+if [ "$AUTO_DETECT_MONITOR" = "true" ]; then
+    FOCUSED_MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
+    [ -z "$FOCUSED_MONITOR" ] && FOCUSED_MONITOR="$FALLBACK_MONITOR"
+else
+    FOCUSED_MONITOR="$FALLBACK_MONITOR"
+fi
+
+# -----------------------------------------------------------------------------
+# MATUGEN CACHING CHECK
+# -----------------------------------------------------------------------------
+WALLPAPER_HASH=$(echo -n "$WALLPAPER_PATH" | md5sum | awk '{print $1}')
+SKIP_MATUGEN=false
+
+if [ -f "$MATUGEN_HASH_FILE" ]; then
+    LAST_HASH=$(cat "$MATUGEN_HASH_FILE")
+    if [ "$LAST_HASH" = "$WALLPAPER_HASH" ]; then
+        SKIP_MATUGEN=true
+    fi
 fi
 
 # -----------------------------------------------------------------------------
@@ -28,112 +86,121 @@ fi
 
 # TASK A: Apply Wallpaper (Visuals)
 (
-    swww img "$WALLPAPER_PATH" \
-        --transition-type grow \
-        --transition-pos 0.854,0.977 \
-        --transition-step 90
+    set_wallpaper_backend "$WALLPAPER_PATH" "$FOCUSED_MONITOR"
 ) &
-PID_SWWW=$!
+PID_VISUAL=$!
 
-# TASK B: Sanitize Cache (Smart)
-# CRITICAL FIX: If the input file IS the cache file (during a type switch),
-# DO NOT delete it. It's already valid.
+# TASK B & C: Cache & Rofi Background (SEQUENTIAL in Background)
 (
-    # Check if input path string matches cache path string
+    # 1. Generate Static Cache (For Matugen)
     if [[ "$WALLPAPER_PATH" != "$CACHE_IMG" ]]; then
         rm -f "$CACHE_IMG"
-        
-        if command -v magick &>/dev/null; then
-            magick "$WALLPAPER_PATH[0]" "$CACHE_IMG"
+        if [ "$IS_VIDEO" = true ]; then
+             ffmpeg -y -ss 00:00:01 -i "$WALLPAPER_PATH" -vframes 1 -q:v 2 "$CACHE_IMG" >/dev/null 2>&1
         else
-            cp -f "$WALLPAPER_PATH" "$CACHE_IMG"
+             if command -v magick &>/dev/null; then
+                 magick "$WALLPAPER_PATH[0]" "$CACHE_IMG"
+             else
+                 cp -f "$WALLPAPER_PATH" "$CACHE_IMG"
+             fi
+        fi
+    fi
+
+    # 2. Generate Rofi Header Background (MUST SUCCEED)
+    if command -v magick &>/dev/null; then
+        magick "$CACHE_IMG" \
+            -gravity center \
+            -extent "${ROFI_WIDTH}x${ROFI_HEIGHT}" \
+            -strip \
+            -quality "$IMAGE_QUALITY" \
+            "$ROFI_BG"
+    else
+        cp -f "$CACHE_IMG" "$ROFI_BG"
+    fi
+) &
+PID_GENERATION=$!
+
+# TASK D: Parallel GTK Theme Refresh (runs while matugen processes)
+(
+    if [ "$GTK_THEME_REFRESH" = "true" ]; then
+        gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+        current_theme=$(gsettings get org.gnome.desktop.interface gtk-theme)
+        if [[ "$current_theme" == *'adw-gtk3'* ]]; then
+            gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+            gsettings set org.gnome.desktop.interface gtk-theme "$current_theme"
+        else
+            gsettings set org.gnome.desktop.interface gtk-theme "$DEFAULT_GTK_THEME"
         fi
     fi
 ) &
-PID_CACHE=$!
-
-# TASK C: Generate Rofi Background
-(
-    if command -v magick &>/dev/null; then
-        magick "$WALLPAPER_PATH[0]" \
-            -thumbnail 1920x1080^ \
-            -gravity center -extent 1920x1080 \
-            -strip \
-            -quality 90 \
-            "$ROFI_BG"
-    fi
-) &
+PID_GTK=$!
 
 # -----------------------------------------------------------------------------
-# GENERATE COLORS (Foreground)
+# MAIN THREAD: GENERATE COLORS (Optimized with Caching)
 # -----------------------------------------------------------------------------
 
-# 1. Read User Preferred Type
 if [ -f "$TYPE_FILE" ]; then
     CURRENT_TYPE=$(cat "$TYPE_FILE")
 else
-    CURRENT_TYPE="scheme-tonal-spot"
+    CURRENT_TYPE="$DEFAULT_MATUGEN_TYPE"
 fi
 
-# 2. Run Matugen (Optimistic Mode)
-# Try running on the ORIGINAL path first. 
-if matugen image "$WALLPAPER_PATH" -t "$CURRENT_TYPE"; then
-    echo "Matugen success on source."
-else
-    # 3. Fallback Mode
-    notify-send -u low "Theme Manager" "Fixing file format..."
-    wait $PID_CACHE
-    
-    matugen image "$CACHE_IMG" -t "$CURRENT_TYPE" || {
-        notify-send -u critical "Matugen Error" "Failed to generate colors."
-        exit 1
-    }
+# Skip matugen if wallpaper hasn't changed
+if [ "$SKIP_MATUGEN" = false ]; then
+    # Logic:
+    # If Video -> Must wait for Cache Generation (Matugen can't read mp4)
+    # If Image -> Try direct source first (Faster), fallback to cache if fail
+    if [ "$IS_VIDEO" = true ]; then
+        wait $PID_GENERATION
+        matugen image "$CACHE_IMG" -t "$CURRENT_TYPE"
+    else
+        if ! matugen image "$WALLPAPER_PATH" -t "$CURRENT_TYPE" 2>/dev/null; then
+            wait $PID_GENERATION
+            matugen image "$CACHE_IMG" -t "$CURRENT_TYPE"
+        fi
+    fi
+    # Save hash for next time
+    echo "$WALLPAPER_HASH" > "$MATUGEN_HASH_FILE"
 fi
 
 # -----------------------------------------------------------------------------
-# RELOAD SERVICES
+# RELOAD SERVICES (Optimized)
 # -----------------------------------------------------------------------------
 
-# 1. Update Waybar CSS
-if [ -f "$WB_DIR/colors.css.tmp" ]; then
+# Waybar CSS backup (for debugging/rollback)
+if [ -f "$WB_DIR/colors.css" ]; then
     cp -a "$WB_DIR/colors.css" "$WB_DIR/colors.css.bak" 2>/dev/null || true
-    mv -f "$WB_DIR/colors.css.tmp" "$WB_DIR/colors.css"
 fi
 
-# 2. Fast Reloads
-pkill -SIGUSR1 kitty
-systemctl --user reload waybar.service
-systemctl --user reload swaync.service || swaync-client --reload-css
+# Reload Apps (parallelized)
+pkill -SIGUSR1 kitty &
 
-# 3. GTK Theme Toggle
-gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-current_theme=$(gsettings get org.gnome.desktop.interface gtk-theme)
+# Waybar restart - use systemctl with --no-block for faster return
+systemctl --user restart waybar.service --no-block &
+disown $!
 
-if [[ "$current_theme" == *'adw-gtk3'* ]]; then
-    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
-    gsettings set org.gnome.desktop.interface gtk-theme "$current_theme"
-else
-    gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
-fi
+# Swaync and Hyprland reload in parallel
+(
+    swaync-client --reload-css
+    uwsm app -- hyprctl reload
+) &
 
-pywalfox update &
+# Spicetify and Pywalfox - SLOW operations, run in background
+# These don't block the script from finishing
+(
+    if [ "$SPICETIFY_INTEGRATION" = "true" ]; then
+        if pgrep -x spotify >/dev/null 2>&1; then
+            spicetify apply -n >/dev/null 2>&1
+        fi
+    fi
+) &
+(
+    if [ "$PYWALFOX_INTEGRATION" = "true" ]; then
+        pywalfox update >/dev/null 2>&1
+    fi
+) &
 
-# if command -v spicetify &>/dev/null; then
-#    spicetify apply -n &
-# fi
+# CRUCIAL: Wait for critical tasks before exit
+wait $PID_GENERATION $PID_GTK 2>/dev/null
 
-# 4. Hyprland Reload
-uwsm app -- hyprctl reload
-
-# 5. Final Wait
-wait $PID_CACHE
-wait $PID_SWWW
-
-notify-send -u low -i "$CACHE_IMG" "Theme Applied" "Scheme: $CURRENT_TYPE"
-
-
-# =========================================
-# -----------------UWAYSM------------------
-# by @nixval-------------------------------
-# https://github.com/nixval/uwaysm-dots.git
-# =========================================
+smart_notify "low" "Theme Applied" "Rofi Background Updated"

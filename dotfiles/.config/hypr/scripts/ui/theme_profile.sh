@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # -----------------------------------------------------------------------------
-# THEME PROFILE SYSTEM V1.1 (FIXED)
+# THEME PROFILE SYSTEM V2.0 (UNIFIED GUI + CLI)
 # -----------------------------------------------------------------------------
 # Save and load visual configuration profiles
-# Usage: ./theme_profile.sh [save|load|list|delete] [profile_name]
+# Usage: ./theme_profile.sh [save|load|list|delete|edit|gui] [profile_name]
+#        ./theme_profile.sh --gui                    # Launch GUI mode
 # -----------------------------------------------------------------------------
 
 # Configuration
@@ -263,6 +264,153 @@ edit_profile() {
     echo -e "${GREEN}✓ Profile edited: $profile_name${NC}"
 }
 
+# =============================================================================
+# GUI FUNCTIONS (Rofi-based)
+# =============================================================================
+
+# Get all available profiles
+get_profiles() {
+    find "$PROFILES_DIR" -name "*.conf" -exec basename {} .conf \; 2>/dev/null | sort
+}
+
+# Get profile description
+get_profile_desc() {
+    local profile="$1"
+    local profile_file="$PROFILES_DIR/${profile}.conf"
+
+    if [ -f "$profile_file" ]; then
+        grep "# Theme Profile:" "$profile_file" 2>/dev/null | sed 's/# Theme Profile: //' | xargs || echo "$profile"
+    else
+        echo "Custom profile"
+    fi
+}
+
+# Show profile selector in Rofi
+show_profile_selector() {
+    local profiles=($(get_profiles))
+
+    if [ ${#profiles[@]} -eq 0 ]; then
+        notify-send -u critical "Theme Profiles" "No profiles found!"
+        exit 1
+    fi
+
+    local rofi_input=""
+    for profile in "${profiles[@]}"; do
+        rofi_input+="$profile\n"
+    done
+
+    local selected=$(echo -e "$rofi_input" | rofi -dmenu \
+        -p "Load Theme Profile" \
+        -theme-str 'window { width: 400px; }' \
+        -theme-str 'listview { lines: 6; }' \
+        -theme-str 'element { padding: 12px; }' \
+        -theme-str 'element-text { font: "JetBrainsMono Nerd Font 12"; }' \
+        -i)
+
+    if [ -n "$selected" ]; then
+        load_profile "$selected"
+        notify-send -u low "Theme Profile" "Loaded: $selected"
+    fi
+}
+
+# Show action menu
+show_action_menu() {
+    local actions="Load Profile\nSave Current Profile\nList Profiles\nDelete Profile"
+    local selected=$(echo -e "$actions" | rofi -dmenu \
+        -p "Theme Profile Manager" \
+        -theme-str 'window { width: 350px; }' \
+        -theme-str 'listview { lines: 4; }' \
+        -theme-str 'element { padding: 12px; }' \
+        -theme-str 'element-text { font: "JetBrainsMono Nerd Font 12"; }' \
+        -i)
+
+    case "$selected" in
+        "Load Profile")
+            show_profile_selector
+            ;;
+        "Save Current Profile")
+            local name=$(echo "" | rofi -dmenu -p "Enter profile name:" \
+                -theme-str 'window { width: 400px; }' \
+                -theme-str 'entry { padding: 10px; }' \
+                -theme-str 'element-text { font: "JetBrainsMono Nerd Font 12"; }')
+
+            if [ -n "$name" ]; then
+                # Check if exists
+                if [ -f "$PROFILES_DIR/${name}.conf" ]; then
+                    local confirm=$(echo -e "Yes\nNo" | rofi -dmenu \
+                        -p "Profile exists. Overwrite?" \
+                        -theme-str 'window { width: 300px; }' \
+                        -theme-str 'element { padding: 10px; }' \
+                        -i)
+
+                    if [ "$confirm" != "Yes" ]; then
+                        notify-send -u low "Theme Profile" "Save cancelled"
+                        exit 0
+                    fi
+                fi
+
+                save_profile "$name"
+                notify-send -u low "Theme Profile" "Saved: $name"
+            fi
+            ;;
+        "List Profiles")
+            local profiles=($(get_profiles))
+            if [ ${#profiles[@]} -eq 0 ]; then
+                notify-send -u low "Theme Profiles" "No profiles found"
+            else
+                local list_text=""
+                for profile in "${profiles[@]}"; do
+                    list_text+="$profile\n"
+                done
+                echo -e "$list_text" | rofi -dmenu -p "Profiles:" \
+                    -theme-str 'window { width: 400px; }' \
+                    -theme-str 'listview { lines: 8; }' \
+                    -theme-str 'element { padding: 10px; }' \
+                    -theme-str 'element-text { font: "JetBrainsMono Nerd Font 12"; }' \
+                    -i >/dev/null
+            fi
+            ;;
+        "Delete Profile")
+            local profiles=($(get_profiles))
+            if [ ${#profiles[@]} -eq 0 ]; then
+                notify-send -u critical "Theme Profiles" "No profiles to delete!"
+                exit 1
+            fi
+
+            local rofi_input=""
+            for profile in "${profiles[@]}"; do
+                rofi_input+="$profile\n"
+            done
+
+            local selected=$(echo -e "$rofi_input" | rofi -dmenu \
+                -p "Delete Profile" \
+                -theme-str 'window { width: 350px; }' \
+                -theme-str 'listview { lines: 6; }' \
+                -theme-str 'element { padding: 12px; }' \
+                -theme-str 'element-text { font: "JetBrainsMono Nerd Font 12"; }' \
+                -i)
+
+            if [ -n "$selected" ]; then
+                local confirm=$(echo -e "Yes\nNo" | rofi -dmenu \
+                    -p "Delete '$selected'?" \
+                    -theme-str 'window { width: 300px; }' \
+                    -theme-str 'element { padding: 10px; }' \
+                    -i)
+
+                if [ "$confirm" == "Yes" ]; then
+                    delete_profile "$selected"
+                    notify-send -u low "Theme Profile" "Deleted: $selected"
+                fi
+            fi
+            ;;
+    esac
+}
+
+# Launch GUI mode
+launch_gui() {
+    show_action_menu
+}
+
 # Main script logic
 case "$1" in
     save)
@@ -271,7 +419,7 @@ case "$1" in
     load)
         load_profile "$2"
         ;;
-    list)
+    list|--list|-l)
         list_profiles
         ;;
     delete|rm|remove)
@@ -279,6 +427,9 @@ case "$1" in
         ;;
     edit)
         edit_profile "$2"
+        ;;
+    gui|--gui)
+        launch_gui
         ;;
     help|--help|-h|"")
         show_help

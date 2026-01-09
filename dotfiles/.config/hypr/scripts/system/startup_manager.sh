@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # -----------------------------------------------------------------------------
-# STARTUP APPLICATION MANAGER V1.0
+# STARTUP APPLICATION MANAGER V2.0 (UNIFIED GUI + CLI)
 # -----------------------------------------------------------------------------
 # Manage startup applications with profiles
-# Usage: ./startup_manager.sh [profile|edit|list|status]
+# Usage: ./startup_manager.sh [profile|edit|list|status|gui]
+#        ./startup_manager.sh --gui              # Launch GUI mode
 # -----------------------------------------------------------------------------
 
 CONFIG_DIR="$HOME/.config/hypr/startup"
@@ -202,6 +203,97 @@ ${YELLOW}Config File:${NC}
 EOF
 }
 
+# =============================================================================
+# GUI FUNCTIONS (Rofi-based)
+# =============================================================================
+
+# Get all available profiles
+get_available_profiles() {
+    grep -v '^#' "$PROFILES_FILE" | grep -v '^$' | cut -d':' -f3 | tr ',' '\n' | sort -u
+}
+
+# Show profile switcher
+show_profile_switcher() {
+    local profiles=($(get_available_profiles))
+    local current_profile=$(get_active_profile)
+
+    if [ ${#profiles[@]} -eq 0 ]; then
+        notify-send -u critical "Startup Manager" "No profiles found!"
+        exit 1
+    fi
+
+    local rofi_input=""
+    for profile in "${profiles[@]}"; do
+        if [ "$profile" == "$current_profile" ]; then
+            rofi_input+="✓ $profile\n"
+        else
+            rofi_input+="  $profile\n"
+        fi
+    done
+
+    local selected=$(echo -e "$rofi_input" | rofi -dmenu \
+        -p "Select Startup Profile" \
+        -theme-str 'window { width: 350px; }' \
+        -theme-str 'listview { lines: 5; }' \
+        -theme-str 'element { padding: 12px; }' \
+        -theme-str 'element-text { font: "JetBrainsMono Nerd Font 12"; }' \
+        -i)
+
+    if [ -n "$selected" ]; then
+        # Remove ✓ prefix if present
+        local profile=$(echo "$selected" | sed 's/^[✓ ]*//')
+        set_profile "$profile"
+        notify-send -u low "Startup Profile" "Switched to: $profile"
+    fi
+}
+
+# Show action menu
+show_action_menu() {
+    local current_profile=$(get_active_profile)
+    local actions="Switch Profile (Current: $current_profile)\nLaunch Apps\nStop Apps\nRestart Apps\nShow Status"
+
+    local selected=$(echo -e "$actions" | rofi -dmenu \
+        -p "Startup Manager" \
+        -theme-str 'window { width: 400px; }' \
+        -theme-str 'listview { lines: 5; }' \
+        -theme-str 'element { padding: 12px; }' \
+        -theme-str 'element-text { font: "JetBrainsMono Nerd Font 12"; }' \
+        -i)
+
+    case "$selected" in
+        "Switch Profile"*)
+            show_profile_switcher
+            ;;
+        "Launch Apps"*)
+            launch_apps
+            notify-send -u low "Startup Manager" "Apps launched"
+            ;;
+        "Stop Apps"*)
+            kill_apps
+            notify-send -u low "Startup Manager" "Apps stopped"
+            ;;
+        "Restart Apps"*)
+            kill_apps
+            sleep 1
+            launch_apps
+            notify-send -u low "Startup Manager" "Apps restarted"
+            ;;
+        "Show Status"*)
+            show_status | rofi -dmenu \
+                -p "Startup Status" \
+                -theme-str 'window { width: 500px; }' \
+                -theme-str 'element { padding: 8px; }' \
+                -theme-str 'element-text { font: "JetBrainsMono Nerd Font 11"; }' \
+                -i >/dev/null
+            ;;
+    esac
+}
+
+# Launch GUI mode
+launch_gui() {
+    show_action_menu
+}
+
 # Main logic
 case "$1" in
     launch|start)
@@ -226,6 +318,9 @@ case "$1" in
         ;;
     status|--status|-s)
         show_status
+        ;;
+    gui|--gui)
+        launch_gui
         ;;
     help|--help|-h|"")
         show_help
