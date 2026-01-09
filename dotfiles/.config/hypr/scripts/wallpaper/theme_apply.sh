@@ -175,15 +175,12 @@ fi
 # Reload Apps (parallelized)
 pkill -SIGUSR1 kitty &
 
-# Waybar restart - use systemctl with --no-block for faster return
-systemctl --user restart waybar.service --no-block &
-disown $!
+# Bar reload - Smart reload based on active bar (waybar, dms, noctalia, etc.)
+# This handles the bar and its companion services (swaync, etc.)
+$HOME/.config/hypr/scripts/bar/bar.sh reload &
 
-# Swaync and Hyprland reload in parallel
-(
-    swaync-client --reload-css
-    uwsm app -- hyprctl reload
-) &
+# Hyprland reload
+uwsm app -- hyprctl reload &
 
 # Spicetify and Pywalfox - SLOW operations, run in background
 # These don't block the script from finishing
