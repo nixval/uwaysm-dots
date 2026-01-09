@@ -15,6 +15,7 @@ echo "Reloading Noctalia bar..."
 
 if pgrep -f "noctalia" >/dev/null; then
     echo "  → Reloading noctalia (placeholder - not implemented)"
+    systemctl --user restart noctalia.service
     # Noctalia reload command here
     notify-send -u normal "Bar Manager" "Noctalia bar not yet configured"
 else

@@ -60,7 +60,7 @@ set_wallpaper() {
     read -p "Apply theme to new wallpaper? (y/N) " -n 1 -r
     echo
     if [[ $REPLY =~ ^[Yy]$ ]]; then
-        uwsm app -- "$SCRIPT_DIR/theme_apply_v2.sh" "$wallpaper"
+        uwsm app -- "$SCRIPT_DIR/theme_apply.sh" "$wallpaper"
     fi
 
     echo -e "${GREEN}✓ Wallpaper set${NC}"
@@ -83,7 +83,7 @@ set_wallpaper_sync() {
     done
 
     # Apply theme
-    uwsm app -- "$SCRIPT_DIR/theme_apply_v2.sh" "$wallpaper"
+    uwsm app -- "$SCRIPT_DIR/theme_apply.sh" "$wallpaper"
 
     echo -e "${GREEN}✓ Wallpaper set on all monitors${NC}"
 }

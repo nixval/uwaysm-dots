@@ -175,9 +175,9 @@ fi
 # Reload Apps (parallelized)
 pkill -SIGUSR1 kitty &
 
-# Bar reload - Smart reload based on active bar (waybar, dms, noctalia, etc.)
-# This handles the bar and its companion services (swaync, etc.)
-$HOME/.config/hypr/scripts/bar/bar.sh reload &
+# Shell reload - Smart reload based on active shell (waybar, dms, noctalia, etc.)
+# This handles the shell and its companion services (swaync, etc.)
+$HOME/.config/hypr/scripts/shell/shell.sh reload &
 
 # Hyprland reload
 uwsm app -- hyprctl reload &

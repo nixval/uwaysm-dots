@@ -12,7 +12,7 @@
 # -----------------------------------------------------------------------------
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-THEME_APPLY="$SCRIPT_DIR/theme_apply_v2.sh"
+THEME_APPLY="$SCRIPT_DIR/theme_apply.sh"
 CONFIG_DIR="$HOME/.config/hypr"
 SOURCES_FILE="$CONFIG_DIR/wallpaper_sources.json"
 STATE_DIR="$CONFIG_DIR/generated"

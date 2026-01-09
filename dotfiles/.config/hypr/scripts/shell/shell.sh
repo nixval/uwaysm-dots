@@ -1,0 +1,267 @@
+#!/usr/bin/env bash
+# =============================================================================
+# SHELL MANAGER - Smart Shell Service Controller
+# =============================================================================
+# Manages multiple shell implementations (waybar, dms, noctalia, etc.)
+# Usage: shell.sh [start|kill|reload|switch|list|status] [shell_name]
+# =============================================================================
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SHELL_DIR="$HOME/.config/hypr/shell"
+STATE_FILE="$HOME/.config/hypr/generated/active_shell"
+SHELLS_CONF="$HOME/.config/hypr/generated/shells.conf"
+LOG_FILE="$HOME/.config/hypr/generated/shell.log"
+
+mkdir -p "$(dirname "$STATE_FILE")"
+mkdir -p "$(dirname "$SHELLS_CONF")"
+
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+RED='\033[0;31m'
+NC='\033[0m'
+
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" >> "$LOG_FILE"
+}
+
+get_available_shells() {
+    find "$SHELL_DIR" -mindepth 1 -maxdepth 1 -type d | while read -r dir; do
+        basename "$dir"
+    done | sort
+}
+
+get_active_shell() {
+    if [ -f "$STATE_FILE" ]; then
+        cat "$STATE_FILE"
+    else
+        echo "default"
+    fi
+}
+
+ensure_executable() {
+    local shell="$1"
+    local shell_path="$SHELL_DIR/$shell"
+    for script in start.sh kill.sh reload.sh; do
+        if [ -f "$shell_path/$script" ]; then
+            chmod +x "$shell_path/$script" 2>/dev/null || true
+        fi
+    done
+}
+
+validate_shell() {
+    local shell="$1"
+    if [ ! -d "$SHELL_DIR/$shell" ]; then
+        echo -e "${RED}Error: Shell '$shell' not found${NC}"
+        list_shells
+        exit 1
+    fi
+}
+
+start_shell() {
+    local shell="${1:-$(get_active_shell)}"
+    validate_shell "$shell"
+    ensure_executable "$shell"
+    
+    local start_script="$SHELL_DIR/$shell/start.sh"
+    if [ ! -f "$start_script" ]; then
+        echo -e "${RED}Error: $shell/start.sh not found${NC}"
+        exit 1
+    fi
+    
+    echo -e "${BLUE}Starting shell: $shell${NC}"
+    if "$start_script"; then
+        echo "$shell" > "$STATE_FILE"
+        update_shells_conf "$shell"
+        echo -e "${GREEN}✓ Shell started: $shell${NC}"
+        notify-send -u low "Shell Manager" "Started: $shell"
+    else
+        echo -e "${RED}✗ Failed to start shell: $shell${NC}"
+        if [ "$shell" != "default" ]; then
+            start_shell "default"
+        fi
+        exit 1
+    fi
+}
+
+kill_shell() {
+    local shell="${1:-$(get_active_shell)}"
+    validate_shell "$shell"
+    ensure_executable "$shell"
+    
+    local kill_script="$SHELL_DIR/$shell/kill.sh"
+    if [ ! -f "$kill_script" ]; then
+        echo -e "${RED}Error: $shell/kill.sh not found${NC}"
+        exit 1
+    fi
+    
+    echo -e "${BLUE}Stopping shell: $shell${NC}"
+    if "$kill_script"; then
+        echo -e "${GREEN}✓ Shell stopped: $shell${NC}"
+        notify-send -u low "Shell Manager" "Stopped: $shell"
+    else
+        echo -e "${RED}✗ Failed to stop shell: $shell${NC}"
+        exit 1
+    fi
+}
+
+reload_shell() {
+    local shell="${1:-$(get_active_shell)}"
+    validate_shell "$shell"
+    ensure_executable "$shell"
+    
+    local reload_script="$SHELL_DIR/$shell/reload.sh"
+    if [ ! -f "$reload_script" ]; then
+        exit 0
+    fi
+    
+    echo -e "${BLUE}Reloading shell: $shell${NC}"
+    if "$reload_script"; then
+        echo -e "${GREEN}✓ Shell reloaded: $shell${NC}"
+    else
+        echo -e "${RED}✗ Failed to reload shell: $shell${NC}"
+        exit 1
+    fi
+}
+
+switch_shell() {
+    local new_shell="$1"
+    if [ -z "$new_shell" ]; then
+        echo -e "${RED}Error: Please specify a shell${NC}"
+        exit 1
+    fi
+    
+    validate_shell "$new_shell"
+    local current_shell=$(get_active_shell)
+    
+    if [ "$current_shell" = "$new_shell" ]; then
+        echo -e "${YELLOW}Already using shell: $new_shell${NC}"
+        exit 0
+    fi
+    
+    echo -e "${BLUE}Switching shell: $current_shell → $new_shell${NC}"
+    kill_shell "$current_shell"
+    sleep 0.5
+    echo "$new_shell" > "$STATE_FILE"
+    update_shells_conf "$new_shell"
+    start_shell "$new_shell"
+    
+    if command -v uwsm &>/dev/null; then
+        uwsm app -- hyprctl reload
+    else
+        hyprctl reload
+    fi
+    
+    echo -e "${GREEN}✓ Shell switched to: $new_shell${NC}"
+    notify-send -u low "Shell Manager" "Switched to: $new_shell"
+}
+
+list_shells() {
+    local current_shell=$(get_active_shell)
+    echo -e "${BLUE}Available Shells:${NC}\n"
+    for shell in $(get_available_shells); do
+        if [ "$shell" = "$current_shell" ]; then
+            echo -e "  ${GREEN}● $shell${NC} ${YELLOW}(active)${NC}"
+        else
+            echo -e "    $shell"
+        fi
+    done
+    echo
+}
+
+update_shells_conf() {
+    local shell="$1"
+    local extra_conf="$SHELL_DIR/$shell/extra.conf"
+    cat > "$SHELLS_CONF" << EOF
+# Auto-generated by shell.sh
+# Source extra config for: $shell
+source = $extra_conf
+EOF
+    log "Updated shells.conf to source: $extra_conf"
+}
+
+show_status() {
+    local current_shell=$(get_active_shell)
+    echo -e "${BLUE}Shell Status${NC}\n"
+    echo -e "${YELLOW}Active Shell:${NC} $current_shell"
+    echo -e "${YELLOW}State File:${NC} $STATE_FILE"
+    echo -e "${YELLOW}Log File:${NC} $LOG_FILE"
+    echo
+    
+    case "$current_shell" in
+        default)
+            if pgrep -x "waybar" >/dev/null; then
+                echo -e "${GREEN}● Waybar is running${NC}"
+            else
+                echo -e "${RED}✗ Waybar is not running${NC}"
+            fi
+            if pgrep -x "swww-daemon" >/dev/null; then
+                echo -e "${GREEN}● swww-daemon is running${NC}"
+            else
+                echo -e "${YELLOW}⚠ swww-daemon is not running${NC}"
+            fi
+            if pgrep -x "swaync" >/dev/null; then
+                echo -e "${GREEN}● Swaync is running${NC}"
+            else
+                echo -e "${YELLOW}⚠ Swaync is not running${NC}"
+            fi
+            ;;
+        dms)
+            if pgrep -f "quickshell.*dms" >/dev/null; then
+                echo -e "${GREEN}● DMS (Quickshell) is running${NC}"
+            else
+                echo -e "${RED}✗ DMS is not running${NC}"
+            fi
+            if pgrep -x "quickshell" >/dev/null; then
+                echo -e "${GREEN}● Quickshell is running${NC}"
+            else
+                echo -e "${RED}✗ Quickshell is not running${NC}"
+            fi
+            ;;
+        noctalia)
+            if pgrep -f "quickshell.*noctalia" >/dev/null; then
+                echo -e "${GREEN}● Noctalia (Quickshell) is running${NC}"
+            else
+                echo -e "${RED}✗ Noctalia is not running${NC}"
+            fi
+            if pgrep -x "mako" >/dev/null; then
+                echo -e "${GREEN}● Mako is running${NC}"
+            else
+                echo -e "${YELLOW}⚠ Mako is not running${NC}"
+            fi
+            ;;
+    esac
+}
+
+show_help() {
+    echo -e "${BLUE}SHELL MANAGER${NC}"
+    echo -e "${GREEN}Usage:${NC} $0 [command] [options]\n"
+    echo -e "${YELLOW}Commands:${NC}"
+    echo "  start [shell]     Start a shell (defaults to active)"
+    echo "  kill [shell]      Stop a shell (defaults to active)"
+    echo "  reload [shell]    Reload a shell (defaults to active)"
+    echo "  switch <shell>    Switch to different shell"
+    echo "  list              List all available shells"
+    echo "  status            Show current shell status"
+    echo
+    echo -e "${YELLOW}Examples:${NC}"
+    echo "  $0 start                    # Start active shell (or default)"
+    echo "  $0 switch dms               # Switch to DMS shell"
+    echo "  $0 reload                   # Reload current shell"
+    echo "  $0 list                     # List all shells"
+    echo
+    echo -e "${YELLOW}Directory:${NC}  $SHELL_DIR"
+    echo
+    list_shells
+}
+
+case "$1" in
+    start)    start_shell "$2" ;;
+    kill)     kill_shell "$2" ;;
+    reload)   reload_shell "$2" ;;
+    switch)   switch_shell "$2" ;;
+    list)     list_shells ;;
+    status)   show_status ;;
+    help|"")  show_help ;;
+    *)        echo -e "${RED}Error: Unknown command '$1'${NC}\n"; show_help; exit 1 ;;
+esac

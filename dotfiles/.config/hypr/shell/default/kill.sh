@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
 # =============================================================================
-# DEFAULT BAR KILL - Waybar + Companion Services
+# DEFAULT SHELL KILL - Waybar + Companion Services
 # =============================================================================
-# Stops: Waybar, swaync, hypridle
+# Stops: Waybar, swaync, hypridle, swww
 # =============================================================================
 
-echo "Stopping default bar (Waybar + companion services)..."
+echo "Stopping default shell (Waybar + companion services)..."
 
 # 1. Stop Waybar
 if pgrep -x "waybar" >/dev/null; then
     echo "  → Stopping waybar"
-    # Try systemctl first, fallback to pkill
     if systemctl --user is-active waybar.service >/dev/null 2>&1; then
         systemctl --user stop waybar.service
     else
@@ -23,7 +22,6 @@ fi
 # 2. Stop Swaync
 if pgrep -x "swaync" >/dev/null; then
     echo "  → Stopping swaync"
-    # Try systemctl first, fallback to pkill
     if systemctl --user is-active swaync.service >/dev/null 2>&1; then
         systemctl --user stop swaync.service
     else
@@ -41,8 +39,16 @@ else
     echo "  ✓ Hypridle not running"
 fi
 
+# 4. Stop swww (wallpaper daemon)
+if pgrep -x "swww-daemon" >/dev/null; then
+    echo "  → Stopping swww-daemon"
+    pkill -x swww-daemon
+else
+    echo "  ✓ swww-daemon not running"
+fi
+
 # Wait for processes to terminate
 sleep 0.5
 
-echo "Default bar stopped successfully"
+echo "Default shell stopped successfully"
 exit 0
