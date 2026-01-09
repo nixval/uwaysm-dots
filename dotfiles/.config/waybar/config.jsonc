@@ -42,6 +42,8 @@ This waybar modified from one of his waybar
   ],
   "modules-right": [
     "group/tray-drawer",
+    "network#wifi",
+    "custom/separator#dot-line",
     "network#speed",
     "custom/separator#dot-line",
     "group/laptop",

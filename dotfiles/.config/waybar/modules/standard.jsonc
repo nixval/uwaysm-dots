@@ -132,6 +132,23 @@
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"]
   },
 
+  "network#wifi": {
+    "interval": 2,
+    "format-wifi": "{icon} {signalStrength}%",
+    "format-ethernet": "󰌘",
+    "format-disconnected": "󰖪",
+    "format-linked": "󰖪",
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+    "tooltip-format": "{essid} ({signalStrength}%)\nFreq: {frequency}MHz\nIP: {ipaddr}\n↑ {bandwidthUpBytes} ↓ {bandwidthDownBytes}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\nFreq: {frequency}MHz\nIP: {ipaddr}\n↑ {bandwidthUpBytes} ↓ {bandwidthDownBytes}",
+    "tooltip-format-ethernet": "{ifname} 󰌘\nIP: {ipaddr}\n↑ {bandwidthUpBytes} ↓ {bandwidthDownBytes}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click-right": "nm-connection-editor",
+    "on-click": "$HOME/.config/hypr/scripts/system/toggle_wifi.sh",
+    "max-length": 15,
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"]
+  },
+
   "pulseaudio": {
     "format": "{icon} {volume}%",
     "format-bluetooth": "{icon} 󰂰 {volume}%",

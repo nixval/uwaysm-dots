@@ -316,6 +316,19 @@ tooltip label {
 #network{
   color: @primary;
 }
+
+#network#wifi {
+  padding: 0px 8px;
+  font-weight: bold;
+}
+
+#network#wifi.connected {
+  color: @primary;
+}
+
+#network#wifi.disconnected {
+  color: @error;
+}
 /**/
 /* #network.disconnected { */
 /*     color: #bf616a; */

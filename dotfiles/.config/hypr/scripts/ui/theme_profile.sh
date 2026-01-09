@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # -----------------------------------------------------------------------------
-# THEME PROFILE SYSTEM V1.0
+# THEME PROFILE SYSTEM V1.1 (FIXED)
 # -----------------------------------------------------------------------------
 # Save and load visual configuration profiles
 # Usage: ./theme_profile.sh [save|load|list|delete] [profile_name]
@@ -48,6 +48,24 @@ ${YELLOW}Examples:${NC}
 EOF
 }
 
+# Get hyprctl option value (fixed)
+get_hyprctl_value() {
+    local option="$1"
+    local output=$(hyprctl getoption "$option" 2>/dev/null)
+
+    # Check if it's a custom type with values
+    if echo "$output" | grep -q "custom type:"; then
+        echo "$output" | grep "custom type:" | awk '{print $3}' | head -1
+    elif echo "$output" | grep -q "int:"; then
+        echo "$output" | grep "int:" | awk '{print $2}'
+    elif echo "$output" | grep -q "float:"; then
+        echo "$output" | grep "float:" | awk '{print $2}'
+    else
+        # Fallback: extract value after colon
+        echo "$output" | tail -1 | awk '{print $NF}'
+    fi
+}
+
 # Save current visual state
 save_profile() {
     if [ -z "$1" ]; then
@@ -69,7 +87,31 @@ save_profile() {
 
     echo -e "${BLUE}Saving profile: $profile_name${NC}"
 
-    # Get current visual settings
+    # Get current visual settings using the fixed function
+    local gaps_in=$(get_hyprctl_value "general:gaps_in")
+    local gaps_out=$(get_hyprctl_value "general:gaps_out")
+    local opacity_active=$(get_hyprctl_value "decoration:active_opacity")
+    local opacity_inactive=$(get_hyprctl_value "decoration:inactive_opacity")
+    local blur_size=$(get_hyprctl_value "decoration:blur:size")
+    local blur_passes=$(get_hyprctl_value "decoration:blur:passes")
+    local border_size=$(get_hyprctl_value "general:border_size")
+    local rounding=$(get_hyprctl_value "decoration:rounding")
+    local animation_enabled=$(get_hyprctl_value "animations:enabled")
+    local hy3_no_gaps_when_only=$(get_hyprctl_value "plugin:hy3:no_gaps_when_only" 2>/dev/null || echo "0")
+
+    # Validate values - if empty, use defaults
+    gaps_in="${gaps_in:-8}"
+    gaps_out="${gaps_out:=15}"
+    opacity_active="${opacity_active:-0.95}"
+    opacity_inactive="${opacity_inactive:-0.85}"
+    blur_size="${blur_size:-5}"
+    blur_passes="${blur_passes:=3}"
+    border_size="${border_size:-2}"
+    rounding="${rounding:=10}"
+    animation_enabled="${animation_enabled:-1}"
+    hy3_no_gaps_when_only="${hy3_no_gaps_when_only:-0}"
+
+    # Create profile file
     cat > "$profile_file" << EOF
 # Theme Profile: $profile_name
 # Created: $(date)
@@ -77,27 +119,27 @@ save_profile() {
 
 [visual]
 # Gaps
-gaps_in=$(hyprctl getoption general:gaps_in:0 | awk '{print $2}')
-gaps_out=$(hyprctl getoption general:gaps_out:0 | awk '{print $2}')
+gaps_in=$gaps_in
+gaps_out=$gaps_out
 
 # Opacity
-opacity_active=$(hyprctl getoption decoration:active_opacity:0 | awk '{print $2}')
-opacity_inactive=$(hyprctl getoption decoration:inactive_opacity:0 | awk '{print $2}')
+opacity_active=$opacity_active
+opacity_inactive=$opacity_inactive
 
 # Blur
-blur_size=$(hyprctl getoption decoration:blur:size:0 | awk '{print $2}')
-blur_passes=$(hyprctl getoption decoration:blur:passes:0 | awk '{print $2}')
+blur_size=$blur_size
+blur_passes=$blur_passes
 
 # Borders
-border_size=$(hyprctl getoption general:border_size:0 | awk '{print $2}')
-rounding=$(hyprctl getoption decoration:rounding:0 | awk '{print $2}')
+border_size=$border_size
+rounding=$rounding
 
 [animations]
-animation_enabled=$(hyprctl getoption animations:enabled:0 | awk '{print $2}')
+animation_enabled=$animation_enabled
 
 [layout]
 # Hy3 settings
-hy3_no_gaps_when_only=$(hyprctl getoption plugin:hy3:no_gaps_when_only:0 | awk '{print $2}' 2>/dev/null || echo "0")
+hy3_no_gaps_when_only=$hy3_no_gaps_when_only
 EOF
 
     echo -e "${GREEN}✓ Profile saved: $profile_name${NC}"
@@ -182,13 +224,21 @@ delete_profile() {
         exit 1
     fi
 
-    read -p "Delete profile '$profile_name'? (y/N) " -n 1 -r
-    echo
-    if [[ $REPLY =~ ^[Yy]$ ]]; then
+    # Check if running in GUI mode (no tty)
+    if [ ! -t 0 ]; then
+        # GUI mode - delete directly
         rm -f "$profile_file"
         echo -e "${GREEN}✓ Profile deleted: $profile_name${NC}"
     else
-        echo -e "${YELLOW}Delete cancelled${NC}"
+        # Terminal mode - ask for confirmation
+        read -p "Delete profile '$profile_name'? (y/N) " -n 1 -r
+        echo
+        if [[ $REPLY =~ ^[Yy]$ ]]; then
+            rm -f "$profile_file"
+            echo -e "${GREEN}✓ Profile deleted: $profile_name${NC}"
+        else
+            echo -e "${YELLOW}Delete cancelled${NC}"
+        fi
     fi
 }
 
