@@ -13,7 +13,7 @@ output_path = "~/.config/hypr/colors.conf"
 # 2. Waybar
 [templates.waybar]
 input_path = "~/.config/matugen/templates/waybar-colors.css"
-output_path = "~/.config/waybar/colors.css.tmp"
+output_path = "~/.config/waybar/colors.css"
 
 # 3. Kitty
 [templates.kitty]

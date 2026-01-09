@@ -396,6 +396,39 @@ tooltip label {
   color: @secondary;
 }
 
+/* Performance Monitoring */
+#custom-perf {
+  padding: 0px 12px;
+  border-radius: 15px;
+  font-weight: bold;
+}
+
+#custom-perf.normal {
+  color: @primary;
+  background: linear-gradient(45deg, @surface, @secondary);
+  background-size: 200% 200%;
+  animation: gradient-flow 4s ease infinite;
+}
+
+#custom-perf.warning {
+  color: @background;
+  background: linear-gradient(45deg, #e3b341, #f0c674);
+  background-size: 200% 200%;
+  animation: gradient-flow 3s ease infinite;
+}
+
+#custom-perf.critical {
+  color: @background;
+  background: linear-gradient(45deg, #cc6666, #ec5f67);
+  background-size: 200% 200%;
+  animation: gradient-flow 2s ease infinite;
+}
+
+#custom-cpu, #custom-ram {
+  font-size: 0.9em;
+  color: @secondary;
+}
+
 /* #custom-opacity, #custom-blur, #custom-gaps { */
 /*     padding: 0 8px; */
 /*     background-color: transparent; */

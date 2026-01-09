@@ -1,26 +1,37 @@
 #!/usr/bin/env bash
 
 # -----------------------------------------------------------------------------
-# Theme Applicator V2.2 (OPTIMIZED)
+# Theme Applicator V2.3 (OPTIMIZED + CONFIGURABLE)
 # -----------------------------------------------------------------------------
 # 1. Visuals apply via wallpaper_backend.sh
 # 2. Matugen caching (skip if same wallpaper)
 # 3. Parallelized operations
 # 4. Spicetify in background (non-blocking)
+# 5. Centralized configuration file
 # -----------------------------------------------------------------------------
+
+# Script Directory
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_FILE="$SCRIPT_DIR/theme_config.conf"
+
+# Load Configuration
+if [ -f "$CONFIG_FILE" ]; then
+    source "$CONFIG_FILE"
+else
+    echo "ERROR: Config file not found: $CONFIG_FILE"
+    notify-send -u critical "Theme Error" "Config file missing!"
+    exit 1
+fi
 
 # Variables
 WALLPAPER_PATH="$1"
 WB_DIR="$HOME/.config/waybar"
-CACHE_DIR="$HOME/.cache"
-CACHE_IMG="$CACHE_DIR/current_wallpaper.png" # Matugen target
-ROFI_BG="$CACHE_DIR/current_rofi_bg.jpg"     # Rofi header target
-TYPE_FILE="$CACHE_DIR/matugen_type"
-MATUGEN_HASH_FILE="$CACHE_DIR/matugen_hash"  # Cache tracking
+TYPE_FILE="$MATUGEN_TYPE_FILE"
 SCRIPT_BACKEND="$HOME/.config/hypr/scripts/wallpaper/wallpaper_backend.sh"
 
 # Smart Notification Function
 smart_notify() {
+    [ "$SMART_NOTIFY" != "true" ] && return 0
     local urgency="$1"
     local title="$2"
     local msg="$3"
@@ -49,8 +60,12 @@ MIME=$(file -b --mime-type "$WALLPAPER_PATH")
 if [[ "$MIME" == video/* ]]; then IS_VIDEO=true; fi
 
 # 3. Detect Monitor
-FOCUSED_MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
-[ -z "$FOCUSED_MONITOR" ] && FOCUSED_MONITOR=""
+if [ "$AUTO_DETECT_MONITOR" = "true" ]; then
+    FOCUSED_MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
+    [ -z "$FOCUSED_MONITOR" ] && FOCUSED_MONITOR="$FALLBACK_MONITOR"
+else
+    FOCUSED_MONITOR="$FALLBACK_MONITOR"
+fi
 
 # -----------------------------------------------------------------------------
 # MATUGEN CACHING CHECK
@@ -95,9 +110,9 @@ PID_VISUAL=$!
     if command -v magick &>/dev/null; then
         magick "$CACHE_IMG" \
             -gravity center \
-            -extent 1920x1080 \
+            -extent "${ROFI_WIDTH}x${ROFI_HEIGHT}" \
             -strip \
-            -quality 90 \
+            -quality "$IMAGE_QUALITY" \
             "$ROFI_BG"
     else
         cp -f "$CACHE_IMG" "$ROFI_BG"
@@ -107,13 +122,15 @@ PID_GENERATION=$!
 
 # TASK D: Parallel GTK Theme Refresh (runs while matugen processes)
 (
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-    current_theme=$(gsettings get org.gnome.desktop.interface gtk-theme)
-    if [[ "$current_theme" == *'adw-gtk3'* ]]; then
-        gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
-        gsettings set org.gnome.desktop.interface gtk-theme "$current_theme"
-    else
-        gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+    if [ "$GTK_THEME_REFRESH" = "true" ]; then
+        gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+        current_theme=$(gsettings get org.gnome.desktop.interface gtk-theme)
+        if [[ "$current_theme" == *'adw-gtk3'* ]]; then
+            gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+            gsettings set org.gnome.desktop.interface gtk-theme "$current_theme"
+        else
+            gsettings set org.gnome.desktop.interface gtk-theme "$DEFAULT_GTK_THEME"
+        fi
     fi
 ) &
 PID_GTK=$!
@@ -125,7 +142,7 @@ PID_GTK=$!
 if [ -f "$TYPE_FILE" ]; then
     CURRENT_TYPE=$(cat "$TYPE_FILE")
 else
-    CURRENT_TYPE="scheme-tonal-spot"
+    CURRENT_TYPE="$DEFAULT_MATUGEN_TYPE"
 fi
 
 # Skip matugen if wallpaper hasn't changed
@@ -150,10 +167,9 @@ fi
 # RELOAD SERVICES (Optimized)
 # -----------------------------------------------------------------------------
 
-# Waybar CSS update
-if [ -f "$WB_DIR/colors.css.tmp" ]; then
+# Waybar CSS backup (for debugging/rollback)
+if [ -f "$WB_DIR/colors.css" ]; then
     cp -a "$WB_DIR/colors.css" "$WB_DIR/colors.css.bak" 2>/dev/null || true
-    mv -f "$WB_DIR/colors.css.tmp" "$WB_DIR/colors.css"
 fi
 
 # Reload Apps (parallelized)
@@ -172,12 +188,16 @@ disown $!
 # Spicetify and Pywalfox - SLOW operations, run in background
 # These don't block the script from finishing
 (
-    if pgrep -x spotify >/dev/null 2>&1; then
-        spicetify apply -n >/dev/null 2>&1
+    if [ "$SPICETIFY_INTEGRATION" = "true" ]; then
+        if pgrep -x spotify >/dev/null 2>&1; then
+            spicetify apply -n >/dev/null 2>&1
+        fi
     fi
 ) &
 (
-    pywalfox update >/dev/null 2>&1
+    if [ "$PYWALFOX_INTEGRATION" = "true" ]; then
+        pywalfox update >/dev/null 2>&1
+    fi
 ) &
 
 # CRUCIAL: Wait for critical tasks before exit

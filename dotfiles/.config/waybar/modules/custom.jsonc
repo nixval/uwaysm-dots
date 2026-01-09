@@ -194,5 +194,27 @@
     "format": "│",
     "interval": "once",
     "tooltip": false
+  },
+
+  "custom/perf": {
+    "exec": "$HOME/.config/hypr/scripts/waybar/performance_monitor.sh json",
+    "return-type": "json",
+    "interval": 2,
+    "tooltip": true,
+    "format": "{}"
+  },
+
+  "custom/cpu": {
+    "exec": "$HOME/.config/hypr/scripts/waybar/performance_monitor.sh cpu",
+    "interval": 2,
+    "tooltip": true,
+    "tooltip-format": "CPU Usage"
+  },
+
+  "custom/ram": {
+    "exec": "$HOME/.config/hypr/scripts/waybar/performance_monitor.sh ram",
+    "interval": 5,
+    "tooltip": true,
+    "tooltip-format": "RAM Usage"
   }
 }
