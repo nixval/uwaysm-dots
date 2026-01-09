@@ -15,9 +15,30 @@ fi
 if [ "$1" == "--save-worker" ]; then
     TARGET=$2
     NEW_VAL=$3
+
+    # Set locale for math
+    export LC_ALL=C
+
+    # SAFETY: Clamp the value before writing to file
+    MAX=1.0
+    MIN=0.1
+
+    # Check if value exceeds max
+    if (( $(echo "$NEW_VAL > $MAX" | bc -l) )); then
+        NEW_VAL=$MAX
+    fi
+
+    # Check if value is below min
+    if (( $(echo "$NEW_VAL < $MIN" | bc -l) )); then
+        NEW_VAL=$MIN
+    fi
+
+    # Format to 2 decimal places
+    NEW_VAL=$(printf "%.2f" "$NEW_VAL")
+
     # Debounce wait
     sleep 1.5
-    
+
     # Write to file safely
     if [ "$TARGET" == "active" ]; then
         sed -i "s|^decoration:active_opacity.*|decoration:active_opacity = $NEW_VAL|g" "$CONFIG_FILE"
@@ -73,7 +94,12 @@ if [[ -z "$CURRENT" || "$CURRENT" == "null" ]]; then CURRENT=1.0; fi
 # 2. Calculate New Value
 if [ "$ACTION" == "set" ]; then
     # Handle int (90) vs float (0.90) input
-    if (( $(echo "$SET_VAL > 1" | bc -l) )); then
+    # If value > 1, assume it's a percentage (e.g., 90 = 90% = 0.90)
+    # But cap it at 100 to prevent issues with values like 1000
+    if (( $(echo "$SET_VAL > 100" | bc -l) )); then
+        # Value is too large, treat as 100% max
+        NEW_VAL=1.0
+    elif (( $(echo "$SET_VAL > 1" | bc -l) )); then
         NEW_VAL=$(echo "$SET_VAL / 100" | bc -l)
     else
         NEW_VAL=$SET_VAL

@@ -8,7 +8,7 @@
 SOURCES_FILE="$HOME/.config/hypr/wallpaper_sources.json"
 NET_CACHE_DIR="$HOME/.cache/wallpapers_network"
 THUMB_CACHE_DIR="$HOME/.cache/rofi-wallpaper-thumbs"
-SCRIPT_APPLY="uwsm app -- $HOME/.config/hypr/scripts/theme_apply_v2.sh"
+SCRIPT_APPLY="uwsm app -- $HOME/.config/hypr/scripts/wallpaper/theme_apply_v2.sh"
 
 # Setup Directories
 mkdir -p "$NET_CACHE_DIR"

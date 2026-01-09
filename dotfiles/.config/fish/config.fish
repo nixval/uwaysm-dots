@@ -11,7 +11,8 @@ if status is-interactive
     starship init fish | source
     # Add Bun to PATH
     # fish_add_path automatically handles duplicates
-    fish_add_path --path "$HOME/.cache/.bun/bin"
+    # fish_add_path --path "$HOME/.cache/.bun/bin"
+    fish_add_path --move ~/.local/bin
 
     # --- Tool Integrations ---
     

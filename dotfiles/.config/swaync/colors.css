@@ -1,0 +1,13 @@
+@define-color shadow #000000;
+@define-color text #dfe3e7;
+@define-color text-alt #c0c8cd;
+@define-color base #0f1417;
+@define-color base-alt #1b2023;
+@define-color surface #262b2e;
+@define-color overlay #303538;
+@define-color selected #8bd0f0;
+@define-color selected-text #003546;
+@define-color hover #b4cad6;
+@define-color hover-text #1f333c;
+@define-color urgent #ffb4ab;
+@define-color urgent-text #690005;

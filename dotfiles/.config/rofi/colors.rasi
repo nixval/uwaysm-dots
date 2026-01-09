@@ -2,11 +2,11 @@
  * MATUGEN ROFI COLORS
  * ----------------------------------------------------- */
 * {
-    background: #151218CC;
-    background-alt: #211e24;
-    foreground: #e7e0e8;
-    selected: #d5bbfc;
-    active: #cec2db;
+    background: #0f1417CC;
+    background-alt: #1b2023;
+    foreground: #dfe3e7;
+    selected: #8bd0f0;
+    active: #b4cad6;
     urgent: #ffb4ab;
     
     text-color: @foreground;
