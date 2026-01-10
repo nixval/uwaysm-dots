@@ -5,7 +5,7 @@
 # ==============================================================================
 
 WALLPAPER_DIR="$HOME/Pictures/wallpapers"
-SCRIPT_APPLY="$HOME/.config/hypr/scripts/wallpaper/theme_apply.sh"
+SCRIPT_APPLY="$SCRIPT_DIR/theme_apply.sh"
 
 # Check if directory exists
 if [ ! -d "$WALLPAPER_DIR" ]; then

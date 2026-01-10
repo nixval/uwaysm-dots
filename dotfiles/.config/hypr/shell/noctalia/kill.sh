@@ -2,21 +2,18 @@
 # =============================================================================
 # NOCTALIA SHELL KILL - Quickshell-based Desktop Shell
 # =============================================================================
-# Stops: Noctalia (Quickshell), mako
+# Stops: Noctalia (Quickshell) via systemd, mako
 # =============================================================================
 
 echo "Stopping Noctalia shell (Quickshell-based)..."
 
-# Stop Noctalia/Quickshell
-if pgrep -f "quickshell.*noctalia" >/dev/null; then
-    echo "  → Stopping Noctalia (Quickshell)"
-    # Try systemd service first
-    if systemctl --user is-active noctalia.service >/dev/null 2>&1; then
-        systemctl --user stop noctalia.service
-    else
-        # Kill quickshell processes related to noctalia
-        pkill -f "quickshell.*noctalia"
-    fi
+# Stop Noctalia via systemd
+if systemctl --user is-active noctalia.service >/dev/null 2>&1; then
+    echo "  → Stopping Noctalia (systemd)"
+    systemctl --user disable --now noctalia.service
+elif pgrep -f "quickshell.*noctalia" >/dev/null; then
+    echo "  → Stopping Noctalia (manual)"
+    pkill -f "quickshell.*noctalia"
 else
     echo "  ✓ Noctalia not running"
 fi
@@ -30,7 +27,7 @@ fi
 # Stop Mako
 if pgrep -x "mako" >/dev/null; then
     echo "  → Stopping mako"
-    pkill -x mako
+    systemctl --user disable --now mako.service 2>/dev/null || pkill -x mako
 else
     echo "  ✓ Mako not running"
 fi

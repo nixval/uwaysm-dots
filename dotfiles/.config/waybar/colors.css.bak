@@ -1,13 +1,13 @@
 /* -----------------------------------------------------
  * MATUGEN WAYBAR COLORS
  * ----------------------------------------------------- */
-@define-color background #0f1417;
-@define-color on_background #dee3e6;
-@define-color surface #0f1417;
-@define-color on_surface #dee3e6;
-@define-color primary #89d0ed;
-@define-color on_primary #003544;
-@define-color secondary #b3cad5;
-@define-color on_secondary #1e333c;
-@define-color tertiary #c4c3eb;
+@define-color background #131319;
+@define-color on_background #e4e1ea;
+@define-color surface #131319;
+@define-color on_surface #e4e1ea;
+@define-color primary #bec2ff;
+@define-color on_primary #1b2282;
+@define-color secondary #c1c3ef;
+@define-color on_secondary #2a2d50;
+@define-color tertiary #ffb782;
 @define-color error #ffb4ab;

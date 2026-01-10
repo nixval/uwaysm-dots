@@ -3,9 +3,9 @@
 # NOCTALIA SHELL STARTUP - Quickshell-based Desktop Shell
 # =============================================================================
 # Noctalia - Quickshell-based desktop environment
-# Needs: mako/dunst for notifications (user preference)
+# Needs: mako for notifications
 # Has: wallpaper via Quickshell
-# Starts: quickshell (Noctalia), mako (notification)
+# Starts: quickshell (Noctalia) via systemd, mako
 # Stops: waybar, swaync, hypridle, swww, awewww, mpvpaper, dunst
 # =============================================================================
 
@@ -22,7 +22,7 @@ if pgrep -x "swaync" >/dev/null; then
 fi
 if pgrep -x "hypridle" >/dev/null; then
     echo "  → Stopping hypridle"
-    pkill -x hypridle
+    systemctl --user stop hypridle.service 2>/dev/null || pkill -x hypridle
 fi
 
 # 2. Stop wallpaper backends (Noctalia handles wallpaper via Quickshell)
@@ -48,29 +48,15 @@ fi
 # 4. Start Mako (notification daemon for Noctalia)
 if ! pgrep -x "mako" >/dev/null; then
     echo "  → Starting mako"
-    if command -v uwsm &>/dev/null; then
-        uwsm app -- mako &
-    else
-        mako &
-    fi
+    systemctl --user enable --now mako.service 2>/dev/null || mako &
 else
     echo "  ✓ Mako already running"
 fi
 
-# 5. Start Noctalia (Quickshell)
+# 5. Start Noctalia via systemd
 if ! pgrep -f "quickshell.*noctalia" >/dev/null; then
-    echo "  → Starting Noctalia (Quickshell)"
-    # Check if Noctalia has a systemd service
-    if systemctl --user is-enabled noctalia.service >/dev/null 2>&1; then
-        systemctl --user start noctalia.service
-    else
-        # Try starting via uwsm or direct
-        if command -v uwsm &>/dev/null; then
-            uwsm app -- quickshell --config "$HOME/.config/noctalia" &
-        else
-            quickshell --config "$HOME/.config/noctalia" &
-        fi
-    fi
+    echo "  → Starting Noctalia (systemd)"
+    systemctl --user enable --now noctalia.service
 else
     echo "  ✓ Noctalia already running"
 fi

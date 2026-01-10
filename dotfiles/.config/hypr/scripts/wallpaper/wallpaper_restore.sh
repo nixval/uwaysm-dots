@@ -6,10 +6,12 @@
 # Restores the last used wallpaper backend and wallpaper on login
 # ==============================================================================
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 CACHE_DIR="$HOME/.cache"
 LAST_BACKEND_FILE="$CACHE_DIR/last_backend"
 LAST_WALLPAPER_FILE="$CACHE_DIR/last_wallpaper"
-SCRIPT_BACKEND="$HOME/.config/hypr/scripts/wallpaper_backend.sh"
+SCRIPT_BACKEND="$SCRIPT_DIR/wallpaper_backend.sh"
 DEFAULT_WALLPAPER="$HOME/Pictures/wallpapers/Under_Starlit_Sky.png"
 
 # Source backend library

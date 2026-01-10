@@ -16,7 +16,7 @@ change_wallpaper() {
     local ws="$1"
     local wp_path="$HOME/Pictures/wallpapers/ws${ws}.gif"
     [ ! -f "$wp_path" ] && wp_path="$HOME/Pictures/wallpapers/default.gif"
-    $HOME/.config/hypr/scripts/wallpaper/theme_apply.sh "$wp_path" "$ws"
+    $SCRIPT_DIR/theme_apply.sh "$wp_path" "$ws"
 }
 
 current_ws=$(hyprctl activeworkspace -j | jq '.id')

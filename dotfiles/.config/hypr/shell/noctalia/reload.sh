@@ -1,26 +1,20 @@
 #!/usr/bin/env bash
 # =============================================================================
-# NOCTALIA BAR RELOAD (DUMMY)
+# NOCTALIA BAR RELOAD
 # =============================================================================
-# Quickshell/Noctalia likely requires restart for reload
+# Restarts Noctalia service to apply config/theme changes
 # =============================================================================
 
 echo "Reloading Noctalia bar..."
 
-# TODO: Implement actual Noctalia reload/restart
-# Quickshell may support reload via DBus or need restart:
-# pkill -f noctalia
-# sleep 0.5
-# noctalia &
-
-if pgrep -f "noctalia" >/dev/null; then
-    echo "  → Reloading noctalia (placeholder - not implemented)"
+if systemctl --user is-active noctalia.service >/dev/null 2>&1; then
+    echo "  → Restarting Noctalia service"
     systemctl --user restart noctalia.service
-    # Noctalia reload command here
-    notify-send -u normal "Bar Manager" "Noctalia bar not yet configured"
+    echo "  ✓ Noctalia reloaded"
 else
-    echo "  ✗ Noctalia not running"
+    echo "  ✗ Noctalia not running via systemd"
+    exit 1
 fi
 
-echo "Noctalia bar reload (dummy implementation)"
+echo "Noctalia bar reloaded successfully"
 exit 0

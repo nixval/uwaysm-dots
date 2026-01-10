@@ -7,7 +7,9 @@
 #        ./animation_switcher.sh --gui          # Launch GUI mode
 # -----------------------------------------------------------------------------
 
-PRESETS_DIR="$HOME/.config/hypr/scripts/ui/animation_presets"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+PRESETS_DIR="$SCRIPT_DIR/animation_presets"
 GENERATED_FILE="$HOME/.config/hypr/generated/animations.conf"
 
 # Colors

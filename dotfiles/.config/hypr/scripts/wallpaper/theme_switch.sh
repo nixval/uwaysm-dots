@@ -4,9 +4,12 @@
 # Matugen Scheme Selector (Reloads Current Theme)
 # -----------------------------------------------------------------------------
 
+# Get script directory (portable)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 CACHE_TYPE="$HOME/.cache/matugen_type"
 CACHE_WALLPAPER="$HOME/.cache/current_wallpaper.png"
-SCRIPT_APPLY="$HOME/.config/hypr/scripts/wallpaper/theme_apply.sh"
+SCRIPT_APPLY="$SCRIPT_DIR/theme_apply.sh"
 
 # 1. Define Types
 declare -A TYPES

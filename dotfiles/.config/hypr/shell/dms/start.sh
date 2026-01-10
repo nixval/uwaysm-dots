@@ -4,7 +4,7 @@
 # =============================================================================
 # DMS (Dank Material Shell) - Full-featured Quickshell shell
 # Has built-in: notifications, launcher, wallpaper, greetd, idle
-# Starts: quickshell (DMS)
+# Starts: quickshell (DMS) via systemd
 # Stops: waybar, swaync, hypridle, swww, awewww, mpvpaper, mako, dunst
 # =============================================================================
 
@@ -21,7 +21,7 @@ if pgrep -x "swaync" >/dev/null; then
 fi
 if pgrep -x "hypridle" >/dev/null; then
     echo "  → Stopping hypridle"
-    pkill -x hypridle
+    systemctl --user stop hypridle.service 2>/dev/null || pkill -x hypridle
 fi
 
 # 2. Stop wallpaper backends (DMS handles wallpaper via Quickshell)
@@ -48,20 +48,10 @@ if pgrep -x "dunst" >/dev/null; then
     pkill -x dunst
 fi
 
-# 4. Start DMS (Quickshell)
+# 4. Start DMS via systemd
 if ! pgrep -f "quickshell.*dms" >/dev/null; then
-    echo "  → Starting DMS (Quickshell)"
-    # Check if DMS has a systemd service
-    if systemctl --user is-enabled dms.service >/dev/null 2>&1; then
-        systemctl --user start dms.service
-    else
-        # Try starting via uwsm or direct
-        if command -v uwsm &>/dev/null; then
-            uwsm app -- quickshell --config "$HOME/.config/dms" &
-        else
-            quickshell --config "$HOME/.config/dms" &
-        fi
-    fi
+    echo "  → Starting DMS (systemd)"
+    systemctl --user enable --now dms.service &
 else
     echo "  ✓ DMS already running"
 fi

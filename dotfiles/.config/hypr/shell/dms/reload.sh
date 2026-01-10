@@ -1,25 +1,20 @@
 #!/usr/bin/env bash
 # =============================================================================
-# DMS BAR RELOAD (DUMMY)
+# DMS BAR RELOAD
 # =============================================================================
-# DMS likely doesn't support reload, may need restart
+# Restarts DMS service to apply config/theme changes
 # =============================================================================
 
 echo "Reloading DMS bar..."
 
-# TODO: Implement actual DMS reload/restart
-# If DMS doesn't support reload, you can restart:
-# pkill -f dms
-# sleep 0.5
-# dms start &
-
-if pgrep -f "dms" >/dev/null; then
-    echo "  → Reloading dms (placeholder - not implemented)"
-    # DMS reload command here
-    notify-send -u normal "Bar Manager" "DMS bar not yet configured"
+if systemctl --user is-active dms.service >/dev/null 2>&1; then
+    echo "  → Restarting DMS service"
+    systemctl --user restart dms.service
+    echo "  ✓ DMS reloaded"
 else
-    echo "  ✗ DMS not running"
+    echo "  ✗ DMS not running via systemd"
+    exit 1
 fi
 
-echo "DMS bar reload (dummy implementation)"
+echo "DMS bar reloaded successfully"
 exit 0

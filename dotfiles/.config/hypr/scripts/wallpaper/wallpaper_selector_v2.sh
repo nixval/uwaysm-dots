@@ -4,11 +4,14 @@
 # WALLPAPER SELECTOR V3.2 (MP4 SUPPORT & SMART NOTIF)
 # ==============================================================================
 
+# Get script directory (portable)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # CONFIGURATION
 SOURCES_FILE="$HOME/.config/hypr/wallpaper_sources.json"
 NET_CACHE_DIR="$HOME/.cache/wallpapers_network"
 THUMB_CACHE_DIR="$HOME/.cache/rofi-wallpaper-thumbs"
-SCRIPT_APPLY="uwsm app -- $HOME/.config/hypr/scripts/wallpaper/theme_apply.sh"
+SCRIPT_APPLY="uwsm app -- $SCRIPT_DIR/theme_apply.sh"
 
 # Setup Directories
 mkdir -p "$NET_CACHE_DIR"

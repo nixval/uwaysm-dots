@@ -27,7 +27,7 @@ fi
 WALLPAPER_PATH="$1"
 WB_DIR="$HOME/.config/waybar"
 TYPE_FILE="$MATUGEN_TYPE_FILE"
-SCRIPT_BACKEND="$HOME/.config/hypr/scripts/wallpaper/wallpaper_backend.sh"
+SCRIPT_BACKEND="$SCRIPT_DIR/wallpaper_backend.sh"
 
 # Smart Notification Function
 smart_notify() {
@@ -177,7 +177,7 @@ pkill -SIGUSR1 kitty &
 
 # Shell reload - Smart reload based on active shell (waybar, dms, noctalia, etc.)
 # This handles the shell and its companion services (swaync, etc.)
-$HOME/.config/hypr/scripts/shell/shell.sh reload &
+"$SCRIPT_DIR/../shell/shell.sh" reload &
 
 # Hyprland reload
 uwsm app -- hyprctl reload &

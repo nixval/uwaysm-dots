@@ -2,21 +2,18 @@
 # =============================================================================
 # DMS SHELL KILL - Quickshell-based Full Shell
 # =============================================================================
-# Stops: DMS (Quickshell)
+# Stops: DMS (Quickshell) via systemd
 # =============================================================================
 
 echo "Stopping DMS shell (Quickshell-based)..."
 
-# Stop DMS/Quickshell
-if pgrep -f "quickshell.*dms" >/dev/null; then
-    echo "  → Stopping DMS (Quickshell)"
-    # Try systemd service first
-    if systemctl --user is-active dms.service >/dev/null 2>&1; then
-        systemctl --user stop dms.service
-    else
-        # Kill quickshell processes related to dms
-        pkill -f "quickshell.*dms"
-    fi
+# Stop DMS via systemd
+if systemctl --user is-active dms.service >/dev/null 2>&1; then
+    echo "  → Stopping DMS (systemd)"
+    systemctl --user disable --now dms.service
+elif pgrep -f "quickshell.*dms" >/dev/null; then
+    echo "  → Stopping DMS (manual)"
+    pkill -f "quickshell.*dms"
 else
     echo "  ✓ DMS not running"
 fi
