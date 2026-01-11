@@ -2,12 +2,12 @@ configuration {
     /* Enable modes */
     modi:                       "drun,run,filebrowser,window";
     show-icons:                 true;
-    display-drun:               "  Apps";
-    display-run:                "  Run";
-    display-filebrowser:        "  Files";
-    display-window:             "  Window";
-    // display-calc:               "  Calc";
-    // display-emoji:              "  Emoji";
+    display-drun:               "Apps";
+    display-run:                "Run";
+    display-filebrowser:        "Files";
+    display-window:             "Window";
+    // display-calc:               "Calc";
+    // display-emoji:              "Emoji";
     drun-display-format:        "{name}";
     window-format:              "{w} · {c} · {t}";
 
@@ -18,149 +18,23 @@ configuration {
     icon-theme:                 "Papirus";
 }
 
-/* Default theme - can be changed via rofi theme selector */
-//@theme "~/.config/rofi/themes/custom.rasi"
 
-/* Theme selected by rofi_theme_selector: Split Horizontal */
-//@theme "~/.config/rofi/themes/custom5.rasi"
 
-/* Theme selected by rofi_theme_selector: Wallpaper Grid */
-//@theme "~/.config/rofi/themes/custom3.rasi"
 
-/* Theme selected by rofi_theme_selector: Soft Floating */
-//@theme "~/.config/rofi/themes/custom6.rasi"
 
-/* Theme selected by rofi_theme_selector: Elegant Matugen (default) */
-//@theme "~/.config/rofi/themes/custom.rasi"
 
-/* Theme selected by rofi_theme_selector: Elegant Matugen (default) */
-//@theme "~/.config/rofi/themes/custom.rasi"
 
-/* Theme selected by rofi_theme_selector: Vibrant Block Style */
-//@theme "~/.config/rofi/themes/custom2.rasi"
 
-/* Theme selected by rofi_theme_selector: Wallpaper Grid */
-//@theme "~/.config/rofi/themes/custom3.rasi"
 
-/* Theme selected by rofi_theme_selector: Elegant Matugen */
-//@theme "~/.config/rofi/themes/custom.rasi"
 
-/* Theme selected by rofi_theme_selector: Vibrant Block Style */
-//@theme "~/.config/rofi/themes/custom2.rasi"
 
-/* Theme selected by rofi_theme_selector: Wallpaper Grid */
-//@theme "~/.config/rofi/themes/custom3.rasi"
 
-/* Theme selected by rofi_theme_selector: Minimalist Card */
-//@theme "~/.config/rofi/themes/custom4.rasi"
 
-/* Theme selected by rofi_theme_selector: Split Horizontal */
-//@theme "~/.config/rofi/themes/custom5.rasi"
 
-/* Theme selected by rofi_theme_selector: Soft Floating */
-//@theme "~/.config/rofi/themes/custom6.rasi"
 
-/* Theme selected by rofi_theme_selector: Classic with Wallpaper */
-//@theme "~/.config/rofi/theme.rasi"
 
-/* Theme selected by rofi_theme_selector: Win11 Bottom */
-//@theme "~/.config/rofi/themes/custom7.rasi"
 
-/* Theme selected by rofi_theme_selector: Small Floating */
-//@theme "~/.config/rofi/themes/custom8.rasi"
 
-/* Theme selected by rofi_theme_selector: Split Horizontal */
-//@theme "~/.config/rofi/themes/custom5.rasi"
-
-/* Theme selected by rofi_theme_selector: Bottom Compact */
-//@theme "~/.config/rofi/themes/custom7.rasi"
-
-/* Theme selected by rofi_theme_selector: Classic with Wallpaper */
-//@theme "~/.config/rofi/theme.rasi"
-
-/* Theme selected by rofi_theme_selector: Elegant Matugen */
-//@theme "~/.config/rofi/themes/custom.rasi"
-
-/* Theme selected by rofi_theme_selector: Vibrant Block Style */
-//@theme "~/.config/rofi/themes/custom2.rasi"
-
-/* Theme selected by rofi_theme_selector: Wallpaper Grid */
-//@theme "~/.config/rofi/themes/custom3.rasi"
-
-/* Theme selected by rofi_theme_selector: Bottom Compact */
-//@theme "~/.config/rofi/themes/custom7.rasi"
-
-/* Theme selected by rofi_theme_selector: Soft Floating */
-//@theme "~/.config/rofi/themes/custom6.rasi"
-
-/* Theme selected by rofi_theme_selector: Split Horizontal */
-//@theme "~/.config/rofi/themes/custom5.rasi"
-
-/* Theme selected by rofi_theme_selector: Minimalist Card */
-//@theme "~/.config/rofi/themes/custom4.rasi"
 
 /* Theme selected by rofi_theme_selector: Bottom Wallpaper */
-//@theme "~/.config/rofi/themes/custom7.rasi"
-
-/* Theme selected by rofi_theme_selector: Glassmorphism */
-//@theme "~/.config/rofi/themes/custom8.rasi"
-
-/* Theme selected by rofi_theme_selector: Soft Floating */
-//@theme "~/.config/rofi/themes/custom6.rasi"
-
-/* Theme selected by rofi_theme_selector: Split Horizontal */
-//@theme "~/.config/rofi/themes/custom5.rasi"
-
-/* Theme selected by rofi_theme_selector: Minimalist Card */
-//@theme "~/.config/rofi/themes/custom4.rasi"
-
-/* Theme selected by rofi_theme_selector: Wallpaper Grid */
-//@theme "~/.config/rofi/themes/custom3.rasi"
-
-/* Theme selected by rofi_theme_selector: Vibrant Block */
-//@theme "~/.config/rofi/themes/custom2.rasi"
-
-/* Theme selected by rofi_theme_selector: Elegant Matugen */
-//@theme "~/.config/rofi/themes/custom.rasi"
-
-/* Theme selected by rofi_theme_selector: Classic Wallpaper */
-//@theme "~/.config/rofi/theme.rasi"
-
-/* Theme selected by rofi_theme_selector: Bottom Wallpaper */
-//@theme "~/.config/rofi/themes/custom7.rasi"
-
-/* Theme selected by rofi_theme_selector: Glassmorphism */
-//@theme "~/.config/rofi/themes/custom8.rasi"
-
-/* Theme selected by rofi_theme_selector: Glassmorphism */
-//@theme "~/.config/rofi/themes/custom8.rasi"
-
-/* Theme selected by rofi_theme_selector: Bottom Wallpaper */
-//@theme "~/.config/rofi/themes/custom7.rasi"
-
-/* Theme selected by rofi_theme_selector: Glassmorphism */
-//@theme "~/.config/rofi/themes/custom8.rasi"
-
-/* Theme selected by rofi_theme_selector: Top Compact */
-//@theme "~/.config/rofi/themes/custom9.rasi"
-
-/* Theme selected by rofi_theme_selector: Side Drawer */
-//@theme "~/.config/rofi/themes/custom10.rasi"
-
-/* Theme selected by rofi_theme_selector: Full Width Top */
-//@theme "~/.config/rofi/themes/custom11.rasi"
-
-/* Theme selected by rofi_theme_selector: Card Shadow */
-//@theme "~/.config/rofi/themes/custom12.rasi"
-
-/* Theme selected by rofi_theme_selector: Classic Wallpaper */
-//@theme "~/.config/rofi/theme.rasi"
-
-/* Theme selected by rofi_theme_selector: Elegant Matugen */
-//@theme "~/.config/rofi/themes/custom.rasi"
-
-/* Theme selected by rofi_theme_selector: Vibrant Block */
-//@theme "~/.config/rofi/themes/custom2.rasi"
-
-/* Theme selected by rofi_theme_selector: Wallpaper Grid */
-@theme "~/.config/rofi/themes/custom3.rasi"
+@theme "~/.config/rofi/themes/custom7.rasi"

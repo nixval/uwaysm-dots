@@ -1,0 +1,345 @@
+#!/bin/bash
+# uwaysm-dots installer - Main entry point
+# Cross-distro installer for uwaysm Hyprland dotfiles
+
+set -e
+
+# Version
+readonly VERSION="1.0.0"
+
+# Directory variables
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Source libraries
+# shellcheck source=scripts/lib/common.sh
+source "$SCRIPT_DIR/scripts/lib/common.sh"
+# shellcheck source=scripts/lib/distro.sh
+source "$SCRIPT_DIR/scripts/lib/distro.sh"
+
+# Default options
+INTERACTIVE="${INTERACTIVE:-1}"
+BACKUP="${BACKUP:-1}"
+VERBOSE="${VERBOSE:-0}"
+SKIP_DEPS="${SKIP_DEPS:-0}"
+SKIP_STOW="${SKIP_STOW:-0}"
+SKIP_SETUP="${SKIP_SETUP:-0}"
+
+# Show usage
+show_usage() {
+    cat << EOF
+${BOLD}uwaysm-dots installer v${VERSION}${NC}
+
+Usage: $0 <command> [options]
+
+Commands:
+  install     Install uwaysm-dots (default)
+  update      Update existing installation
+  uninstall   Remove uwaysm-dots
+  list        List stowed files
+  help        Show this help message
+
+Options:
+  -y, --yes          Run non-interactively (auto-confirm)
+  -n, --no-backup    Skip backup of existing configs
+  -v, --verbose      Verbose output
+  --skip-deps        Skip dependency installation
+  --skip-stow        Skip dotfiles stowing
+  --skip-setup       Skip post-install setup
+
+Environment Variables:
+  DOTFILES_DIR       Custom dotfiles directory (default: ./dots)
+  BACKUP_DIR         Custom backup directory
+  INTERACTIVE        0 for non-interactive mode
+  BACKUP             0 to skip backups
+
+Examples:
+  $0 install                    # Interactive installation
+  $0 install -y                 # Non-interactive installation
+  $0 install --skip-deps        # Install without dependencies
+  DOTFILES_DIR=~/.dots $0       # Use custom dotfiles dir
+
+For more information, visit: https://github.com/nixval/uwaysm-dots
+
+EOF
+}
+
+# Show banner
+show_banner() {
+    echo -e "${BOLD}${BLUE}"
+    cat << "EOF"
+ _   _                  ___  ____ _
+| \ | | _____  ___     / _ \/ ___| |__  _ __ _____      _____  ___ _ __
+|  \| |/ _ \ \/ / |   | | | \___ \| '_ \| '__/ _ \ \ /\ / / __|/ _ \ '__|
+| |\  |  __/>  <| |   | |_| |___) | |_) | | | (_) \ V  V /\__ \  __/ |
+|_| \_|\___/_/\_\_|    \___/|____/| .__/|_|  \___/ \_/\_/ |___/\___|_|
+                                 |_|
+EOF
+    echo -e "${NC}Version: ${VERSION}${NC}\n"
+}
+
+# Parse command line arguments
+parse_args() {
+    local command="$1"
+    shift || true
+
+    # Parse options
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            -h|--help|help)
+                show_usage
+                exit 0
+                ;;
+            -y|--yes)
+                INTERACTIVE=0
+                ;;
+            -n|--no-backup)
+                BACKUP=0
+                ;;
+            -v|--verbose)
+                VERBOSE=1
+                ;;
+            --skip-deps)
+                SKIP_DEPS=1
+                ;;
+            --skip-stow)
+                SKIP_STOW=1
+                ;;
+            --skip-setup)
+                SKIP_SETUP=1
+                ;;
+            *)
+                log_warning "Unknown option: $1"
+                ;;
+        esac
+        shift
+    done
+
+    export INTERACTIVE BACKUP VERBOSE SKIP_DEPS SKIP_STOW SKIP_SETUP
+}
+
+# Main installation function
+install_main() {
+    show_banner
+
+    log_info "Starting uwaysm-dots installation..."
+    log_info "Interactive mode: $([ "$INTERACTIVE" = "1" ] && echo "Yes" || echo "No")"
+    log_info "Backup: $([ "$BACKUP" = "1" ] && echo "Yes" || echo "No")"
+
+    # Check prerequisites
+    check_prerequisites || return 1
+
+    # Keep sudo alive
+    keep_sudo_alive
+
+    # Step 1: Install dependencies
+    if [ "$SKIP_DEPS" = "0" ]; then
+        source "$SCRIPT_DIR/scripts/steps/1-deps.sh"
+        install_dependencies || {
+            log_error "Dependency installation failed"
+            return 1
+        }
+    else
+        log_warning "Skipping dependency installation"
+    fi
+
+    # Step 2: Stow dotfiles
+    if [ "$SKIP_STOW" = "0" ]; then
+        source "$SCRIPT_DIR/scripts/steps/2-stow.sh"
+        stow_dotfiles || {
+            log_error "Dotfiles stowing failed"
+            return 1
+        }
+    else
+        log_warning "Skipping dotfiles stowing"
+    fi
+
+    # Step 3: Post-install setup
+    if [ "$SKIP_SETUP" = "0" ]; then
+        source "$SCRIPT_DIR/scripts/steps/3-setup.sh"
+        setup_system || {
+            log_error "Post-install setup failed"
+            return 1
+        }
+    else
+        log_warning "Skipping post-install setup"
+    fi
+
+    # Stop sudo keepalive
+    stop_sudo_alive
+
+    log_success "Installation completed successfully!"
+
+    return 0
+}
+
+# Update function
+update_main() {
+    show_banner
+    print_header "Updating uwaysm-dots"
+
+    log_info "Updating dotfiles repository..."
+
+    # Get current directory
+    local repo_dir
+    repo_dir=$(git rev-parse --show-toplevel 2>/dev/null || echo "$SCRIPT_DIR")
+
+    cd "$repo_dir" || {
+        log_error "Failed to navigate to repository"
+        return 1
+    }
+
+    # Pull latest changes
+    if [ -d ".git" ]; then
+        log_info "Pulling latest changes..."
+        git pull || log_warning "Failed to pull changes (may not be a git repo)"
+
+        # Check if there are updates
+        local local_head remote_head
+        local_head=$(git rev-parse HEAD)
+        remote_head=$(git rev-parse @{u} 2>/dev/null || echo "$local_head")
+
+        if [ "$local_head" != "$remote_head" ]; then
+            log_info "Updates available, re-stowing dotfiles..."
+
+            SKIP_DEPS=1 SKIP_SETUP=1 install_main || {
+                log_error "Update failed"
+                return 1
+            }
+        else
+            log_info "Already up to date"
+        fi
+    else
+        log_warning "Not a git repository, skipping update"
+        log_info "Re-stowing dotfiles..."
+        SKIP_DEPS=1 SKIP_SETUP=1 install_main || {
+            log_error "Re-stow failed"
+            return 1
+        }
+    fi
+
+    log_success "Update completed successfully!"
+    return 0
+}
+
+# Uninstall function
+uninstall_main() {
+    show_banner
+    print_header "Uninstalling uwaysm-dots"
+
+    # Confirm uninstallation
+    if [ "$INTERACTIVE" = "1" ]; then
+        if ! confirm "This will remove all symlinks to uwaysm-dots. Continue?" "n"; then
+            log_info "Uninstallation cancelled"
+            return 0
+        fi
+    fi
+
+    # Unstow dotfiles
+    source "$SCRIPT_DIR/scripts/lib/stow.sh"
+    unstow_all || {
+        log_error "Failed to unstow dotfiles"
+        return 1
+    }
+
+    # Offer to remove backups
+    if [ -d "$HOME/.config/uwaysm-dots/backup" ]; then
+        if [ "$INTERACTIVE" = "1" ]; then
+            if confirm "Remove backups?" "n"; then
+                rm -rf "$HOME/.config/uwaysm-dots"
+                log_success "Backups removed"
+            fi
+        fi
+    fi
+
+    log_success "Uninstallation completed successfully!"
+    log_info "Your configurations have been restored from backups (if available)"
+    return 0
+}
+
+# List stowed files
+list_main() {
+    source "$SCRIPT_DIR/scripts/lib/stow.sh"
+    list_stowed
+}
+
+# Check prerequisites
+check_prerequisites() {
+    log_info "Checking prerequisites..."
+
+    # Check internet
+    if ! check_internet; then
+        log_warning "No internet connection detected"
+        if ! confirm "Continue anyway? Some packages may fail to install." "n"; then
+            return 1
+        fi
+    fi
+
+    # Check architecture
+    local arch
+    arch=$(get_arch)
+    log_info "Architecture: $arch"
+
+    if [ "$arch" = "unknown" ]; then
+        log_warning "Unknown architecture, proceed with caution"
+    fi
+
+    # Check if running as root
+    if is_root; then
+        log_warning "Running as root is not recommended"
+        if ! confirm "Continue anyway?" "n"; then
+            return 1
+        fi
+    fi
+
+    # Check available disk space (at least 1GB)
+    local available_space
+    available_space=$(df -BM "$HOME" | awk 'NR==2 {print $4}' | sed 's/M//')
+    if [ "$available_space" -lt 1024 ]; then
+        log_warning "Low disk space: ${available_space}MB available"
+        if ! confirm "Continue anyway?" "n"; then
+            return 1
+        fi
+    fi
+
+    log_success "Prerequisites check passed"
+    return 0
+}
+
+# Main entry point
+main() {
+    local command="${1:-install}"
+
+    # Show help if no command or help requested
+    if [ "$command" = "help" ] || [ "$command" = "-h" ] || [ "$command" = "--help" ]; then
+        show_usage
+        exit 0
+    fi
+
+    # Parse arguments
+    parse_args "$@"
+
+    # Run command
+    case "$command" in
+        install)
+            install_main
+            ;;
+        update)
+            update_main
+            ;;
+        uninstall)
+            uninstall_main
+            ;;
+        list)
+            list_main
+            ;;
+        *)
+            log_error "Unknown command: $command"
+            echo ""
+            show_usage
+            exit 1
+            ;;
+    esac
+}
+
+# Run main
+main "$@"

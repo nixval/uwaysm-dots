@@ -2,21 +2,13 @@
  * MATUGEN ROFI COLORS
  * ----------------------------------------------------- */
 * {
-    background: #131318CC;
-    background-alt: #201f25;
-    foreground: #e5e1e9;
-    selected: #c3c0ff;
-    active: #c7c4dd;
+    background: #111318CC;
+    background-alt: #1d2024;
+    foreground: #e1e2e9;
+    selected: #a4c9fe;
+    active: #bcc7db;
     urgent: #ffb4ab;
-
-    /* Vibrant Accent Colors */
-    vibrant-primary: #a0a0ff;
-    vibrant-secondary: #ffb4ab;
-    vibrant-tertiary: #c7c4dd;
-
-    /* Overlay Colors */
-    overlay: #252530;
-
+    
     text-color: @foreground;
     border-color: @selected;
 }

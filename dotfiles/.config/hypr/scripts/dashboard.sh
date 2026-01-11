@@ -16,6 +16,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 MENU_ITEMS="\
 🎨 Visual Settings
+🎨 Rofi Theme Selector
 🎨 Border Color
 🎬 Animation Presets
 🎨 Theme Switcher
@@ -36,6 +37,10 @@ launch_action() {
         "🎨 Visual Settings")
             # GTK dashboard with sliders (gaps, opacity, blur)
             "$SCRIPT_DIR/ui/settings.py"
+            ;;
+        "🎨 Rofi Theme Selector")
+            # Live rofi theme preview and selection
+            "$SCRIPT_DIR/ui/rofi_theme_selector.sh"
             ;;
         "🎨 Border Color")
             "$SCRIPT_DIR/ui/border_color.sh" --gui
@@ -92,7 +97,7 @@ show_wallpaper_menu() {
 
     case "$CHOICE" in
         "🖼️ Select Wallpaper")
-            "$SCRIPT_DIR/wallpaper/wallpaper_selector_v2.sh"
+            "$SCRIPT_DIR/wallpaper/wallpaper_selector_v3.sh"
             ;;
         "🖼️ Multi-Monitor")
             "$SCRIPT_DIR/wallpaper/wallpaper_multimonitor.sh" select
@@ -193,12 +198,21 @@ main "$@"
 # NOTES
 # =============================================================================
 #
+# Main Menu:
+#   - Visual Settings: GTK dashboard with sliders (gaps, opacity, blur)
+#   - Rofi Theme Selector: Live preview & select rofi themes
+#   - Border Color: Quick border color picker
+#   - Animation Presets: Switch between animation styles
+#   - Theme Switcher: Change matugen color scheme
+#   - Wallpaper: Wallpaper submenu
+#   - Shell Switcher: Switch between shell configurations
+#   - System Tools: System submenu
+#   - Modes: Mode toggles (Zen, Focus, Game)
+#
 # Wallpaper submenu includes:
 #   - Select Wallpaper: Full wallpaper selector with previews
 #   - Multi-Monitor: Per-monitor wallpaper setup
 #   - Random Wallpaper: Quick random wallpaper
-#
-# Theme Switcher: Change matugen color scheme (reloads current wallpaper)
 #
 # Quick visual adjustments (use keybinds):
 #   - Gaps:     SUPER + G / SUPER + ALT + G

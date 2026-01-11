@@ -4,4 +4,4 @@ SETUVAR --export CARGO_BUILD_JOBS:4
 SETUVAR --export RUSTC_WRAPPER:sccache
 SETUVAR --export RUSTFLAGS:\x2dC\x20debuginfo\x3d0\x20\x2dC\x20link\x2darg\x3d\x2dfuse\x2dld\x3dmold
 SETUVAR __fish_initialized:4300
-SETUVAR fish_user_paths:/home/nixval/\x2elocal/bin
+SETUVAR fish_user_paths:/home/nixval/\x2elocal/bin\x1e/home/nixval/\x2ecache/\x2ebun/bin

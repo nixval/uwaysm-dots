@@ -1,0 +1,10 @@
+# Installer backups
+backup/
+*.backup.*
+
+# Installer cache
+.cache/
+
+# Temporary files
+*.tmp
+tmp/

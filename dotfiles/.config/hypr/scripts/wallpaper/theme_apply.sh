@@ -198,51 +198,40 @@ PID_VISUAL=$!
             TARGET_HEIGHT=$ROFI_IMG_HEIGHT
         fi
 
-        # Generate rofi background with proper dimensions and elegant blur
+        # Generate rofi background with proper dimensions (NO BLUR)
         if command -v vips &>/dev/null; then
-            # Resize with proper aspect ratio, no cropping
+            # Resize with proper aspect ratio, no cropping, no blur
             vips thumbnail "$CACHE_IMG" "$ROFI_BG" "$ROFI_IMG_WIDTH" \
                 --height="$TARGET_HEIGHT" \
                 --size=both \
-                2>/dev/null
-
-            # Apply elegant gaussian blur using FFmpeg
-            # Using gblur instead of boxblur for smoother, more elegant effect
-            # sigma=8 gives nice frosted glass effect without being too blurry
-            ffmpeg -y -i "$ROFI_BG" \
-                -vf "gblur=sigma=8" \
-                -q:v 4 \
-                "${ROFI_BG}.tmp" >/dev/null 2>&1 && \
-            mv "${ROFI_BG}.tmp" "$ROFI_BG" 2>/dev/null || \
-            # Fallback to regenerate with FFmpeg + blur if blur fails
+                --quality=95 \
+                2>/dev/null || \
+            # Fallback to FFmpeg without blur
             ffmpeg -y -i "$CACHE_IMG" \
-                -vf "scale=${ROFI_IMG_WIDTH}:-2,gblur=sigma=8" \
-                -q:v 4 \
+                -vf "scale=${ROFI_IMG_WIDTH}:-2" \
+                -q:v 2 \
                 "$ROFI_BG" >/dev/null 2>&1 || \
-            # Last resort: ImageMagick with gaussian blur
+            # Last resort: ImageMagick without blur
             if command -v magick &>/dev/null; then
                 magick "$CACHE_IMG" \
                     -resize "${ROFI_IMG_WIDTH}x" \
-                    -blur 0x8 \
                     -strip \
-                    -quality 85 \
+                    -quality 95 \
                     "$ROFI_BG"
             else
-                # If blur fails but thumbnail worked, keep the thumbnail
-                true
+                cp -f "$CACHE_IMG" "$ROFI_BG"
             fi
         else
-            # vips not found, use FFmpeg with elegant gaussian blur
+            # vips not found, use FFmpeg without blur
             ffmpeg -y -i "$CACHE_IMG" \
-                -vf "scale=${ROFI_IMG_WIDTH}:-2,gblur=sigma=8" \
-                -q:v 4 \
+                -vf "scale=${ROFI_IMG_WIDTH}:-2" \
+                -q:v 2 \
                 "$ROFI_BG" >/dev/null 2>&1 || \
             if command -v magick &>/dev/null; then
                 magick "$CACHE_IMG" \
                     -resize "${ROFI_IMG_WIDTH}x" \
-                    -blur 0x8 \
                     -strip \
-                    -quality 85 \
+                    -quality 95 \
                     "$ROFI_BG"
             else
                 cp -f "$CACHE_IMG" "$ROFI_BG"
