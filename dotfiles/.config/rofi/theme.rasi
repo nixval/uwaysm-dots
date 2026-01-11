@@ -8,24 +8,17 @@
 
 * {
     /* --- Geometry --- */
-    width: 700px; 
-    border-radius: 10px;
-    
-    /* --- Image Path --- */
-    /* This points to the symlink created by theme_apply.sh */
-    // img-background: url("~/.cache/current_wallpaper.png", width);
-    img-background: url("~/.cache/current_rofi_bg.jpg", width);
+    width: 700px;
+    border-radius: 15px;
 }
 
 window {
     transparency: "real";
     width: @width;
-    /* Use surface color but solid/opaque */
-    // background-color: #15121880;   
     background-color: @background;
-    border: 2px;
+    border: 3px;
     border-color: @border-color;
-    border-radius: 2px;
+    border-radius: 15px;
     padding: 0;
     margin: 0;
 }
@@ -40,18 +33,18 @@ mainbox {
 
 /* --- Header / Input Bar --- */
 inputbar {
-    /* The Wallpaper Header */
-    background-image: @img-background;
-    background-color: @background-alt;
+    /* The Wallpaper Header - Large blurred image (will show center portion) */
+    background-image: url("~/.cache/current_rofi_bg.jpg");
+    background-color: rgba(0, 0, 0, 0.5);
     text-color: @foreground;
-    
-    /* Size of the header image area */
-    padding: 120px 20px 20px 20px; 
-    
+
+    /* Elegant header area with more space for the wallpaper preview */
+    padding: 150px 20px 25px 20px;
+
     /* Align search box to bottom of image */
     children: [prompt, entry];
     orientation: horizontal;
-    spacing: 10px;
+    spacing: 12px;
 }
 
 prompt {
@@ -59,26 +52,26 @@ prompt {
     background-color: @selected;
     text-color: @background;
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: 15px;
     font: "JetBrainsMono Nerd Font Bold 10";
     vertical-align: 0.5;
 }
 
 entry {
-    background-color: rgba(0, 0, 0, 0.5); 
-    text-color: #ffffff; 
+    background-color: rgba(0, 0, 0, 0.5);
+    text-color: #ffffff;
     placeholder: "Search...";
     placeholder-color: #aaaaaa;
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: 15px;
     vertical-align: 0.5;
 }
 
 /* --- List View --- */
 listview {
     background-color: transparent;
-    columns: 2; 
-    lines: 6;  
+    columns: 2;
+    lines: 6;
     spacing: 5px;
     cycle: true;
     dynamic: true;
@@ -91,7 +84,7 @@ element {
     background-color: transparent;
     text-color: @foreground;
     orientation: horizontal;
-    border-radius: 6px;
+    border-radius: 15px;
     padding: 8px 12px;
 }
 
@@ -137,7 +130,7 @@ button {
     background-color: transparent;
     text-color: @foreground;
     padding: 8px;
-    border-radius: 6px;
+    border-radius: 15px;
     cursor: pointer;
 }
 
@@ -156,7 +149,7 @@ message {
 
 textbox {
     padding: 10px;
-    border-radius: 6px;
+    border-radius: 15px;
     background-color: @background-alt;
     text-color: @foreground;
 }

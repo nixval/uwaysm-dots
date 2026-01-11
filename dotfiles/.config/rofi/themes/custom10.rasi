@@ -1,0 +1,93 @@
+/* Custom10 Theme - Side Drawer (West) */
+@import "../colors.rasi"
+
+* {
+    width: 450px;
+}
+
+window {
+    transparency: "real";
+    location: west;
+    anchor: west;
+    width: @width;
+    x-offset: 20px;
+
+    background-color: rgba(19, 19, 24, 0.95);
+    border: 1px;
+    border-color: rgba(195, 192, 255, 0.2);
+    border-radius: 0px 20px 20px 0px;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [inputbar, listview];
+    padding: 30px;
+    spacing: 20px;
+}
+
+inputbar {
+    background-color: rgba(195, 192, 255, 0.1);
+    padding: 18px;
+    spacing: 12px;
+    children: [prompt, entry];
+    border-radius: 14px;
+    border: 1px;
+    border-color: rgba(195, 192, 255, 0.2);
+}
+
+prompt {
+    background-color: @selected;
+    text-color: @background-alt;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 10px 0px;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+listview {
+    background-color: transparent;
+    spacing: 12px;
+    lines: 10;
+    scrollbar: false;
+}
+
+element {
+    background-color: rgba(255, 255, 255, 0.03);
+    text-color: @foreground;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px;
+    border-color: transparent;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 24;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected {
+    background-color: rgba(195, 192, 255, 0.2);
+    border-color: @selected;
+    text-color: @foreground;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: @foreground;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}

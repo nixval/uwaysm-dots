@@ -144,7 +144,6 @@ SELECTED_INDEX=$(cat "$ROFI_INPUT_FILE" | rofi -dmenu \
     -p "Wallpaper" \
     -i \
     -show-icons \
-    -theme ~/.config/rofi/themes/custom3.rasi \
     -format 'i')
 
 # Cleanup temp file

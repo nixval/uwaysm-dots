@@ -1,0 +1,88 @@
+/* Custom3 Theme - Wallpaper Grid (Vibrant Block) */
+@import "../colors.rasi"
+
+* {
+    width: 1200px;
+}
+
+window {
+    transparency: "real";
+    width: @width;
+    background-color: @background-alt;
+    border: 3px;
+    border-radius: 15px;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [inputbar, listview];
+    padding: 0px;
+    spacing: 0px;
+}
+
+inputbar {
+    background-color: @vibrant-primary;
+    padding: 30px 40px;
+    children: [prompt, entry];
+    spacing: 10px;
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @background-alt;
+    font: "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @background-alt;
+    padding: 10px 0px;
+    font: "JetBrainsMono Nerd Font 12";
+    placeholder: "Search wallpapers...";
+    placeholder-color: #3a3a50;
+}
+
+listview {
+    background-color: @background;
+    spacing: 0px;
+    lines: 3;
+    columns: 4;
+    flow: horizontal;
+    scrollbar: false;
+    fixed-height: false;
+}
+
+element {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 10px;
+    orientation: vertical;
+    spacing: 8px;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 220px;
+    border-radius: 15px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @foreground;
+    font: "JetBrainsMono Nerd Font 10";
+    horizontal-align: 0.5;
+}
+
+element selected {
+    background-color: @vibrant-secondary;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: @background-alt;
+    font: "JetBrainsMono Nerd Font Bold 10";
+}

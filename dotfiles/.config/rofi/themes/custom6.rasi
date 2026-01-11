@@ -1,0 +1,83 @@
+/* Custom6 Theme - Soft Floating */
+@import "../colors.rasi"
+
+* {
+    width: 700px;
+}
+
+window {
+    transparency: "real";
+    width: @width;
+    background-color: @background-alt;
+    border: 3px;
+    border-color: @selected;
+    border-radius: 15px;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [inputbar, listview];
+    padding: 35px;
+    spacing: 20px;
+}
+
+inputbar {
+    background-color: @overlay;
+    border-radius: 15px;
+    padding: 15px 20px;
+    children: [prompt, entry];
+    spacing: 10px;
+}
+
+prompt {
+    background-color: @selected;
+    text-color: @background-alt;
+    padding: 10px 16px;
+    border-radius: 15px;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 10px 0px;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+listview {
+    background-color: transparent;
+    spacing: 8px;
+    lines: 7;
+    scrollbar: false;
+}
+
+element {
+    background-color: @background;
+    text-color: @foreground;
+    padding: 16px 20px;
+    border-radius: 15px;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 26;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected {
+    background-color: @urgent;
+    text-color: @background-alt;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: @background-alt;
+}

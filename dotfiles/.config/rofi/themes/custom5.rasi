@@ -1,0 +1,79 @@
+/* Custom5 Theme - Split Horizontal */
+@import "../colors.rasi"
+
+* {
+    width: 800px;
+}
+
+window {
+    transparency: "real";
+    width: @width;
+    background-color: @background-alt;
+    border: 3px;
+    border-color: @urgent;
+    border-radius: 15px;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [inputbar, listview];
+    padding: 0px;
+    spacing: 0px;
+}
+
+inputbar {
+    background-color: @urgent;
+    padding: 20px 30px;
+    children: [prompt, entry];
+    spacing: 10px;
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @background-alt;
+    font: "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @background-alt;
+    padding: 10px 0px;
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+listview {
+    background-color: @background;
+    spacing: 2px;
+    lines: 9;
+    scrollbar: false;
+}
+
+element {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 14px 30px;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 24;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected {
+    background-color: @selected;
+    text-color: @background-alt;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: @background-alt;
+}

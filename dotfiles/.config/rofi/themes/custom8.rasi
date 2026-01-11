@@ -1,0 +1,93 @@
+/* Custom8 Theme - Glassmorphism Center */
+@import "../colors.rasi"
+
+* {
+    width: 600px;
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    width: @width;
+
+    background-color: rgba(32, 31, 37, 0.6);
+    border: 1px;
+    border-color: rgba(195, 192, 255, 0.3);
+    border-radius: 24px;
+}
+
+mainbox {
+    background-color: rgba(0, 0, 0, 0.2);
+    children: [inputbar, listview];
+    padding: 35px;
+    spacing: 25px;
+    border-radius: 20px;
+    border: 1px;
+    border-color: rgba(199, 196, 221, 0.2);
+}
+
+inputbar {
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    spacing: 15px;
+    children: [prompt, entry];
+    border-radius: 16px;
+}
+
+prompt {
+    background-color: @selected;
+    text-color: @background-alt;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font: "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 12px 0px;
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+listview {
+    background-color: transparent;
+    spacing: 10px;
+    lines: 7;
+    scrollbar: false;
+}
+
+element {
+    background-color: rgba(255, 255, 255, 0.05);
+    text-color: @foreground;
+    padding: 16px 20px;
+    border-radius: 14px;
+    border: 1px;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+element-icon {
+    background-color: transparent;
+    size: 26;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected {
+    background-color: rgba(195, 192, 255, 0.25);
+    border-color: @selected;
+    text-color: @foreground;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: @foreground;
+    font: "JetBrainsMono Nerd Font Bold 12";
+}

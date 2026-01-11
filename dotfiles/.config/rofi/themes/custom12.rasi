@@ -1,0 +1,88 @@
+/* Custom12 Theme - Card With Shadow */
+@import "../colors.rasi"
+
+* {
+    width: 650px;
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    width: @width;
+
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 0px;
+    border-radius: 24px;
+}
+
+mainbox {
+    background-color: @background-alt;
+    children: [inputbar, listview];
+    padding: 30px;
+    spacing: 20px;
+    border-radius: 20px;
+    border: 1px;
+    border-color: rgba(195, 192, 255, 0.15);
+}
+
+inputbar {
+    background-color: rgba(195, 192, 255, 0.08);
+    padding: 16px 20px;
+    spacing: 12px;
+    children: [prompt, entry];
+    border-radius: 12px;
+}
+
+prompt {
+    background-color: @selected;
+    text-color: @background-alt;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 10px 0px;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+listview {
+    background-color: transparent;
+    spacing: 10px;
+    lines: 7;
+    scrollbar: false;
+}
+
+element {
+    background-color: rgba(0, 0, 0, 0.2);
+    text-color: @foreground;
+    padding: 14px 18px;
+    border-radius: 10px;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 24;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected {
+    background-color: @selected;
+    text-color: @background-alt;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: @background-alt;
+}

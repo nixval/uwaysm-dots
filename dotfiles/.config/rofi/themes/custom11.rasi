@@ -1,0 +1,86 @@
+/* Custom11 Theme - Full Width Top */
+@import "../colors.rasi"
+
+* {
+    width: 90%;
+}
+
+window {
+    transparency: "real";
+    location: north;
+    anchor: north;
+    width: @width;
+    y-offset: 15px;
+
+    background-color: rgba(32, 31, 37, 0.85);
+    border: 0px;
+    border-radius: 0px 0px 0px 0px;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [inputbar, listview];
+    padding: 20px 40px;
+    spacing: 15px;
+}
+
+inputbar {
+    background-color: transparent;
+    padding: 0px;
+    spacing: 15px;
+    children: [prompt, entry];
+    border-bottom: 2px;
+    border-color: @selected;
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @selected;
+    padding: 12px 0px;
+    font: "JetBrainsMono Nerd Font Bold 13";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 12px 0px;
+    font: "JetBrainsMono Nerd Font 13";
+}
+
+listview {
+    background-color: transparent;
+    spacing: 8px;
+    lines: 5;
+    scrollbar: false;
+}
+
+element {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 22;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected {
+    background-color: @selected;
+    text-color: @background-alt;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: @background-alt;
+}

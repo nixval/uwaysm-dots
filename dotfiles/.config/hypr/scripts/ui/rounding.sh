@@ -50,6 +50,10 @@ if [ "$NEW_VAL" -lt "$MIN" ]; then NEW_VAL=$MIN; fi
 # --- APPLY ---
 hyprctl keyword "$HYPR_VAR" "$NEW_VAL"
 
+# Update rofi themes (safe - skips if rofi not installed)
+source "$SCRIPT_DIR/../lib/rofi_theme.sh" 2>/dev/null || true
+update_rofi_themes "$NEW_VAL" 2>/dev/null || true
+
 if [ "$FAST_MODE" == "true" ]; then
     pkill -f "rounding.sh --save-worker"
     nohup "$SELF_PATH" --save-worker "$NEW_VAL" >/dev/null 2>&1 &

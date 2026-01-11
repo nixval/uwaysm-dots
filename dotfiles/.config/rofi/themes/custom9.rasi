@@ -1,0 +1,88 @@
+/* Custom9 Theme - Top Compact */
+@import "../colors.rasi"
+
+* {
+    width: 800px;
+}
+
+window {
+    transparency: "real";
+    location: north;
+    anchor: north;
+    width: @width;
+    y-offset: 10px;
+
+    background-color: @background-alt;
+    border: 2px;
+    border-color: @selected;
+    border-radius: 16px;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [inputbar, listview];
+    padding: 0px;
+    spacing: 0px;
+}
+
+inputbar {
+    background-color: @selected;
+    padding: 18px 25px;
+    spacing: 15px;
+    children: [prompt, entry];
+    border-radius: 16px 16px 0px 0px;
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @background-alt;
+    padding: 0px;
+    font: "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @background-alt;
+    padding: 0px;
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+listview {
+    background-color: @background-alt;
+    spacing: 0px;
+    lines: 6;
+    scrollbar: false;
+    border-radius: 0px 0px 16px 16px;
+}
+
+element {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 16px 25px;
+    border-radius: 0px;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 24;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected {
+    background-color: rgba(195, 192, 255, 0.15);
+    text-color: @foreground;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: @foreground;
+    font: "JetBrainsMono Nerd Font Bold 12";
+}

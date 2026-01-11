@@ -1,0 +1,88 @@
+/* Custom7 Theme - Bottom Wallpaper */
+@import "../colors.rasi"
+
+* {
+    width: 700px;
+}
+
+window {
+    transparency: "real";
+    location: south;
+    anchor: south;
+    width: @width;
+    y-offset: -20px;
+
+    background-image: url("~/.cache/current_rofi_bg.jpg");
+    border: 2px;
+    border-color: @urgent;
+    border-radius: 20px;
+}
+
+mainbox {
+    background-color: rgba(19, 19, 24, 0.75);
+    children: [inputbar, listview];
+    padding: 25px;
+    spacing: 20px;
+    border-radius: 18px;
+}
+
+inputbar {
+    background-color: rgba(195, 192, 255, 0.2);
+    padding: 15px 20px;
+    spacing: 12px;
+    children: [prompt, entry];
+    border-radius: 12px;
+}
+
+prompt {
+    background-color: @urgent;
+    text-color: @background-alt;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    background-color: transparent;
+    text-color: @foreground;
+    padding: 10px 0px;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+listview {
+    background-color: transparent;
+    spacing: 8px;
+    lines: 6;
+    scrollbar: false;
+}
+
+element {
+    background-color: rgba(0, 0, 0, 0.3);
+    text-color: @foreground;
+    padding: 14px 20px;
+    border-radius: 12px;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 26;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element selected {
+    background-color: @selected;
+    text-color: @background-alt;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+element-text selected {
+    background-color: transparent;
+    text-color: @background-alt;
+}
