@@ -9,8 +9,11 @@
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# Source paths
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+
 PRESETS_DIR="$SCRIPT_DIR/animation_presets"
-GENERATED_FILE="$HOME/.config/hypr/generated/animations.conf"
+GENERATED_FILE="$HYPR_TUNE_STATE/animations.conf"
 
 # Colors
 GREEN='\033[0;32m'

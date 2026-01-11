@@ -7,7 +7,7 @@
 # =============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(dirname "$(dirname "$SCRIPT_DIR")")"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
 
 # Background worker for debounced saves
 if [ "$1" == "--save-worker" ]; then
@@ -38,20 +38,20 @@ fi
 
 declare -A SETTINGS=(
     # Blur settings
-    ["blur:size"]="decoration:blur:size|$REPO_ROOT/generated/blur.conf|int|20|0|8|1"
-    ["blur:passes"]="decoration:blur:passes|$REPO_ROOT/generated/blur.conf|int|10|0|1|1"
+    ["blur:size"]="decoration:blur:size|$HYPR_TUNE_STATE/blur.conf|int|20|0|8|1"
+    ["blur:passes"]="decoration:blur:passes|$HYPR_TUNE_STATE/blur.conf|int|10|0|1|1"
 
     # Border settings
-    ["border"]="general:border_size|$REPO_ROOT/generated/border_size.conf|int|10|0|2|1"
-    ["rounding"]="decoration:rounding|$REPO_ROOT/generated/rounding.conf|int|30|0|10|1"
+    ["border"]="general:border_size|$HYPR_TUNE_STATE/border_size.conf|int|10|0|2|1"
+    ["rounding"]="decoration:rounding|$HYPR_TUNE_STATE/rounding.conf|int|30|0|10|1"
 
     # Gaps settings
-    ["gaps_in"]="general:gaps_in|$REPO_ROOT/generated/gaps.conf|int|100|0|5|2"
-    ["gaps_out"]="general:gaps_out|$REPO_ROOT/generated/gaps.conf|int|100|0|10|2"
+    ["gaps_in"]="general:gaps_in|$HYPR_TUNE_STATE/gaps.conf|int|100|0|5|2"
+    ["gaps_out"]="general:gaps_out|$HYPR_TUNE_STATE/gaps.conf|int|100|0|10|2"
 
     # Opacity settings (float)
-    ["opacity_active"]="decoration:active_opacity|$REPO_ROOT/generated/opacity.conf|float|1.0|0.1|1.0|0.05"
-    ["opacity_inactive"]="decoration:inactive_opacity|$REPO_ROOT/generated/opacity.conf|float|1.0|0.1|1.0|0.05"
+    ["opacity_active"]="decoration:active_opacity|$HYPR_TUNE_STATE/opacity.conf|float|1.0|0.1|1.0|0.05"
+    ["opacity_inactive"]="decoration:inactive_opacity|$HYPR_TUNE_STATE/opacity.conf|float|1.0|0.1|1.0|0.05"
 )
 
 # =============================================================================

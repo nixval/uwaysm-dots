@@ -3,8 +3,8 @@
 
 # --- PATH CONFIGURATION ---
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(dirname "$(dirname "$SCRIPT_DIR")")"
-CONFIG_FILE="$REPO_ROOT/generated/gaps.conf"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+CONFIG_FILE="$HYPR_TUNE_STATE/gaps.conf"
 SELF_PATH="$SCRIPT_DIR/gaps.sh"
 
 # --- WORKER ---

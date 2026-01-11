@@ -8,9 +8,9 @@
 
 # --- PATH RESOLUTION ---
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(dirname "$(dirname "$SCRIPT_DIR")")"
-STATE_FILE="$REPO_ROOT/generated/zenmode.state"
-SAVED_VALUES="$REPO_ROOT/generated/zenmode_saved.conf"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+STATE_FILE="$HYPR_TUNE_STATE/zenmode.state"
+SAVED_VALUES="$HYPR_TUNE_STATE/zenmode_saved.conf"
 
 # Ensure State File exists
 if [ ! -f "$STATE_FILE" ]; then echo "0" > "$STATE_FILE"; fi

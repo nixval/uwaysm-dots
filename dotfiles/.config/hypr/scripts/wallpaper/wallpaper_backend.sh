@@ -100,7 +100,11 @@ set_wallpaper_backend() {
 
         elif [ "$HAS_SWWW" = true ]; then
             # PRIORITY 2: SWWW
-            swww query || swww-daemon &
+            if ! swww query >/dev/null 2>&1; then
+                swww-daemon &
+                # Wait for daemon to be ready
+                sleep 0.5
+            fi
             pkill awww-daemon 2>/dev/null
             pkill hyprpaper 2>/dev/null
 

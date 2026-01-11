@@ -2,8 +2,8 @@
 # Path: scripts/ui/border_size.sh
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(dirname "$(dirname "$SCRIPT_DIR")")"
-CONFIG_FILE="$REPO_ROOT/generated/border_size.conf"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+CONFIG_FILE="$HYPR_TUNE_STATE/border.conf"
 SELF_PATH="$SCRIPT_DIR/border_size.sh"
 # ------------------------------------------------------------------------------
 # 1. BACKGROUND WORKER

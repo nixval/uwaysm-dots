@@ -7,9 +7,12 @@
 #        ./startup_manager.sh --gui              # Launch GUI mode
 # -----------------------------------------------------------------------------
 
-CONFIG_DIR="$HOME/.config/hypr/startup"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+
+CONFIG_DIR="$HYPR_STARTUP"
 PROFILES_FILE="$CONFIG_DIR/profiles.conf"
-ACTIVE_PROFILE="$CONFIG_DIR/active_profile"
+ACTIVE_PROFILE="$CONFIG_DIR/active.conf"
 
 # Colors
 GREEN='\033[0;32m'

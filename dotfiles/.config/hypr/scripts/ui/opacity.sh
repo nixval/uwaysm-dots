@@ -2,8 +2,8 @@
 # Path: scripts/ui/opacity.sh
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(dirname "$(dirname "$SCRIPT_DIR")")"
-CONFIG_FILE="$REPO_ROOT/generated/opacity.conf"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+CONFIG_FILE="$HYPR_TUNE_STATE/opacity.conf"
 
 # Ensure config exists with defaults
 if [ ! -f "$CONFIG_FILE" ]; then 

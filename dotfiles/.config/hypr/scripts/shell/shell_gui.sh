@@ -7,9 +7,11 @@
 # =============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+
 SHELL_MANAGER="$SCRIPT_DIR/shell.sh"
-SHELL_DIR="$HOME/.config/hypr/shell"
-STATE_FILE="$HOME/.config/hypr/generated/active_shell"
+SHELL_DIR="$HYPR_SHELL"
+STATE_FILE="$HYPR_TUNE_STATE/active_shell"
 
 # Get active shell
 get_active_shell() {

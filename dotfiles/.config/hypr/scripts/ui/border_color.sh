@@ -7,8 +7,8 @@
 # =============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(dirname "$(dirname "$SCRIPT_DIR")")"
-STATE_FILE="$REPO_ROOT/generated/border_color.conf"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+STATE_FILE="$HYPR_TUNE_STATE/border_color.conf"
 
 # Border color presets
 declare -A PRESETS=(

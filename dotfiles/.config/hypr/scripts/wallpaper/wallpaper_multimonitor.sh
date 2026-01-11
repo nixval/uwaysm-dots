@@ -9,7 +9,9 @@
 # -----------------------------------------------------------------------------
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-STATE_DIR="$HOME/.config/hypr/generated"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+
+STATE_DIR="$HYPR_TUNE_STATE"
 WALLPAPER_STATE="$STATE_DIR/wallpaper_multimonitor.conf"
 
 # Colors

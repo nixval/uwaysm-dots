@@ -7,7 +7,10 @@
 #   ./layout.sh --set dwindle   (Force Dwindle)
 #   ./layout.sh --set master    (Force Master)
 
-LAYOUT_CONF="$HOME/.config/hypr/generated/layout.conf"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+
+LAYOUT_CONF="$HYPR_TUNE_STATE/layout.conf"
 
 # 1. Available Layouts (Minimal)
 # Uncomment "scrolling" or "hy3" if you install those plugins later.

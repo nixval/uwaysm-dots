@@ -8,8 +8,10 @@
 # -----------------------------------------------------------------------------
 
 # Configuration
-PROFILES_DIR="$HOME/.config/hypr/profiles"
-GENERATED_DIR="$HOME/.config/hypr/generated"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+
+PROFILES_DIR="$HYPR_TUNE/profiles"
 mkdir -p "$PROFILES_DIR"
 
 # Colors

@@ -21,11 +21,11 @@ REPO_ROOT = SCRIPTS_ROOT.parent
 # Stowed: ~/.config/hypr
 # In repo: dotfiles/.config/hypr or ~/github/repo/.../dotfiles/.config/hypr
 if "dotfiles" in str(REPO_ROOT) or "github" in str(REPO_ROOT):
-    # In repo - use actual ~/.config/hypr/generated
-    GENERATED_DIR = pathlib.Path.home() / ".config" / "hypr" / "generated"
+    # In repo - use actual ~/.config/hypr/tune/state
+    GENERATED_DIR = pathlib.Path.home() / ".config" / "hypr" / "tune" / "state"
 else:
-    # Stowed - use relative generated directory
-    GENERATED_DIR = REPO_ROOT / "generated"
+    # Stowed - use relative tune/state directory
+    GENERATED_DIR = REPO_ROOT / "tune" / "state"
 
 COLORS_FILE = GENERATED_DIR / "colors.conf"
 

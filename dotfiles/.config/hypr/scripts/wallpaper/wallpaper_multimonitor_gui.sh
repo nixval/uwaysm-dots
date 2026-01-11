@@ -7,6 +7,7 @@
 # -----------------------------------------------------------------------------
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
 
 # Get all monitors
 get_monitors() {
@@ -97,7 +98,7 @@ show_action_menu() {
             notify-send -u low "Wallpaper" "Swapping $monitor1 <-> $monitor2"
 
             # Read current wallpaper state
-            local state_file="$HOME/.config/hypr/generated/wallpaper_multimonitor.conf"
+            local state_file="$HYPR_TUNE_STATE/wallpaper_multimonitor.conf"
             if [ -f "$state_file" ]; then
                 source "$state_file"
                 local wp1="monitor_${monitor1}"

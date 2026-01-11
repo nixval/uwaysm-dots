@@ -7,10 +7,12 @@
 # =============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SHELL_DIR="$HOME/.config/hypr/shell"
-STATE_FILE="$HOME/.config/hypr/generated/active_shell"
-SHELLS_CONF="$HOME/.config/hypr/generated/shells.conf"
-LOG_FILE="$HOME/.config/hypr/generated/shell.log"
+source "$SCRIPT_DIR/../lib/paths.sh" 2>/dev/null || true
+
+SHELL_DIR="$HYPR_SHELL"
+STATE_FILE="$HYPR_TUNE_STATE/active_shell"
+SHELLS_CONF="$HYPR_TUNE/shell/config.conf"
+LOG_FILE="$HYPR_TUNE/shell/shell.log"
 
 mkdir -p "$(dirname "$STATE_FILE")"
 mkdir -p "$(dirname "$SHELLS_CONF")"

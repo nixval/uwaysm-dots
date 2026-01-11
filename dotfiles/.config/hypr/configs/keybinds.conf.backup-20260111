@@ -1,0 +1,221 @@
+# -----------------------------------------------------
+# KEY BINDINGS
+# -----------------------------------------------------
+# Lines ending with '#' are parsed by the Keybinds Hint script.
+
+# -- Variables --
+source = $HOME/.config/hypr/configs/vars.conf
+
+
+# -- Help & Cheatsheet --
+bind = $mainMod SHIFT, Slash, exec, $scripts/launcher/keybinds_hint.sh # Show Keybinds Hint
+
+# -- System & Session --
+bind = $mainMod, R, exec, hyprctl reload # Reload Hyprland Internal
+bind = $mainMod, Delete, exec, wlogout # Logout menu
+bind = $mainMod SHIFT, Delete, exec, uwsm app -- hyprlock # Lock Screen
+bind = $mainMod ALT, Delete, exec, uwsm stop # Logout
+bind = $mainMod CTRL SHIFT, Q, exec, hyprctl exit # Logout (If ccidentally not using uwsm-managed, please logout!!)
+bind = $mainMod, Q, killactive, # Close Active Window
+
+# -- Applications --
+bind = $mainMod, Return, exec, uwsm app -- $terminal # Terminal
+bind = $mainMod, F, exec, uwsm app -- $browser # Web Browser
+bind = $mainMod, E, exec, uwsm app -- $file # File Manager
+bind = $mainMod, D, exec, uwsm app -- rofi -show drun -run-command "uwsm app -- {cmd}" # App Launcher
+
+# -- Utilities --
+# Please install rofi-emoji and rofi-calc before uncomments this
+# bind = $mainMod, period, exec, rofi -show emoji # Emoji Picker
+# bind = $mainMod, C, exec, rofi -show calc -modi calc -no-show-match -no-sort # Calculator
+bind = $mainMod, V, exec, $scripts/launcher/clipboard.sh # Clipboard History
+bind = $mainMod, period, exec, $scripts/launcher/emoji_picker.sh # Emoji Picker (searchable)
+bind = $mainMod, C, exec, $scripts/launcher/app_launcher.sh # App Launcher
+bind = $mainMod, backslash, exec, $scripts/dashboard.sh # Dashboard (Unified Control Center)
+bind = $mainMod SHIFT, Z, exec, $scripts/ui/zenmode.sh # Zen Mode Toggle
+bind = $mainMod, semicolon, exec, $scripts/system/color_picker.sh # Color Picker
+
+# -- Screenshot & Recording --
+bind = , Print, exec, $scripts/system/screenshot.sh full # Screenshot (Fullscreen)
+bind = $mainMod SHIFT, Print, exec, $scripts/system/screenshot.sh area # Screenshot (Region)
+bind = $mainMod ALT, Print, exec, grim -g "$(slurp)" "$HOME/Pictures/Screenshots/$(date +'%s_grim.png')" # Screenshot (Save File)
+bind = $mainMod CTRL SHIFT, R, exec, $scripts/system/recording.sh # Toggle Recording
+bind = $mainMod ALT, R, exec, $scripts/system/recording.sh region # Region Recording
+
+# -- Window Management --
+bind = $mainMod, P, pseudo, # Dwindle: Pseudo
+bind = $mainMod Shift, P, togglesplit, # Dwindle: Split
+bind = $mainMod, Space, togglefloating, # Toggle Floating
+bind = $mainMod Shift, Space, fullscreen, # Toggle Fullscreen
+
+# -- Hardware Controls --
+# Media Keys
+bindel = , XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindel = , XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindl = , XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindl = , XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindel = , XF86MonBrightnessUp, exec, brightnessctl s 10%+
+bindel = , XF86MonBrightnessDown, exec, brightnessctl s 10%-
+
+# Volume Control (Super + Equal/Minus)
+bind = $mainMod, equal, exec, $scripts/system/volume.sh --inc # Volume Up
+bind = $mainMod, minus, exec, $scripts/system/volume.sh --dec # Volume Down
+bind = $mainMod ALT, equal, exec, $scripts/system/volume.sh --mic-inc # Mic Up
+bind = $mainMod ALT, minus, exec, $scripts/system/volume.sh --mic-dec # Mic Down
+bind = $mainMod, Backspace, exec, $scripts/system/volume.sh --toggle # Mute/Unmute
+bind = $mainMod ALT, Backspace, exec, $scripts/system/volume.sh --toggle-mic # Mic Mute/Unmute
+
+# Brightness Control (Super + Shift + Equal/Minus)
+bind = $mainMod SHIFT, equal, exec, $scripts/system/brightness.sh --inc # Brightness Up
+bind = $mainMod SHIFT, minus, exec, $scripts/system/brightness.sh --dec # Brightness Down
+
+# -- Network & System Toggles --
+bind = $mainMod SHIFT, W, exec, $scripts/system/toggle_manager.sh wifi # Toggle WiFi
+bind = $mainMod CTRL SHIFT, N, exec, $scripts/system/toggle_manager.sh bluetooth # Toggle Bluetooth 
+
+
+# Visual Components (Toggle On/Off)
+bind = $mainMod CTRL SHIFT, A, exec, $scripts/ui/visual_toggle.sh anim # Toggle Animations
+bind = $mainMod SHIFT, A, exec, $scripts/ui/animation_switcher.sh --gui # Animation Profile Manager
+bind = $mainMod SHIFT, B, exec, $scripts/shell/shell_gui.sh # Shell Switcher (GUI)
+bind = $mainMod CTRL SHIFT, B, exec, $scripts/ui/visual_toggle.sh blur # Toggle Blur
+bind = $mainMod CTRL SHIFT, S, exec, $scripts/ui/visual_toggle.sh shadow # Toggle Shadows
+bind = $mainMod CTRL SHIFT, L, exec, $scripts/ui/visual_toggle.sh layout_scroll # Toggle Layout Scroll
+bind = $mainMod CTRL SHIFT, M, exec, $scripts/ui/visual_toggle.sh layout_hy3 # Toggle Layout Hy3
+
+# Visual Adjustments (Values)
+bind = $mainMod SHIFT, O, exec, $scripts/ui/opacity.sh --all --inc --fast # Opacity Increase (All)
+bind = $mainMod, O, exec, $scripts/ui/opacity.sh --all --dec --fast # Opacity Decrease (All)
+bind = $mainMod SHIFT, P, exec, $scripts/ui/theme_profile.sh --gui # Theme Profile Manager (GUI)
+bind = $mainMod SHIFT, B, exec, $scripts/ui/blur.sh --size --inc # Blur Size +
+bind = $mainMod, B, exec, $scripts/ui/blur.sh --size --dec # Blur Size -
+bind = $mainMod ALT, B, exec, $scripts/ui/blur.sh --passes --inc # Blur Passes +
+bind = $mainMod CTRL, B, exec, $scripts/ui/blur.sh --passes --dec # Blur Passes -
+bind = $mainMod SHIFT, G, exec, $scripts/ui/gaps.sh --in --inc --fast # Gaps Inner +
+bind = $mainMod, G, exec, $scripts/ui/gaps.sh --in --dec --fast # Gaps Inner -
+bind = $mainMod ALT, G, exec, $scripts/ui/gaps.sh --out --inc --fast # Gaps Outer +
+bind = $mainMod CTRL, G, exec, $scripts/ui/gaps.sh --out --dec --fast # Gaps Outer -
+bind = $mainMod, H, exec, $scripts/ui/border_color.sh --next # Border Color Next
+bind = $mainMod SHIFT, H, exec, $scripts/ui/border_color.sh --gui # Border Color GUI
+bind = $mainMod ALT, H, exec, $scripts/ui/border_color.sh --prev # Border Color Prev
+
+# -----------------------------------------------------
+# NAVIGATION
+# -----------------------------------------------------
+# Uncomment it if you prefer, BUT comments it out in plugins.conf at hy3 configs
+# # Focus (Vim Style)
+# bind = $mainMod, h, movefocus, l # Focus Left
+# bind = $mainMod, l, movefocus, r # Focus Right
+# bind = $mainMod, k, movefocus, u # Focus Up
+# bind = $mainMod, j, movefocus, d # Focus Down
+#
+# # Move Window (Vim Style)
+# bind = $mainMod CTRL, h, movewindow, l # Move Window Left
+# bind = $mainMod CTRL, l, movewindow, r # Move Window Right
+# bind = $mainMod CTRL, j, movewindow, u # Move Window Up
+# bind = $mainMod CTRL, k, movewindow, d # Move Window Down
+#
+# # Resize Window (Vim Style)
+# binde = $mainMod SHIFT, h, resizeactive,-50 0 # Resize Left
+# binde = $mainMod SHIFT, l, resizeactive,50 0 # Resize Right
+# binde = $mainMod SHIFT, j, resizeactive,0 -50 # Resize Up
+# binde = $mainMod SHIFT, k, resizeactive,0 50 # Resize Down
+#
+# # Swap windows (Vim Style)
+# bind = $mainMod ALT, h, swapwindow, l # Swap Window Left
+# bind = $mainMod ALT, l, swapwindow, r # Swap Window Right
+# bind = $mainMod ALT, j, swapwindow, u # Swap Window Up
+# bind = $mainMod ALT, k, swapwindow, d # Swap Window Down
+
+# Focus
+bind = $mainMod, left, movefocus, l # Focus Left
+bind = $mainMod, right, movefocus, r # Focus Right
+bind = $mainMod, up, movefocus, u # Focus Up
+bind = $mainMod, down, movefocus, d # Focus Down
+
+# Move Window
+bind = $mainMod CTRL, left, movewindow, l # Move Window Left
+bind = $mainMod CTRL, right, movewindow, r # Move Window Right
+bind = $mainMod CTRL, up, movewindow, u # Move Window Up
+bind = $mainMod CTRL, down, movewindow, d # Move Window Down
+
+# Resize Window
+binde = $mainMod SHIFT, left, resizeactive,-50 0 # Resize Left
+binde = $mainMod SHIFT, right, resizeactive,50 0 # Resize Right
+binde = $mainMod SHIFT, up, resizeactive,0 -50 # Resize Up
+binde = $mainMod SHIFT, down, resizeactive,0 50 # Resize Down
+
+# Swap windows
+bind = $mainMod ALT, left, swapwindow, l # Swap Window Left
+bind = $mainMod ALT, right, swapwindow, r # Swap Window Right
+bind = $mainMod ALT, up, swapwindow, u # Swap Window Up
+bind = $mainMod ALT, down, swapwindow, d # Swap Window Down
+
+# Workspaces
+bind = $mainMod, 1, workspace, 1 # Workspace 1
+bind = $mainMod, 2, workspace, 2 # Workspace 2
+bind = $mainMod, 3, workspace, 3 # Workspace 3
+bind = $mainMod, 4, workspace, 4 # Workspace 4
+bind = $mainMod, 5, workspace, 5 # Workspace 5
+bind = $mainMod, 6, workspace, 6 # Workspace 6
+bind = $mainMod, 7, workspace, 7 # Workspace 7
+bind = $mainMod, 8, workspace, 8 # Workspace 8
+bind = $mainMod, 9, workspace, 9 # Workspace 9
+bind = $mainMod, 0, workspace, 10 # Workspace 10
+
+# Move Window to Workspace
+bind = $mainMod SHIFT, 1, movetoworkspace, 1 # Move Window to Workspace 1
+bind = $mainMod SHIFT, 2, movetoworkspace, 2 # Move Window to Workspace 2
+bind = $mainMod SHIFT, 3, movetoworkspace, 3 # Move Window to Workspace 3
+bind = $mainMod SHIFT, 4, movetoworkspace, 4 # Move Window to Workspace 4
+bind = $mainMod SHIFT, 5, movetoworkspace, 5 # Move Window to Workspace 5
+bind = $mainMod SHIFT, 6, movetoworkspace, 6 # Move Window to Workspace 6
+bind = $mainMod SHIFT, 7, movetoworkspace, 7 # Move Window to Workspace 7
+bind = $mainMod SHIFT, 8, movetoworkspace, 8 # Move Window to Workspace 8
+bind = $mainMod SHIFT, 9, movetoworkspace, 9 # Move Window to Workspace 9
+bind = $mainMod SHIFT, 0, movetoworkspace, 10 # Move Window to Workspace 10
+
+# Silently Move Window to Workspace
+bind = $mainMod ALT, 1, movetoworkspacesilent, 1 # Silently Move Window to WS 1
+bind = $mainMod ALT, 2, movetoworkspacesilent, 2 # Silently Move Window to WS 2
+bind = $mainMod ALT, 3, movetoworkspacesilent, 3 # Silently Move Window to WS 3
+bind = $mainMod ALT, 4, movetoworkspacesilent, 4 # Silently Move Window to WS 4
+bind = $mainMod ALT, 5, movetoworkspacesilent, 5 # Silently Move Window to WS 5
+bind = $mainMod ALT, 6, movetoworkspacesilent, 6 # Silently Move Window to WS 6
+bind = $mainMod ALT, 7, movetoworkspacesilent, 7 # Silently Move Window to WS 7
+bind = $mainMod ALT, 8, movetoworkspacesilent, 8 # Silently Move Window to WS 8
+bind = $mainMod ALT, 9, movetoworkspacesilent, 9 # Silently Move Window to WS 9
+bind = $mainMod ALT, 0, movetoworkspacesilent, 10 # Silently Move Window to WS 10
+
+# Minimize Windows
+bind = $mainMod, X, togglespecialworkspace, magic # Minimize Window
+bind = $mainMod, X, movetoworkspace, +0
+bind = $mainMod, X, togglespecialworkspace, magic
+bind = $mainMod, X, movetoworkspace, special:magic
+bind = $mainMod, X, togglespecialworkspace, magic
+
+# Mouse Binds
+bind = $mainMod, mouse_down, workspace, e+1 # Next Workspace
+bind = $mainMod, mouse_up, workspace, e-1 # Previous Workspace
+bindm = $mainMod, mouse:272, movewindow # Drag to move Window
+bindm = $mainMod, mouse:273, resizewindow # Drag to resize Window
+
+# -- Workspace & Mode Shortcuts --
+bind = $mainMod, bracketright, exec, $scripts/workspace/workspace_cycle.sh next # Cycle Workspace Next
+bind = $mainMod, bracketleft, exec, $scripts/workspace/workspace_cycle.sh prev # Cycle Workspace Prev
+bind = $mainMod CTRL SHIFT, F, exec, $scripts/system/focusmode.sh # Focus Mode
+bind = $mainMod CTRL SHIFT, G, exec, $scripts/system/gamemode.sh # Game Mode
+
+# ------ Personal ------
+bind = $mainMod, comma, exec, pkill spicetify; uwsm app -- spicetify watch -s
+bind = $mainMod ALT, comma, exec, uwsm app -- spotify
+bind = $mainMod SHIFT, W, exec, $scripts/wallpaper/wallpaper_selector_v2.sh # Wallpaper Selector
+bind = $mainMod ALT, W, exec, $scripts/wallpaper/wallpaper_multimonitor.sh select # Multi-Monitor Wallpaper
+bind = $mainMod ALT, S, exec, $scripts/system/startup_manager.sh --gui # Startup Profile Switcher (GUI)
+bind = $mainMod CTRL SHIFT, D, exec, $scripts/launcher/dotfiles_gui.sh backup # Quick Backup
+
+# =========================================
+# -----------------UWAYSM------------------
+# by @nixval-------------------------------
+# https://github.com/nixval/uwaysm-dots.git
+# =========================================

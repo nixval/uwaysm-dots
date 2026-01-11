@@ -1,7 +1,8 @@
 # =============================================================================
 # GENERATED FILES (DO NOT COMMIT)
 # =============================================================================
-# These files are generated dynamically and should not be tracked in git
+# Legacy generated directory (old location)
+# Most files have been moved to tune/state/
 generated/
 
 # =============================================================================
@@ -16,7 +17,6 @@ generated/
 *.tmp
 *.bak
 *~
-*.state
 *.swp
 *.swo
 
